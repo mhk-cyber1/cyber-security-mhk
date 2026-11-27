@@ -10,7 +10,9 @@
 
   const M = window.MHK;
   const LABS = window.MHK_LABS;
-  if (!M || !/^https?:$/.test(location.protocol)) return;
+  // Only when the page came from server/server.js (it adds data-mhk-server="1" to <html>).
+  // Opened as a file or on GitHub Pages → no API calls at all.
+  if (!M || document.documentElement.dataset.mhkServer !== '1') return;
 
   const { $, t, ext, toast, Modal, Sound, safe, escapeHTML, debounce, onLangChange, setupChips } = M;
 
