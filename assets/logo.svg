@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="CYBER SECURITY MHK">
+  <defs>
+    <linearGradient id="mhk-g" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00ff9c"/>
+      <stop offset="1" stop-color="#00b3ff"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer shield -->
+  <path d="M32 4 56 12.5V30c0 14.6-9.9 25.4-24 30C17.9 55.4 8 44.6 8 30V12.5L32 4Z" fill="#00ff9c" fill-opacity=".07" stroke="url(#mhk-g)" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Inner shield -->
+  <path d="M32 11.5 49.5 17.8V30c0 10.9-7.1 19.2-17.5 23-10.4-3.8-17.5-12.1-17.5-23V17.8L32 11.5Z" stroke="url(#mhk-g)" stroke-width="1" stroke-opacity=".5"/>
+  <!-- Lock -->
+  <path d="M26 29v-4.2a6 6 0 0 1 12 0V29" stroke="url(#mhk-g)" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="22.5" y="29" width="19" height="14.5" rx="3" fill="url(#mhk-g)"/>
+  <circle cx="32" cy="35" r="2.2" fill="#06080b"/>
+  <path d="M32 36.5v3.2" stroke="#06080b" stroke-width="2" stroke-linecap="round"/>
+  <!-- Circuit traces -->
+  <path d="M8 22H3M8 34H2M56 22h5M56 34h6" stroke="url(#mhk-g)" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="2.5" cy="34" r="1.5" fill="#00ff9c"/>
+  <circle cx="61.5" cy="34" r="1.5" fill="#00b3ff"/>
+</svg>
