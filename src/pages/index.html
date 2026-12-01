@@ -1,0 +1,119 @@
+<!-- ===================== HERO ===================== -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <canvas id="matrix-canvas" class="hero-matrix" aria-hidden="true"></canvas>
+      <div class="hero-floor" aria-hidden="true"></div>
+      <div class="hero-scan" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-content" data-parallax="0.12">
+          <span class="hero-badge hero-anim" style="--d:0ms"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hero.badge">SOC-Grade Learning Platform</span></span>
+          <p class="hero-brand hero-anim" style="--d:120ms">CYBER SECURITY MHK</p>
+          <h1 class="hero-title hero-anim" id="hero-title" style="--d:220ms">
+            <span class="line" data-i18n="hero.title1">Secure the</span>
+            <span class="line"><span class="glitch" data-text="Digital World." data-i18n="hero.title2">Digital World.</span></span>
+          </h1>
+          <p class="hero-desc hero-anim" style="--d:340ms" data-i18n="hero.desc">CYBER SECURITY MHK is an educational cybersecurity platform.</p>
+          <div class="hero-actions hero-anim" style="--d:460ms">
+            <a href="#explore" class="btn btn-primary"><i class="bi bi-compass" aria-hidden="true"></i><span data-i18n="hero.explore">Explore Platform</span></a>
+            <a href="fundamentals.html" class="btn btn-ghost"><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="hero.start">Start Learning</span></a>
+          </div>
+          <ul class="hero-stats hero-anim" style="--d:580ms">
+            <li><span class="stat-num"><span data-count="8">0</span></span><span class="stat-label" data-i18n="hero.stat1">Learning tracks</span></li>
+            <li><span class="stat-num"><span data-count="10">0</span></span><span class="stat-label" data-i18n="hero.stat2">Security tools</span></li>
+            <li><span class="stat-num"><span id="stat-lessons" data-count="54">0</span><span class="plus">+</span></span><span class="stat-label" data-i18n="hero.stat3">Lessons</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual hero-anim" style="--d:300ms" data-parallax="-0.06">
+          <div class="hud">
+            <span class="hud-radar" aria-hidden="true"></span>
+            <span class="hud-corner tl" aria-hidden="true"></span><span class="hud-corner tr" aria-hidden="true"></span>
+            <span class="hud-corner bl" aria-hidden="true"></span><span class="hud-corner br" aria-hidden="true"></span>
+            <span class="hud-scan" aria-hidden="true"></span>
+
+            <div class="hud-top">
+              <div class="hud-chip"><span data-i18n="hud.status">System status</span><strong><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hud.secure">Secure</span></strong></div>
+              <div class="hud-chip"><span data-i18n="hud.threat">Threat level</span><strong class="ok" data-i18n="hud.low">Low</strong></div>
+              <div class="hud-chip"><span data-i18n="ui.localTime">Local time</span><strong><time class="js-clock">--:--:--</time></strong></div>
+            </div>
+
+            <div class="terminal hero-terminal" dir="ltr">
+              <div class="term-bar">
+                <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="term-title">analyst@mhk-soc: ~</span>
+                <span class="term-badge" data-i18n="hud.demo">Demo shell</span>
+              </div>
+              <div class="term-body" id="hero-term-body" aria-hidden="true"></div>
+            </div>
+
+            <div class="hud-bottom">
+              <span><i class="bi bi-hdd-network" aria-hidden="true"></i> <span data-i18n="hud.uplink">Uplink</span>: <b data-i18n="hud.encrypted">Encrypted · AES-256</b></span>
+              <span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#explore" class="scroll-cue" aria-label="Scroll to content">
+        <span class="mouse" aria-hidden="true"></span>
+        <span data-i18n="hero.scroll">Scroll</span>
+      </a>
+    </section>
+
+    <!-- ===================== EXPLORE HUB ===================== -->
+    <section id="explore" class="section" aria-labelledby="explore-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-kicker" data-i18n="home.exKicker">01 // Explore</span>
+          <h2 class="section-title" id="explore-title" data-i18n="home.exTitle">One platform, every skill</h2>
+          <p class="section-sub" data-i18n="home.exSub">Pick a topic to open its own page, or follow the learning path below.</p>
+        </header>
+        <div class="hub">
+<!-- @hub -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LEARNING PATH ===================== -->
+    <section id="path" class="section section-alt" aria-labelledby="path-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-kicker" data-i18n="home.pathKicker">02 // Learning Path</span>
+          <h2 class="section-title" id="path-title" data-i18n="home.pathTitle">From zero to defender</h2>
+          <p class="section-sub" data-i18n="home.pathSub">A suggested order. Each step builds on the one before it.</p>
+        </header>
+        <ol class="path-steps">
+          <li class="reveal" style="--d:0ms"><a href="fundamentals.html" class="path-step"><span class="path-num">01</span><span class="path-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span><strong data-i18n="home.step1">Learn the fundamentals</strong><span data-i18n="home.step1d">CIA triad, risk and the principles every defender uses.</span></a></li>
+          <li class="reveal" style="--d:90ms"><a href="ethical-hacking.html" class="path-step"><span class="path-num">02</span><span class="path-icon"><i class="bi bi-incognito" aria-hidden="true"></i></span><strong data-i18n="home.step2">Think like an attacker</strong><span data-i18n="home.step2d">See how ethical hackers find weaknesses before criminals do.</span></a></li>
+          <li class="reveal" style="--d:180ms"><a href="security-lab.html" class="path-step"><span class="path-num">03</span><span class="path-icon"><i class="bi bi-key" aria-hidden="true"></i></span><strong data-i18n="home.step3">Practise in the lab</strong><span data-i18n="home.step3d">Test passwords, break ciphers and spot phishing emails.</span></a></li>
+          <li class="reveal" style="--d:270ms"><a href="ctf.html" class="path-step"><span class="path-num">04</span><span class="path-icon"><i class="bi bi-flag" aria-hidden="true"></i></span><strong data-i18n="home.step4">Capture the flags</strong><span data-i18n="home.step4d">Put your skills to work on six hands-on puzzles.</span></a></li>
+          <li class="reveal" style="--d:360ms"><a href="quizzes.html" class="path-step"><span class="path-num">05</span><span class="path-icon"><i class="bi bi-award" aria-hidden="true"></i></span><strong data-i18n="home.step5">Earn your certificate</strong><span data-i18n="home.step5d">Pass a course quiz with 80% or more and download it.</span></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== BUILT SECURE ===================== -->
+    <section id="built-secure" class="section" aria-labelledby="trust-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-kicker" data-i18n="home.trustKicker">03 // Built Secure</span>
+          <h2 class="section-title" id="trust-title" data-i18n="home.trustTitle">A security site that practises what it teaches</h2>
+          <p class="section-sub" data-i18n="home.trustSub">The platform itself follows the same rules you learn here.</p>
+        </header>
+        <div class="trust-grid">
+          <article class="card trust-card reveal" style="--d:0ms"><span class="card-icon"><i class="bi bi-file-lock2" aria-hidden="true"></i></span><h3 class="card-title" data-i18n="home.t1T">Strict Content Security Policy</h3><p class="card-text" data-i18n="home.t1">Only files that ship with the site can run. Injected scripts are blocked.</p></article>
+          <article class="card trust-card reveal" style="--d:90ms"><span class="card-icon"><i class="bi bi-eye-slash" aria-hidden="true"></i></span><h3 class="card-title" data-i18n="home.t2T">Zero tracking</h3><p class="card-text" data-i18n="home.t2">No cookies, analytics or ads. Fonts and libraries are self-hosted.</p></article>
+          <article class="card trust-card reveal" style="--d:180ms"><span class="card-icon"><i class="bi bi-hash" aria-hidden="true"></i></span><h3 class="card-title" data-i18n="home.t3T">Hashed secrets</h3><p class="card-text" data-i18n="home.t3">CTF flags are stored as SHA-256 hashes, never as plain text.</p></article>
+          <article class="card trust-card reveal" style="--d:270ms"><span class="card-icon"><i class="bi bi-server" aria-hidden="true"></i></span><h3 class="card-title" data-i18n="home.t4T">Secure by design</h3><p class="card-text" data-i18n="home.t4">Optional server with scrypt passwords, HttpOnly cookies and rate limiting.</p></article>
+        </div>
+
+        <div class="cta-band reveal">
+          <div>
+            <h3 class="cta-title" data-i18n="home.ctaTitle">Ready to start?</h3>
+            <p data-i18n="home.ctaText">Begin with the fundamentals. It takes about 20 minutes.</p>
+          </div>
+          <a href="fundamentals.html" class="btn btn-primary"><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="home.ctaBtn">Start with the fundamentals</span></a>
+        </div>
+      </div>
+    </section>

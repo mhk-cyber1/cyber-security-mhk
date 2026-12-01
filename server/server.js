@@ -367,7 +367,8 @@ const MIME = {
   '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
   '.woff2': 'font/woff2', '.woff': 'font/woff', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8'
 };
-const PUBLIC_FILES = new Set(['/index.html', '/style.css', '/script.js']);
+const PUBLIC_FILES = new Set(['/style.css', '/script.js']);
+const PAGE_RE = /^\/[a-z0-9-]+\.html$/;          // the built pages in the project root (index.html, ctf.html …)
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.svg', '.md', '.txt']);
 const fileCache = new Map();
 
@@ -377,12 +378,45 @@ function resolveStatic(pathname) {
   if (rel === '/') rel = '/index.html';
   if (rel.includes('\0') || rel.includes('\\')) return null;
   rel = path.posix.normalize(rel);
-  // Only the site itself: three root files + the assets folder. Never server/, data, dotfiles.
-  if (!PUBLIC_FILES.has(rel) && !rel.startsWith('/assets/')) return null;
+  if (/^\/[a-z0-9-]+$/.test(rel)) rel += '.html';      // pretty URLs: /ctf → /ctf.html
+  // Only the site itself: root pages, style.css, script.js and the assets folder.
+  // Never server/, src/, tools/, data or dotfiles.
+  if (!PUBLIC_FILES.has(rel) && !PAGE_RE.test(rel) && !rel.startsWith('/assets/')) return null;
   if (rel.split('/').some(seg => seg.startsWith('.'))) return null;
   const full = path.resolve(ROOT, '.' + rel);
   if (!full.startsWith(ROOT + path.sep)) return null;   // final traversal guard
   return MIME[path.extname(full).toLowerCase()] ? full : null;
+}
+
+function loadEntry(full, stat) {
+  const ext = path.extname(full).toLowerCase();
+  let entry = fileCache.get(full);
+  if (!entry || entry.mtime !== stat.mtimeMs) {
+    let raw = fs.readFileSync(full);
+    // Mark every page as served by this server, so the browser only calls /api/* here
+    // (on static hosting like GitHub Pages there is no API and no request is made).
+    if (ext === '.html') raw = Buffer.from(raw.toString('utf8').replace('<html ', '<html data-mhk-server="1" '));
+    entry = { mtime: stat.mtimeMs, raw, gz: COMPRESSIBLE.has(ext) ? zlib.gzipSync(raw, { level: 9 }) : null, etag: `"${sha256(raw).slice(0, 27)}"` };
+    fileCache.set(full, entry);
+  }
+  return entry;
+}
+
+function sendNotFound(req, res) {
+  const page = path.join(ROOT, '404.html');
+  let stat;
+  try { stat = fs.statSync(page); } catch { stat = null; }
+  if (!stat || !stat.isFile()) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end('404 — Not found');
+  }
+  const entry = loadEntry(page, stat);
+  const gzip = entry.gz && /\bgzip\b/.test(String(req.headers['accept-encoding'] || ''));
+  const body = gzip ? entry.gz : entry.raw;
+  const headers = { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-store', 'Content-Length': body.length, Vary: 'Accept-Encoding' };
+  if (gzip) headers['Content-Encoding'] = 'gzip';
+  res.writeHead(404, headers);
+  res.end(req.method === 'HEAD' ? undefined : body);
 }
 
 function serveStatic(req, res, pathname) {
@@ -390,17 +424,9 @@ function serveStatic(req, res, pathname) {
   const full = resolveStatic(pathname);
   let stat;
   try { stat = full && fs.statSync(full); } catch { stat = null; }
-  if (!stat || !stat.isFile()) {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
-    return res.end('404 — Not found');
-  }
+  if (!stat || !stat.isFile()) return sendNotFound(req, res);
   const ext = path.extname(full).toLowerCase();
-  let entry = fileCache.get(full);
-  if (!entry || entry.mtime !== stat.mtimeMs) {
-    const raw = fs.readFileSync(full);
-    entry = { mtime: stat.mtimeMs, raw, gz: COMPRESSIBLE.has(ext) ? zlib.gzipSync(raw, { level: 9 }) : null, etag: `"${sha256(raw).slice(0, 27)}"` };
-    fileCache.set(full, entry);
-  }
+  const entry = loadEntry(full, stat);
   const headers = {
     'Content-Type': MIME[ext],
     // Third-party vendor files never change → cache for 30 days.

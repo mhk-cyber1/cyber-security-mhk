@@ -1,6 +1,6 @@
 {
   "name": "cyber-security-mhk",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "CYBER SECURITY MHK — bilingual (Arabic / English) cyber security learning platform with an optional zero-dependency secure server.",
   "private": true,
   "license": "UNLICENSED",
@@ -8,6 +8,7 @@
     "node": ">=22.13"
   },
   "scripts": {
+    "build": "node tools/build.js",
     "start": "node server/server.js",
     "messages": "node server/list-messages.js"
   }

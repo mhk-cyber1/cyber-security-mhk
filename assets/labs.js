@@ -160,6 +160,7 @@
      ======================================================= */
   function initLabTabs() {
     const list = $('#slab-tabs');
+    if (!list) return null;
     const tabs = $$('.slab-tab', list);
     let current = 0;
     const select = (index, focus = false) => {
@@ -180,6 +181,28 @@
       if (tab) select(tabs.indexOf(tab));
     });
     M.tablistKeys(list, tabs.length, () => current, select);
+    // Deep link from other pages: security-lab.html?tab=crypto
+    const wanted = ['pw', 'crypto', 'phish'].indexOf(new URLSearchParams(location.search).get('tab'));
+    if (wanted > 0) select(wanted);
+    if (wanted >= 0) {
+      // The lab sits below the topic article, so jump to it once the page has laid out
+      // ('instant' so the page's smooth scrolling cannot race late layout changes).
+      const target = document.getElementById('security-lab') || list;
+      const reveal = () => requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant', block: 'start' }));
+      if (document.readyState === 'complete') reveal();
+      else window.addEventListener('load', reveal, { once: true });
+    }
+    M.registerAction('labTab', i => select(Number(i) || 0));
+    // "Try the password checker / crypto lab / phishing game" buttons inside the topic article
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-slab]');
+      if (!btn) return;
+      const index = ['pw', 'crypto', 'phish'].indexOf(btn.dataset.slab);
+      if (index < 0) return;
+      select(index);
+      list.scrollIntoView({ behavior: state.reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      tabs[index].focus({ preventScroll: true });
+    });
     return { select };
   }
 
@@ -258,6 +281,7 @@
 
   function initPassword() {
     const input = $('#pw-input');
+    if (!input) return;
     const eye = $('#pw-eye');
     const meter = $('#pw-meter');
     const verdict = $('#pw-verdict');
@@ -367,6 +391,7 @@
 
   function initCrypto() {
     const input = $('#cx-input');
+    if (!input) return;
     const output = $('#cx-output');
     const controls = $('#cx-controls');
     const extra = $('#cx-extra');
@@ -481,6 +506,7 @@
      ======================================================= */
   function initPhishing() {
     const stage = $('#ph-stage');
+    if (!stage) return;
     const scoreEl = $('#ph-score');
     const total = L.PHISHING.length;
     const ps = { order: shuffle(L.PHISHING.map((_, i) => i)), i: 0, score: 0, answer: null };
@@ -577,6 +603,14 @@
      ======================================================= */
   function initCTF() {
     const grid = $('#ctf-grid');
+    if (!grid) return;
+    // Search result "open this challenge": scroll to its card and focus the flag field
+    M.registerAction('ctf', id => {
+      const card = $(`.ctf-card[data-id="${CSS.escape(String(id))}"]`, grid);
+      if (!card) return;
+      card.scrollIntoView({ behavior: state.reducedMotion ? 'auto' : 'smooth', block: 'center' });
+      $('input', card)?.focus({ preventScroll: true });
+    });
     const scoreEl = $('#ctf-score');
     const total = L.CTF.reduce((sum, c) => sum + c.points, 0);
     let resetArmed = false;
@@ -901,14 +935,7 @@
           <h3 class="quiz-q" id="quiz-result" tabindex="-1">${escapeHTML(fill(t('quiz.result'), { s: qs.score, n, p: pct }))}</h3>
           <p class="modal-lead">${escapeHTML(t(pass ? 'quiz.pass' : 'quiz.fail'))}</p>
           <p class="hint">${escapeHTML(t('quiz.best'))}: <span dir="ltr">${best}%</span></p>
-          ${pass ? `
-          <form class="cert-form" id="cert-form" novalidate>
-            <label class="field-label" for="cert-name">${escapeHTML(t('quiz.certName'))}</label>
-            <input type="text" id="cert-name" class="input" maxlength="40" autocomplete="name" placeholder="${escapeHTML(t('quiz.certNamePh'))}" value="${escapeHTML(defaultCertName)}" aria-describedby="cert-err">
-            <p class="field-error" id="cert-err" aria-live="polite"></p>
-            <button type="submit" class="btn btn-primary"><i class="bi bi-award" aria-hidden="true"></i><span>${escapeHTML(t('quiz.certBtn'))}</span></button>
-            <p class="hint"><i class="bi bi-info-circle" aria-hidden="true"></i> ${escapeHTML(t('quiz.certNote'))}</p>
-          </form>` : ''}
+          ${pass ? certFormHTML() : ''}
           <div class="modal-actions">
             <button type="button" class="btn btn-outline btn-sm" data-qretry><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>${escapeHTML(t('quiz.retry'))}</span></button>
             <button type="button" class="btn btn-ghost btn-sm" data-qback><i class="bi bi-journal-text" aria-hidden="true"></i><span>${escapeHTML(t('quiz.back'))}</span></button>
@@ -916,16 +943,29 @@
         </div>`;
     };
 
+    const certFormHTML = () => `
+          <form class="cert-form" id="cert-form" novalidate>
+            <label class="field-label" for="cert-name">${escapeHTML(t('quiz.certName'))}</label>
+            <input type="text" id="cert-name" class="input" maxlength="40" autocomplete="name" placeholder="${escapeHTML(t('quiz.certNamePh'))}" value="${escapeHTML(defaultCertName)}" aria-describedby="cert-err">
+            <p class="field-error" id="cert-err" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-award" aria-hidden="true"></i><span>${escapeHTML(t('quiz.certBtn'))}</span></button>
+            <p class="hint"><i class="bi bi-info-circle" aria-hidden="true"></i> ${escapeHTML(t('quiz.certNote'))}</p>
+          </form>`;
+
     const render = (focusSel = '') => {
       if (!qs) return;
       Modal.body.innerHTML = qs.finished ? resultHTML() : questionHTML();
       Modal.body.scrollTop = 0;
       const form = $('#cert-form', Modal.body);
-      if (form) form.addEventListener('submit', onCertSubmit);
+      if (form) {
+        const course = findCourse(qs.id);
+        const pct = Math.round((qs.score / qs.items.length) * 100);
+        form.addEventListener('submit', e => onCertSubmit(e, course, pct));
+      }
       if (focusSel) $(focusSel, Modal.body)?.focus();
     };
 
-    async function onCertSubmit(e) {
+    async function onCertSubmit(e, course, pct) {
       e.preventDefault();
       const input = $('#cert-name');
       const name = input.value.trim().replace(/\s+/g, ' ');
@@ -938,9 +978,8 @@
       }
       input.removeAttribute('aria-invalid');
       $('#cert-err').textContent = '';
-      const n = qs.items.length;
       try {
-        await downloadCertificate(findCourse(qs.id), name, Math.round((qs.score / n) * 100));
+        await downloadCertificate(course, name, pct);
         Sound.success();
         toast(t('quiz.certDone'), 'bi-award');
       } catch (err) {
@@ -987,8 +1026,89 @@
       render('#quiz-q');
     }
 
+    /* Certificate again later (from the quiz hub), using the best saved score */
+    let certFor = null;
+    function openCertificate(courseId) {
+      const c = findCourse(courseId);
+      const r = labState.quiz[courseId];
+      if (!c || !r || !r.passed) return;
+      qs = null;
+      certFor = courseId;
+      Modal.open({ icon: 'bi-award', kicker: t('qz.cert'), title: tx(c.title), html: '', accent: 'var(--green)' });
+      Modal.body.onclick = null;
+      Modal.body.innerHTML = `
+        <div class="quiz-result">
+          <div class="score-ring pass" style="--p:${r.best}"><strong dir="ltr">${r.best}%</strong></div>
+          ${certFormHTML()}
+        </div>`;
+      $('#cert-form', Modal.body).addEventListener('submit', e => onCertSubmit(e, c, r.best));
+      $('#cert-name', Modal.body)?.focus();
+    }
+    dlg.addEventListener('close', () => { certFor = null; });
+
     ext.openQuiz = start;
-    M.onLangChange(() => { if (qs && dlg.open) { openShell(); render(); } });
+    document.addEventListener('click', e => {
+      const q = e.target.closest('[data-open-quiz]');
+      if (q) { start(q.dataset.openQuiz); return; }
+      const cert = e.target.closest('[data-open-cert]');
+      if (cert) openCertificate(cert.dataset.openCert);
+    });
+    M.registerAction('quiz', id => start(String(id)));
+    M.onLangChange(() => {
+      if (qs && dlg.open) { openShell(); render(); }
+      else if (certFor && dlg.open) openCertificate(certFor);
+    });
+  }
+
+  /* =======================================================
+     6b. QUIZ HUB (quizzes.html): every course quiz, best score, certificate
+     ======================================================= */
+  function initQuizHub() {
+    const hub = $('#quiz-hub');
+    if (!hub) return;
+    const summary = $('#quiz-hub-summary');
+    const bar = $('#quiz-hub-bar');
+    const courses = M.DATA.COURSES.filter(c => L.QUIZZES[c.id]);
+
+    const cardHTML = c => {
+      const r = labState.quiz[c.id] || {};
+      const tried = typeof r.best === 'number';
+      const best = tried ? Math.max(0, Math.min(100, r.best)) : 0;
+      const passed = Boolean(r.passed);
+      return `
+        <article class="card qh-card ${passed ? 'is-passed' : ''}">
+          <div class="qh-top">
+            <span class="card-icon sm"><i class="bi ${escapeHTML(c.icon)}" aria-hidden="true"></i></span>
+            <div class="qh-heading">
+              <h3 class="card-title qh-title">${escapeHTML(tx(c.title))}</h3>
+              <span class="qh-meta">${escapeHTML(fill(t('qz.questions'), { n: L.QUIZZES[c.id].length }))}</span>
+            </div>
+            <span class="qh-badge">${passed ? '<i class="bi bi-patch-check-fill" aria-hidden="true"></i> ' : ''}${escapeHTML(t(passed ? 'qz.passed' : 'qz.notYet'))}</span>
+          </div>
+          <div class="qh-best"><span>${escapeHTML(t('qz.best'))}</span><strong dir="ltr">${tried ? best + '%' : '—'}</strong></div>
+          <div class="progress" aria-hidden="true"><span style="width:${best}%"></span></div>
+          <div class="qh-actions">
+            <button type="button" class="btn ${tried ? 'btn-outline' : 'btn-primary'} btn-sm" data-open-quiz="${c.id}"><i class="bi ${tried ? 'bi-arrow-counterclockwise' : 'bi-play-fill'}" aria-hidden="true"></i><span>${escapeHTML(t(tried ? 'qz.retake' : 'qz.start'))}</span></button>
+            ${passed ? `<button type="button" class="btn btn-ghost btn-sm" data-open-cert="${c.id}"><i class="bi bi-award" aria-hidden="true"></i><span>${escapeHTML(t('qz.cert'))}</span></button>` : ''}
+            <button type="button" class="btn btn-ghost btn-sm" data-hub-course="${c.id}"><i class="bi bi-journal-text" aria-hidden="true"></i><span>${escapeHTML(t('qz.course'))}</span></button>
+          </div>
+        </article>`;
+    };
+
+    const render = () => {
+      const passed = courses.filter(c => labState.quiz[c.id] && labState.quiz[c.id].passed).length;
+      summary.textContent = fill(t('qz.summary'), { passed, total: courses.length });
+      bar.style.width = (courses.length ? (passed / courses.length) * 100 : 0) + '%';
+      hub.innerHTML = courses.map(cardHTML).join('');
+    };
+    hub.addEventListener('click', e => {
+      const b = e.target.closest('[data-hub-course]');
+      if (b) M.openCourse(b.dataset.hubCourse);
+    });
+    render();
+    changeListeners.push(render);
+    refreshers.push(render);
+    M.onLangChange(render);
   }
 
   /* =======================================================
@@ -996,6 +1116,7 @@
      ======================================================= */
   function initGlossary() {
     const grid = $('#glossary-grid');
+    if (!grid) return null;
     const filters = $('#glossary-filters');
     const search = $('#glossary-search');
     let cat = 'all';
@@ -1029,15 +1150,17 @@
     renderFilters();
     render();
 
-    return {
+    const api = {
       show(term) {
         cat = 'all';
-        query = term;
-        search.value = term;
+        query = String(term || '');
+        search.value = query;
         renderFilters();
         render();
       }
     };
+    M.registerAction('glossary', term => api.show(term));
+    return api;
   }
 
   /* =======================================================
@@ -1106,18 +1229,19 @@
      ======================================================= */
   function registerSearch(tabs, glossary, privacy) {
     const both = key => `${I18N.en[key] || ''} ${I18N.ar[key] || ''}`;
-    const goLab = index => () => M.goTo($('#security-lab'), () => tabs.select(index));
+    const goLab = index => () => M.openSection('security-lab', 'labTab', index);
     ext.searchProviders.push(() => {
       const items = [];
       [['pw.tab', 'bi-key', 'password strength generator'], ['cx.tab', 'bi-lock', 'caesar base64 hex sha-256 hash encryption encoding'],
-        ['ph.tab', 'bi-envelope-exclamation', 'phishing email game'], ['ctf.tab', 'bi-flag', 'ctf capture the flag challenge']]
+        ['ph.tab', 'bi-envelope-exclamation', 'phishing email game']]
         .forEach(([key, icon, extra], i) => items.push({ type: 'search.lab', icon, title: t(key), sub: t('seclab.title'), terms: `${both(key)} ${extra}`, go: goLab(i) }));
-      L.CTF.forEach(c => items.push({ type: 'search.challenge', icon: c.icon, title: tx(c.title), sub: tx(c.cat), terms: `${c.title.en} ${c.title.ar} ${c.cat.en} ${c.cat.ar}`, go: goLab(3) }));
+      items.push({ type: 'search.lab', icon: 'bi-flag', title: t('ctf.tab'), sub: t('nav.ctf'), terms: `${both('ctf.tab')} ${both('nav.ctf')} ctf capture the flag challenge`, go: () => M.openSection('ctf') });
+      L.CTF.forEach(c => items.push({ type: 'search.challenge', icon: c.icon, title: tx(c.title), sub: tx(c.cat), terms: `${c.title.en} ${c.title.ar} ${c.cat.en} ${c.cat.ar}`, go: () => M.openSection('ctf', 'ctf', c.id) }));
       L.GLOSSARY.forEach(g => items.push({
         type: 'search.term', icon: 'bi-book', title: state.lang === 'ar' ? g.ar : g.en, sub: tx(g.def),
-        terms: `${g.en} ${g.ar}`, go: () => M.goTo($('#glossary'), () => glossary.show(g.en))
+        terms: `${g.en} ${g.ar}`, go: () => M.openSection('glossary', 'glossary', g.en)
       }));
-      items.push({ type: 'search.section', icon: 'bi-book', title: t('gl.title'), sub: '#glossary', terms: both('gl.title') + ' glossary', go: () => M.goTo($('#glossary')) });
+      items.push({ type: 'search.section', icon: 'bi-book', title: t('gl.title'), sub: '#glossary', terms: both('gl.title') + ' glossary', go: () => M.openSection('glossary') });
       items.push({ type: 'search.section', icon: 'bi-shield-lock', title: t('privacy.title'), sub: t('privacy.kicker'), terms: both('privacy.title') + ' privacy data', go: () => privacy.open() });
       return items;
     });
@@ -1133,6 +1257,7 @@
   safe('phishing game', initPhishing);
   safe('ctf', initCTF);
   safe('quiz', initQuiz);
+  safe('quiz hub', initQuizHub);
   const glossary = safe('glossary', initGlossary) || { show() {} };
   const privacy = safe('privacy', initPrivacy) || { open() {} };
   safe('search entries', () => registerSearch(tabs, glossary, privacy));

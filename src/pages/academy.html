@@ -1,0 +1,23 @@
+<!-- ===================== ACADEMY ===================== -->
+    <section id="academy" class="section section-alt" aria-labelledby="academy-title">
+      <div class="container">
+
+        <div class="toolbar reveal">
+          <label class="search-field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <span class="sr-only" data-i18n="academy.searchLabel">Search courses and lessons</span>
+            <input type="search" id="course-search" class="input" autocomplete="off" data-i18n-placeholder="academy.search" placeholder="Search courses and lessons…">
+          </label>
+          <div class="filter-bar" id="course-filters" role="group" data-i18n-aria="filter.label" aria-label="Filter cards">
+            <button type="button" class="chip is-active" data-filter="all" aria-pressed="true" data-i18n="ui.all">All</button>
+            <button type="button" class="chip" data-filter="1" aria-pressed="false" data-i18n="level.1">Beginner</button>
+            <button type="button" class="chip" data-filter="2" aria-pressed="false" data-i18n="level.2">Intermediate</button>
+            <button type="button" class="chip" data-filter="3" aria-pressed="false" data-i18n="level.3">Advanced</button>
+          </div>
+        </div>
+        <p class="result-count" id="course-count" aria-live="polite"></p>
+        <div class="card-grid course-grid" id="course-grid"></div>
+        <p class="empty-state" id="course-empty" hidden><i class="bi bi-journal-x" aria-hidden="true"></i> <span data-i18n="academy.empty">No courses or lessons match your search.</span></p>
+        <p class="academy-note reveal"><i class="bi bi-patch-question" aria-hidden="true"></i> <span data-i18n="quiz.note">Every course has a short quiz. Score 80% or more to download a certificate of completion.</span></p>
+      </div>
+    </section>

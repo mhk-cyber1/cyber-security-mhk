@@ -9,21 +9,34 @@ A bilingual (Arabic / English) cyber security learning platform in a SOC style.
 
 ## بالعربي
 
-### شنو يحتوي الموقع
-| القسم | الوصف |
-|---|---|
-| الرئيسية | خلفية شبكة متحركة، عدّادات، تأثيرات Glitch |
-| المسارات والأدوات | ثمانية مجالات، أدوات أمنية مع فلترة وبحث |
-| OWASP Top 10 وحماية الويب | شرح الثغرات وطرق الحماية |
-| مختبر الشبكات | مخطط شبكة تفاعلي وتحليل الحزم |
-| **مختبر الأمان** (جديد) | فاحص قوة كلمة المرور، مولّد كلمات مرور، مختبر تشفير (Caesar، Base64، Hex، SHA-256)، لعبة كشف التصيّد، تحديات CTF |
-| الأكاديمية | ثمانية كورسات مع تتبع التقدم، **اختبار لكل كورس، وشهادة PNG** (جديد) |
-| **القاموس** (جديد) | 42 مصطلحاً مع بحث وتصنيف |
-| لوحة SOC | رسوم بيانية حية (Chart.js) |
-| الطرفية | طرفية تفاعلية تعليمية |
-| التواصل | نموذج تواصل يتحقق من المدخلات |
-| **سياسة الخصوصية** (جديد) | تعرض ما يحفظه الموقع، مع زر لحذفه كله |
-| **الوضع الفاتح** (جديد) | زر الشمس/القمر في الأعلى |
+### صفحات الموقع
+كل موضوع صار بصفحة مستقلة، وفوق كل صفحة قائمة رئيسية فيها ثلاث مجموعات منسدلة: **تعلّم** و**تدرّب** و**استكشف**.
+
+| الصفحة | الملف | المحتوى |
+|---|---|---|
+| الرئيسية | `index.html` | واجهة متحركة، دليل لكل الصفحات، مسار تعلّم من 5 خطوات |
+| المبادئ الأساسية | `fundamentals.html` | **موضوع كامل بالعربي والإنجليزي**: مثلث CIA، الخطر، الضوابط، Zero Trust، سلسلة القتل، دراسة حالة Equifax، أطر NIST و ISO، أسئلة "اختبر نفسك" ومصادر |
+| الاختراق الأخلاقي | `ethical-hacking.html` | مراحل اختبار الاختراق |
+| الأكاديمية | `academy.html` | ثمانية كورسات مع تتبع التقدم |
+| القاموس | `glossary.html` | 42 مصطلحاً مع بحث وتصنيف |
+| مختبر الأمان | `security-lab.html` | فاحص كلمات المرور، مختبر التشفير، لعبة كشف التصيّد |
+| تحديات CTF | `ctf.html` | ستة ألغاز لالتقاط العلم |
+| الاختبارات والشهادات | `quizzes.html` | اختبار كل كورس، أفضل نتيجة، وتحميل الشهادة |
+| الأدوات | `tools.html` | مكتبة أدوات أمنية مع فلترة وبحث |
+| مختبر الشبكات | `network-lab.html` | مخطط شبكة تفاعلي وحاسبة الشبكات الفرعية |
+| مركز SOC | `soc.html` | لوحة مراقبة حية وطرفية تعليمية |
+| من نحن | `about.html` | الرسالة ونموذج التواصل |
+| 404 | `404.html` | تظهر عند فتح رابط غير موجود |
+
+صفحات المواضيع فيها: فهرس جانبي يتبع القراءة، شريط تقدّم القراءة، وقت القراءة، أقسام "تعمّق أكثر" اختيارية، وأسئلة سريعة في النهاية.
+
+### تعديل الصفحات
+الهيدر والفوتر والقائمة مكتوبة **مرة وحدة** داخل `tools/build.js`، ومحتوى كل صفحة داخل `src/pages/`.
+بعد أي تعديل شغّل هذا الأمر حتى تنبني الصفحات من جديد:
+```bash
+node tools/build.js
+```
+لإضافة موضوع جديد: انسخ `src/pages/fundamentals.html` كقالب، وأضف الصفحة إلى `PAGES` و `GROUPS` و `PAGE_META` في `tools/build.js`، ثم شغّل أمر البناء.
 
 ### طريقة الفتح (بدون أي شيء إضافي)
 افتح ملف `index.html` بالضغط عليه مرتين. كل الملفات موجودة داخل المجلد (الخطوط، الأيقونات، المكتبات)، لذلك يشتغل **بدون إنترنت**.
@@ -45,7 +58,7 @@ node server/server.js
 **GitHub Pages** (النسخة الثابتة، مجاناً):
 1. سوّ حساب على github.com.
 2. سوّ مستودع جديد عام (Public)، مثلاً `cyber-security-mhk`.
-3. ارفع محتويات المجلد: `index.html` و `style.css` و `script.js` ومجلد `assets`. استخدم **Add file → Upload files**.
+3. ارفع كل ملفات `.html` الموجودة بالمجلد الرئيسي، و `style.css` و `script.js` ومجلد `assets` (ومعها ملف `.nojekyll`). استخدم **Add file → Upload files**.
 4. افتح **Settings → Pages**. من **Source** اختر `Deploy from a branch`، ثم `main` و `/ (root)`، ثم **Save**.
 5. بعد دقيقة أو دقيقتين يصير الرابط: `https://اسم-حسابك.github.io/cyber-security-mhk/`
 
@@ -98,16 +111,28 @@ node server/server.js
 State-changing requests must send `X-MHK: 1` and `Content-Type: application/json`, and must come from the same origin.
 
 ### Free hosting
-- **GitHub Pages:** upload `index.html`, `style.css`, `script.js` and `assets/` to a public repo, then open **Settings → Pages → Deploy from a branch → main / root**.
+- **GitHub Pages:** upload every root `.html` page, `style.css`, `script.js`, `assets/` and `.nojekyll` to a public repo, then open **Settings → Pages → Deploy from a branch → main / root**.
 - **Netlify Drop:** drag the folder onto app.netlify.com/drop.
 - **Server:** any Node.js host (for example Render or Railway). Use the start command `npm start` and set `TRUST_PROXY=1`.
 
 ### Lighthouse
 Open Chrome DevTools (`F12`) → **Lighthouse** → **Analyze page load**. Audit the served version (localhost:3000 or the deployed URL), not `file://`.
 
+### Pages and build
+Every topic has its own page, with a top menu of three dropdown groups (Learn, Practice, Explore), a breadcrumb and a page header.
+The shared head, header, footer and dialogs live once in `tools/build.js`; each page's content lives in `src/pages/`.
+After editing, rebuild the pages with `node tools/build.js` (or `npm run build`). The builder refuses to write inline scripts or `on*=` handlers, so the CSP stays strict.
+Old one-page links such as `/#academy` still work: they redirect to the new page.
+
 ### Project structure
 ```
-index.html, style.css, script.js     core site
+*.html (root)                        built pages: index, fundamentals, ethical-hacking, academy, glossary,
+                                     security-lab, ctf, quizzes, tools, network-lab, soc, about, 404
+src/pages/                           page content (edit these, then rebuild)
+tools/build.js                       zero-dependency static page builder
+style.css, script.js                 core styles and scripts (menu, search, sections)
+assets/pages.css, pages-data.js      multi-page layout, mega menu, topic template, page strings
+assets/topic.js                      topic pages: table of contents, reading progress, self-check questions
 assets/data.js                       content and translations
 assets/labs-data.js, labs.js/.css    Security Lab, quizzes, glossary, privacy, light theme
 assets/server-sync.js                optional server mode (accounts, sync, contact)

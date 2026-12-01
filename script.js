@@ -97,7 +97,8 @@
     const html = document.documentElement;
     html.lang = state.lang;
     html.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
-    document.title = t('meta.title');
+    const titleKey = html.dataset.titleKey;
+    document.title = titleKey && titleKey !== 'meta.title' ? `${t(titleKey)} — CYBER SECURITY MHK` : t('meta.title');
     $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
     $$('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
     $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
@@ -105,6 +106,7 @@
     $$('.glitch').forEach(el => { el.dataset.text = el.textContent; });
     const label = $('#lang-label');
     if (label) { label.textContent = t('ui.langLabel'); label.lang = state.lang === 'ar' ? 'en' : 'ar'; }
+    html.classList.remove('i18n-wait');
   }
 
   function setLanguage(lang) {
@@ -362,18 +364,103 @@
 
   let closeMenu = () => {};
 
+  /* ---------- Multi-page routing ----------
+     Each section lives on its own page. openSection() scrolls to it when it is on this
+     page; otherwise it opens the right page and asks it (via sessionStorage) to run an
+     action after loading, e.g. "open the Nmap card" or "select the crypto tab". */
+  const PAGE_OF = {
+    'cyber-security': 'fundamentals.html#cyber-security', topic: 'fundamentals.html',
+    'ethical-hacking': 'ethical-hacking.html', tools: 'tools.html', 'network-lab': 'network-lab.html',
+    academy: 'academy.html', glossary: 'glossary.html', 'security-lab': 'security-lab.html',
+    ctf: 'ctf.html', quizzes: 'quizzes.html', dashboard: 'soc.html', terminal: 'soc.html#terminal',
+    about: 'about.html', contact: 'about.html#contact', home: 'index.html'
+  };
+  const actions = {};
+  const PENDING = 'mhk:pending';
+  const registerAction = (name, fn) => { actions[name] = fn; };
+
+  function openSection(id, action, arg) {
+    const run = action && actions[action] ? () => safe('action ' + action, () => actions[action](arg)) : null;
+    const target = document.getElementById(id);
+    if (target) { closeMenu(); goTo(target, run); return; }
+    const page = PAGE_OF[id];
+    if (!page) { if (run) run(); return; }
+    if (action) {
+      try { sessionStorage.setItem(PENDING, JSON.stringify({ action, arg })); } catch { /* storage blocked: just open the page */ }
+    }
+    location.href = page;
+  }
+
+  function runPendingAction() {
+    let job = null;
+    try { job = JSON.parse(sessionStorage.getItem(PENDING)); sessionStorage.removeItem(PENDING); } catch { job = null; }
+    if (!job || typeof job.action !== 'string' || !actions[job.action]) return;
+    setTimeout(() => safe('pending action', () => actions[job.action](job.arg)), state.reducedMotion ? 60 : 420);
+  }
+
   function initNav() {
     const header = $('#site-header');
     const nav = $('#main-nav');
     const menuBtn = $('#menu-btn');
     const backdrop = $('#nav-backdrop');
     const indicator = $('.nav-indicator');
-    const links = $$('.nav-link');
-    let current = links[0];
+    const groups = $$('.nav-group', nav);
+    const isDrawer = () => window.innerWidth <= 1240;
+    const current = $('.nav-list > li > .nav-link.is-active', nav);
 
     const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 20);
     window.addEventListener('scroll', rafThrottle(onScroll), { passive: true });
     onScroll();
+
+    // Dropdown groups: hover or click on desktop, accordion inside the mobile drawer
+    const setGroup = (group, open) => {
+      group.classList.toggle('is-open', open);
+      $('.nav-trigger', group).setAttribute('aria-expanded', String(open));
+    };
+    const closeGroups = except => groups.forEach(g => { if (g !== except && g.classList.contains('is-open')) setGroup(g, false); });
+    groups.forEach(group => {
+      const trigger = $('.nav-trigger', group);
+      const items = $$('.nav-item', group);
+      let timer = 0;
+      let byHover = false;
+      trigger.addEventListener('click', () => {
+        // A click right after the menu opened on hover keeps it open instead of closing it
+        const open = byHover ? true : !group.classList.contains('is-open');
+        byHover = false;
+        if (!isDrawer()) closeGroups(group);
+        setGroup(group, open);
+      });
+      trigger.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowDown' || isDrawer()) return;
+        e.preventDefault();
+        closeGroups(group);
+        setGroup(group, true);
+        items[0]?.focus();
+      });
+      group.addEventListener('keydown', e => {
+        const i = items.indexOf(document.activeElement);
+        if (i < 0 || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items[next].focus();
+      });
+      group.addEventListener('pointerenter', e => {
+        if (e.pointerType !== 'mouse' || isDrawer()) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (!group.classList.contains('is-open')) byHover = true;
+          closeGroups(group);
+          setGroup(group, true);
+        }, 70);
+      });
+      group.addEventListener('pointerleave', e => {
+        if (e.pointerType !== 'mouse' || isDrawer()) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => { byHover = false; setGroup(group, false); }, 220);
+      });
+      group.addEventListener('focusout', e => { if (!isDrawer() && !group.contains(e.relatedTarget)) setGroup(group, false); });
+    });
+    document.addEventListener('click', e => { if (!isDrawer() && !e.target.closest('.nav-group')) closeGroups(); });
 
     // Mobile drawer
     const setMenu = open => {
@@ -381,6 +468,7 @@
       menuBtn.setAttribute('aria-expanded', String(open));
       document.body.classList.toggle('menu-open', open);
       if (open) {
+        groups.forEach(g => setGroup(g, g.classList.contains('has-active')));
         backdrop.hidden = false;
         requestAnimationFrame(() => backdrop.classList.add('is-visible'));
         setTimeout(() => $('.nav-link', nav)?.focus(), 60);
@@ -389,57 +477,50 @@
         setTimeout(() => { if (!nav.classList.contains('is-open')) backdrop.hidden = true; }, 300);
       }
     };
-    closeMenu = () => { if (nav.classList.contains('is-open')) setMenu(false); };
+    closeMenu = () => { if (nav.classList.contains('is-open')) setMenu(false); closeGroups(); };
     menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
     $('#nav-close').addEventListener('click', () => { setMenu(false); menuBtn.focus(); });
     backdrop.addEventListener('click', () => setMenu(false));
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
+      if (e.key !== 'Escape') return;
+      if (nav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); return; }
+      const open = groups.find(g => g.classList.contains('is-open'));
+      if (open) { setGroup(open, false); $('.nav-trigger', open).focus(); }
     });
-    window.addEventListener('resize', debounce(() => { if (window.innerWidth > 1240) closeMenu(); }, 150));
+    window.addEventListener('resize', debounce(() => {
+      if (isDrawer()) return;
+      if (nav.classList.contains('is-open')) setMenu(false);
+      closeGroups();
+    }, 150));
 
-    // Animated active-section indicator
+    // Animated underline under the current page's menu entry
     const moveIndicator = link => {
       if (!indicator) return;
-      if (!link || window.innerWidth <= 1240) { indicator.style.opacity = '0'; return; }
+      if (!link || isDrawer()) { indicator.style.opacity = '0'; return; }
       const navRect = nav.getBoundingClientRect();
       const r = link.getBoundingClientRect();
       indicator.style.width = (r.width * 0.62) + 'px';
       indicator.style.left = (r.left - navRect.left + r.width * 0.19) + 'px';
       indicator.style.opacity = '1';
     };
-    const setActive = id => {
-      links.forEach(l => {
-        const on = l.getAttribute('href') === '#' + id;
-        l.classList.toggle('is-active', on);
-        if (on) { l.setAttribute('aria-current', 'location'); current = l; }
-        else l.removeAttribute('aria-current');
-      });
-      moveIndicator(current);
-    };
-    links.forEach(l => {
-      l.addEventListener('mouseenter', () => moveIndicator(l));
-      l.addEventListener('mouseleave', () => moveIndicator(current));
+    $$('.nav-list > li', nav).forEach(li => {
+      const link = $('.nav-link', li);
+      li.addEventListener('mouseenter', () => moveIndicator(link));
+      li.addEventListener('mouseleave', () => moveIndicator(current));
     });
     window.addEventListener('resize', debounce(() => moveIndicator(current), 120));
     onLangChange(() => requestAnimationFrame(() => moveIndicator(current)));
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moveIndicator(current));
     requestAnimationFrame(() => moveIndicator(current));
 
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      links.forEach(l => { const s = document.getElementById(l.getAttribute('href').slice(1)); if (s) io.observe(s); });
-    }
-
-    // Smooth in-page navigation for every internal link
+    // Smooth scrolling for links that point to a section of this same page
     document.addEventListener('click', e => {
-      const a = e.target.closest('a[href^="#"]');
-      if (!a) return;
-      const hash = a.getAttribute('href');
-      if (hash.length < 2) return;
-      const target = document.getElementById(hash.slice(1));
+      const a = e.target.closest('a[href*="#"]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      let url;
+      try { url = new URL(a.getAttribute('href'), location.href); } catch { return; }
+      if (url.pathname !== location.pathname || url.search !== location.search || url.hash.length < 2) return;
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
       if (!target) return;
       e.preventDefault();
       closeMenu();
@@ -883,6 +964,7 @@
   }
 
   function initTopics() {
+    if (!$('#topics-grid')) return;
     renderTopics();
     setupChips($('#topic-filters'), filter => { state.topicFilter = filter; applyTopicFilter(true); });
     $('#topics-grid').addEventListener('click', e => {
@@ -957,6 +1039,7 @@
   }
 
   function initHacking() {
+    if (!$('#hack-tabs')) return;
     renderHackTabs();
     const list = $('#hack-tabs');
     list.addEventListener('click', e => {
@@ -1053,6 +1136,7 @@
   }
 
   function initTools() {
+    if (!$('#tools-grid')) return;
     renderToolFilters();
     renderTools();
     setupChips($('#tool-filters'), filter => { state.toolFilter = filter; applyToolFilter(true); });
@@ -1256,6 +1340,7 @@
   }
 
   function initNetworkLab() {
+    if (!$('#topology')) return;
     renderConcepts();
     renderTopology();
     renderInspector();
@@ -1273,6 +1358,17 @@
       if (node) selectNode(node.dataset.node);
     });
     $('#ip-form').addEventListener('submit', e => { e.preventDefault(); renderAnalyzer(); });
+
+    // "Check it in the subnet analyzer" buttons inside the topic article
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-try-ip]');
+      if (!btn) return;
+      const input = $('#ip-input');
+      input.value = btn.dataset.tryIp;
+      renderAnalyzer();
+      ($('#lab-analyzer') || input).scrollIntoView({ behavior: state.reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      input.focus({ preventScroll: true });
+    });
 
     onLangChange(() => { renderConcepts(); renderTopology(); renderInspector(); renderAnalyzer(); });
   }
@@ -1473,6 +1569,10 @@
   }
 
   function initAcademy() {
+    const total = COURSES.reduce((sum, c) => sum + c.lessons.en.length, 0);
+    const stat = $('#stat-lessons');
+    if (stat) stat.dataset.count = String(total);
+    if (!$('#course-grid')) return;
     renderCourses();
     setupChips($('#course-filters'), filter => { state.courseFilter = filter; applyCourseFilter(true); });
     $('#course-search').addEventListener('input', debounce(e => { state.courseQuery = e.target.value; applyCourseFilter(true); }, 160));
@@ -1480,9 +1580,6 @@
       const btn = e.target.closest('[data-course]');
       if (btn) openCourse(btn.dataset.course);
     });
-    const total = COURSES.reduce((sum, c) => sum + c.lessons.en.length, 0);
-    const stat = $('#stat-lessons');
-    if (stat) stat.dataset.count = String(total);
     onLangChange(() => renderCourses(true));
   }
 
@@ -1491,6 +1588,7 @@
      ======================================================= */
   function initDashboard() {
     const section = $('#dashboard');
+    if (!section) return;
     const feed = $('#event-feed');
     const logBox = $('#activity-log');
     const charts = {};
@@ -2098,21 +2196,28 @@
     let active = 0;
 
     const both = obj => (obj && typeof obj === 'object' ? [obj.en, obj.ar].flat().join(' ') : String(obj || ''));
-    const section = (id, after) => () => goTo(document.getElementById(id), after);
+    const section = (id, action, arg) => () => openSection(id, action, arg);
+    const enAr = key => `${I18N.en[key] || ''} ${I18N.ar[key] || ''}`;
 
     const buildIndex = () => {
       const items = [];
-      TOPICS.forEach(x => items.push({ type: 'search.topic', icon: x.icon, title: tx(x.title), sub: tx(x.short), terms: both(x.title) + both(x.short), go: section('cyber-security', () => openTopic(x.id)) }));
-      HACK_MODULES.forEach((m, i) => items.push({ type: 'search.module', icon: m.icon, title: tx(m.title), sub: tx(m.body), terms: both(m.title) + both(m.body), go: section('ethical-hacking', () => selectHackTab(i)) }));
-      TOOLS.forEach(x => items.push({ type: 'search.tool', icon: x.icon, title: x.name, sub: tx(x.func), terms: x.name + both(x.func) + both(x.short) + both(TOOL_CATEGORIES[x.cat]), go: section('tools', () => openTool(x.id)) }));
-      NET_CONCEPTS.forEach((c, i) => items.push({ type: 'search.concept', icon: c.icon, title: tx(c.title), sub: tx(c.body), terms: both(c.title) + both(c.body), go: section('network-lab', () => selectConcept(i)) }));
-      NET_NODES.forEach(n => items.push({ type: 'search.device', icon: n.icon, title: tx(n.title), sub: tx(n.role), terms: both(n.title) + both(n.type), go: section('network-lab', () => selectNode(n.id)) }));
+      TOPICS.forEach(x => items.push({ type: 'search.topic', icon: x.icon, title: tx(x.title), sub: tx(x.short), terms: both(x.title) + both(x.short), go: section('cyber-security', 'topic', x.id) }));
+      HACK_MODULES.forEach((m, i) => items.push({ type: 'search.module', icon: m.icon, title: tx(m.title), sub: tx(m.body), terms: both(m.title) + both(m.body), go: section('ethical-hacking', 'hack', i) }));
+      TOOLS.forEach(x => items.push({ type: 'search.tool', icon: x.icon, title: x.name, sub: tx(x.func), terms: x.name + both(x.func) + both(x.short) + both(TOOL_CATEGORIES[x.cat]), go: section('tools', 'tool', x.id) }));
+      NET_CONCEPTS.forEach((c, i) => items.push({ type: 'search.concept', icon: c.icon, title: tx(c.title), sub: tx(c.body), terms: both(c.title) + both(c.body), go: section('network-lab', 'concept', i) }));
+      NET_NODES.forEach(n => items.push({ type: 'search.device', icon: n.icon, title: tx(n.title), sub: tx(n.role), terms: both(n.title) + both(n.type), go: section('network-lab', 'node', n.id) }));
       COURSES.forEach(c => {
-        items.push({ type: 'search.course', icon: c.icon, title: tx(c.title), sub: tx(c.desc), terms: both(c.title) + both(c.desc), go: section('academy', () => openCourse(c.id)) });
-        c.lessons.en.forEach((l, i) => items.push({ type: 'search.lesson', icon: 'bi-journal-text', title: tx(c.lessons)[i], sub: tx(c.title), terms: l + ' ' + c.lessons.ar[i], go: section('academy', () => openCourse(c.id)) }));
+        items.push({ type: 'search.course', icon: c.icon, title: tx(c.title), sub: tx(c.desc), terms: both(c.title) + both(c.desc), go: section('academy', 'course', c.id) });
+        c.lessons.en.forEach((l, i) => items.push({ type: 'search.lesson', icon: 'bi-journal-text', title: tx(c.lessons)[i], sub: tx(c.title), terms: l + ' ' + c.lessons.ar[i], go: section('academy', 'course', c.id) }));
       });
       [['dashboard', 'nav.dashboard', 'bi-speedometer2'], ['terminal', 'term.title', 'bi-terminal'], ['about', 'about.title', 'bi-people'], ['contact', 'nav.contact', 'bi-envelope']]
-        .forEach(([id, key, icon]) => items.push({ type: 'search.section', icon, title: t(key), sub: '#' + id, terms: I18N.en[key] + ' ' + I18N.ar[key], go: section(id) }));
+        .forEach(([id, key, icon]) => items.push({ type: 'search.section', icon, title: t(key), sub: '#' + id, terms: enAr(key), go: section(id) }));
+      // Every page of the menu is searchable by its name and description
+      $$('#main-nav .nav-item').forEach(a => {
+        const name = $('strong', a);
+        const desc = $('small', a);
+        items.push({ type: 'search.page', icon: $('i', a).className.replace('bi ', ''), title: name.textContent, sub: desc.textContent, terms: enAr(name.dataset.i18n) + ' ' + enAr(desc.dataset.i18n), go: () => { location.href = a.getAttribute('href'); } });
+      });
       ext.searchProviders.forEach(provider => safe('search provider', () => items.push(...provider())));
       return items;
     };
@@ -2171,6 +2276,7 @@
     };
 
     $('#search-btn').addEventListener('click', openSearch);
+    document.addEventListener('click', e => { if (e.target.closest('[data-open-search]')) openSearch(); });
     $('#search-close').addEventListener('click', closeSearch);
     dlg.addEventListener('click', e => { if (e.target === dlg) closeSearch(); });
     input.addEventListener('input', debounce(render, 90));
@@ -2259,6 +2365,18 @@
   safe('particles', initParticles);
   safe('parallax', initParallax);
   safe('reveal', () => { observeReveal(); observeCounters(); bindTilt(); });
+  safe('page actions', () => {
+    registerAction('topic', openTopic);
+    registerAction('hack', i => selectHackTab(Number(i)));
+    registerAction('tool', openTool);
+    registerAction('concept', i => selectConcept(Number(i)));
+    registerAction('node', selectNode);
+    registerAction('course', openCourse);
+    document.addEventListener('DOMContentLoaded', runPendingAction);
+    // Old one-page links (…/#academy) still work: open the page that now holds that section
+    const old = decodeURIComponent(location.hash.slice(1));
+    if (old && !document.getElementById(old) && PAGE_OF[old]) location.replace(PAGE_OF[old]);
+  });
   safe('contact text', () => {
     const setText = () => { const el = $('#success-text'); if (el) el.textContent = t(el.dataset.mode === 'server' ? 'contact.successServer' : 'contact.success'); };
     setText();
@@ -2272,7 +2390,7 @@
   window.MHK = Object.freeze({
     DATA, state, store, safe, t, tx, ext,
     $, $$, sleep, pad, clamp, rand, randInt, pick, debounce, norm, escapeHTML, highlight,
-    toast, Sound, Modal, goTo, checkList,
+    toast, Sound, Modal, goTo, checkList, openSection, registerAction,
     onLangChange, onMotionChange, observeReveal, bindTilt, setupChips, tablistKeys, createLoop,
     applyStaticTranslations, getProgress: () => progress, setProgress, openCourse
   });
