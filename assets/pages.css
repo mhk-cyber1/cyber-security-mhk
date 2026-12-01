@@ -511,6 +511,10 @@ html:not([lang='ar']) .lang-block[data-lang='ar'] { display: none; }
 .t-cards { display: grid; gap: 16px; margin: 20px 0; }
 .t-cards.cols-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 .t-cards.cols-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+/* Eight cards: keep the rows even (4, 2 or 1 per row) instead of 3 + 3 + 2 */
+.t-cards.cols-4.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1240px) { .t-cards.cols-4.even { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .t-cards.cols-4.even { grid-template-columns: minmax(0, 1fr); } }
 .t-card {
   position: relative;
   padding: 22px;
@@ -585,6 +589,23 @@ html:not([lang='ar']) .lang-block[data-lang='ar'] { display: none; }
   color: var(--green);
   unicode-bidi: isolate;
 }
+
+/* Keyboard keys inside topics (ctf.html: Ctrl + U, F12) */
+.topic-article kbd {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  line-height: 1.5;
+  color: var(--text);
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+/* Small action buttons inside table cells (ctf.html: "Open" a challenge) */
+.t-table td .btn-sm { white-space: nowrap; }
 
 .t-table-wrap { margin: 20px 0; overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); background: rgba(0, 0, 0, 0.2); }
 .t-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.55; }

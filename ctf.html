@@ -7,13 +7,13 @@
   <!-- Privacy: never tell other sites which page a visitor came from -->
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Beginner-friendly capture-the-flag cybersecurity challenges that run in your browser.">
+  <meta name="description" content="Capture the Flag explained in English and Arabic: CTF formats and categories, a solving method, recognising encodings, file signatures and hashes, web, forensics and crypto basics, rules, where to practise and the DARPA Cyber Grand Challenge, plus six browser challenges.">
   <meta name="theme-color" content="#06080b">
   <meta name="color-scheme" content="dark light">
   <meta property="og:site_name" content="CYBER SECURITY MHK">
   <meta property="og:type" content="website">
   <meta property="og:title" content="CTF Challenges — CYBER SECURITY MHK">
-  <meta property="og:description" content="Beginner-friendly capture-the-flag cybersecurity challenges that run in your browser.">
+  <meta property="og:description" content="Capture the Flag explained in English and Arabic: CTF formats and categories, a solving method, recognising encodings, file signatures and hashes, web, forensics and crypto basics, rules, where to practise and the DARPA Cyber Grand Challenge, plus six browser challenges.">
   <title>CTF Challenges — CYBER SECURITY MHK</title>
 
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -36,6 +36,7 @@
   <script src="assets/pages-data.js" defer></script>
   <script src="script.js" defer></script>
   <script src="assets/labs.js" defer></script>
+  <script src="assets/topic.js" defer></script>
   <script src="assets/server-sync.js" defer></script>
 
   <noscript><style>.loader{display:none !important}html.i18n-wait body{visibility:visible !important}</style></noscript>
@@ -157,15 +158,717 @@
           <div class="page-hero-text">
             <span class="section-kicker"><span data-i18n="nav.practice">Practice</span></span>
             <h1 class="section-title page-title" id="ctf-page-title" data-i18n="ctfp.title">CTF Challenges</h1>
-            <p class="section-sub" data-i18n="ctfp.sub">Six beginner-friendly puzzles. Find each hidden flag in the form MHK{...}.</p>
+            <p class="section-sub" data-i18n="ctfp.sub">Learn how capture-the-flag competitions work, then find six hidden flags in the form MHK{...}.</p>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- ===================== CTF ===================== -->
-    <section id="ctf" class="section" aria-labelledby="ctf-page-title">
+    <!-- ===================== TOPIC: CAPTURE THE FLAG =====================
+         Same template as fundamentals.html (see assets/topic.js):
+         one article block per language, every <h2 id> becomes a table-of-contents entry.
+         The live challenges follow the article. -->
+    <div class="topic-wrap" id="topic" data-topic="ctf">
+      <div class="container topic-layout">
+        <aside class="topic-aside">
+          <div class="topic-meta">
+            <div><span class="topic-meta-label" data-i18n="topic.level">Level</span><strong data-i18n="topic.beginner">Beginner</strong></div>
+            <div><span class="topic-meta-label"><i class="bi bi-clock" aria-hidden="true"></i></span><strong id="topic-read">—</strong></div>
+            <div><span class="topic-meta-label" data-i18n="topic.updated">Updated</span><strong dir="ltr">2026-12</strong></div>
+          </div>
+          <details class="toc" id="toc" open>
+            <summary><i class="bi bi-list-nested" aria-hidden="true"></i> <span data-i18n="topic.onPage">On this page</span></summary>
+            <ol class="toc-list" id="toc-list"></ol>
+          </details>
+        </aside>
+
+        <article class="topic-article" id="topic-article">
+
+          <!-- ============================== ENGLISH ============================== -->
+          <div class="lang-block" data-lang="en" lang="en">
+            <p class="t-lead">Capture the Flag (CTF) competitions turn security skills into puzzles. Each challenge hides a secret string, the <em>flag</em>, and you prove you solved it by submitting that string. CTFs are legal, built to be attacked and one of the fastest ways to learn. This topic explains how they work, the skills each category trains and a method for solving challenges you have never seen before.</p>
+
+            <div class="t-goals">
+              <h3><i class="bi bi-bullseye" aria-hidden="true"></i> After this topic you will be able to</h3>
+              <ul>
+                <li>Explain the main CTF formats and challenge categories.</li>
+                <li>Follow a repeatable method when you are stuck.</li>
+                <li>Recognise common encodings, file types and hashes at a glance.</li>
+                <li>Start web, forensics and cryptography challenges with the right tools.</li>
+                <li>Play by the rules and write up what you learned.</li>
+                <li>Solve the six challenges at the bottom of this page.</li>
+              </ul>
+            </div>
+
+            <section class="t-sec">
+              <h2 id="en-what"><span class="t-num">01</span>What is a CTF?</h2>
+              <p>A CTF is a security competition where every challenge contains a flag: a string in a known format such as <code class="t-code" dir="ltr">MHK{...}</code> or <code class="t-code" dir="ltr">picoCTF{...}</code>. Finding it might mean decoding a message, exploiting a web page, carving a file out of a network capture or reversing a program. Submitting the flag earns points. The best-known event, the DEF CON CTF, has run since 1996.</p>
+              <div class="t-cards cols-3">
+                <article class="t-card tone-green">
+                  <span class="t-card-letter" aria-hidden="true"><i class="bi bi-joystick"></i></span>
+                  <h3>Learn by doing</h3>
+                  <p>Each challenge teaches one concept in a hands-on way, and the flag tells you clearly when you got it right.</p>
+                </article>
+                <article class="t-card tone-blue">
+                  <span class="t-card-letter" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+                  <h3>A legal playground</h3>
+                  <p>The targets are built to be attacked, so you can practise offensive techniques without harming anyone.</p>
+                </article>
+                <article class="t-card tone-amber">
+                  <span class="t-card-letter" aria-hidden="true"><i class="bi bi-briefcase"></i></span>
+                  <h3>A career signal</h3>
+                  <p>Many security teams recruit from CTF players, and published write-ups are a strong portfolio.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-formats"><span class="t-num">02</span>CTF formats</h2>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">Format</th><th scope="col">How it works</th><th scope="col">Best for</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Jeopardy</strong></td><td>A board of independent challenges grouped by category, each worth points. Harder challenges are worth more.</td><td>Beginners and most online events</td></tr>
+                    <tr><td><strong>Attack-Defence</strong></td><td>Every team runs the same vulnerable services. You patch your own while exploiting other teams' services to steal their flags.</td><td>Experienced teams; the DEF CON CTF final</td></tr>
+                    <tr><td><strong>King of the Hill</strong></td><td>Teams fight to take control of a shared machine and hold it for as long as possible.</td><td>Practising attack and defence together</td></tr>
+                    <tr><td><strong>Boot-to-root</strong></td><td>A single machine with two flags: one for a normal user and one for full administrator (root) access.</td><td>Practice platforms such as Hack The Box and TryHackMe</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>The challenges on this page are Jeopardy style: six independent puzzles worth 50 to 150 points each.</p>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-categories"><span class="t-num">03</span>Challenge categories</h2>
+              <div class="t-cards cols-4 even">
+                <article class="t-card mini"><i class="bi bi-globe2" aria-hidden="true"></i><h4>Web</h4><p>Find flaws in websites: hidden pages, weak logins, injection, cookies you can change.</p></article>
+                <article class="t-card mini"><i class="bi bi-key" aria-hidden="true"></i><h4>Cryptography</h4><p>Break weak or misused ciphers, from Caesar shifts to badly chosen RSA keys.</p></article>
+                <article class="t-card mini"><i class="bi bi-search" aria-hidden="true"></i><h4>Forensics</h4><p>Recover evidence from files, disk images, memory dumps and network captures.</p></article>
+                <article class="t-card mini"><i class="bi bi-cpu" aria-hidden="true"></i><h4>Reverse engineering</h4><p>Work out what a compiled program does, often to find the password it checks.</p></article>
+                <article class="t-card mini"><i class="bi bi-bug" aria-hidden="true"></i><h4>Pwn (binary exploitation)</h4><p>Abuse memory bugs to make a program run your own commands.</p></article>
+                <article class="t-card mini"><i class="bi bi-binoculars" aria-hidden="true"></i><h4>OSINT</h4><p>Answer questions using only public information: photos, maps, records and social media.</p></article>
+                <article class="t-card mini"><i class="bi bi-image" aria-hidden="true"></i><h4>Steganography</h4><p>Find data hidden inside images, audio or other innocent-looking files.</p></article>
+                <article class="t-card mini"><i class="bi bi-puzzle" aria-hidden="true"></i><h4>Misc</h4><p>Everything else: programming puzzles, unusual encodings, games and trivia.</p></article>
+              </div>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-method"><span class="t-num">04</span>A method for any challenge</h2>
+              <p>Strong players are not the ones who know every trick. They are the ones who keep a calm, repeatable process when nothing works.</p>
+              <ol class="t-flow">
+                <li><span class="t-flow-n">1</span><div><strong>Read everything</strong><p>The title, category, points and description are all hints. A challenge called "Not So Secret" is telling you something.</p></div></li>
+                <li><span class="t-flow-n">2</span><div><strong>Identify what you have</strong><p>Is it text, a file, a website or a running service? Which encoding, file type or technology is it?</p></div></li>
+                <li><span class="t-flow-n">3</span><div><strong>Form a guess and test it</strong><p>Try the simplest idea first. Change one thing at a time so you know what made the difference.</p></div></li>
+                <li><span class="t-flow-n">4</span><div><strong>Keep notes</strong><p>Record commands, outputs and dead ends. Notes stop you from repeating work and become your write-up.</p></div></li>
+                <li><span class="t-flow-n">5</span><div><strong>Step back when stuck</strong><p>Re-read the task, search for the technology plus "CTF", take a break or open the hint. Being stuck is part of learning.</p></div></li>
+                <li><span class="t-flow-n">6</span><div><strong>Write it up</strong><p>After the event ends, explain how you solved it, including the dead ends. Teaching it is how you really keep it.</p></div></li>
+              </ol>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-encodings"><span class="t-num">05</span>Recognise encodings at a glance</h2>
+              <p>Many beginner challenges hide flags behind encodings. Encoding is <strong>not</strong> encryption: there is no key, so anyone who recognises the format can reverse it. Every example below encodes the word <code class="t-code" dir="ltr">Hello</code> or <code class="t-code" dir="ltr">Hi</code>.</p>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">If it looks like</th><th scope="col">It is probably</th><th scope="col">Example</th></tr></thead>
+                  <tbody>
+                    <tr><td>Letters, digits, <code class="t-code">+</code> and <code class="t-code">/</code>, often ending in <code class="t-code">=</code></td><td><strong>Base64</strong></td><td><code class="t-code" dir="ltr">SGVsbG8=</code></td></tr>
+                    <tr><td>Capital letters and digits 2–7, often ending in several <code class="t-code">=</code></td><td><strong>Base32</strong></td><td><code class="t-code" dir="ltr">JBUQ====</code></td></tr>
+                    <tr><td>Only 0–9 and a–f, in pairs</td><td><strong>Hexadecimal</strong></td><td><code class="t-code" dir="ltr">48 65 6c 6c 6f</code></td></tr>
+                    <tr><td>Groups of eight 0s and 1s</td><td><strong>Binary</strong></td><td><code class="t-code" dir="ltr">01001000 01101001</code></td></tr>
+                    <tr><td>Numbers between 32 and 126</td><td><strong>Decimal ASCII codes</strong></td><td><code class="t-code" dir="ltr">72 105</code></td></tr>
+                    <tr><td>Normal-looking words that read as nonsense, with punctuation untouched</td><td><strong>A letter shift such as ROT13 or Caesar</strong></td><td><code class="t-code" dir="ltr">Uryyb</code></td></tr>
+                    <tr><td>Percent signs followed by two hex digits</td><td><strong>URL encoding</strong></td><td><code class="t-code" dir="ltr">a%20b%26c</code> = <code class="t-code" dir="ltr">a b&amp;c</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="t-callout tip">
+                <i class="bi bi-layers" aria-hidden="true"></i>
+                <div><strong>Peel the layers</strong><p>Challenges often stack encodings, for example hex inside Base64. Decode one layer, look at the result again and repeat until something readable appears. The <a class="text-link" href="security-lab.html?tab=crypto">Crypto Lab</a> on this site and CyberChef's "Magic" operation can do much of this for you.</p></div>
+              </div>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-web"><span class="t-num">06</span>Web challenges: start with the browser</h2>
+              <p>Everything a website sends to your browser can be read, and much of it can be changed. Before reaching for any tool, look at what is already in front of you.</p>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">Check</th><th scope="col">How</th><th scope="col">What you might find</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Page source</strong></td><td><kbd>Ctrl</kbd> + <kbd>U</kbd></td><td>HTML comments, hidden form fields, links to forgotten pages</td></tr>
+                    <tr><td><strong>Developer tools</strong></td><td><kbd>F12</kbd> → Elements, Console, Network</td><td>Scripts that check passwords in the browser, API calls, hidden elements</td></tr>
+                    <tr><td><strong>Storage</strong></td><td><kbd>F12</kbd> → Application (Storage in Firefox)</td><td>Cookies or local storage values such as <code class="t-code" dir="ltr">admin=false</code></td></tr>
+                    <tr><td><strong><span dir="ltr">robots.txt</span></strong></td><td>Add <code class="t-code" dir="ltr">/robots.txt</code> to the site address</td><td>Paths the owner asked search engines not to index</td></tr>
+                    <tr><td><strong>Requests</strong></td><td>A proxy such as Burp Suite or ZAP</td><td>Parameters you can change before they reach the server</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="t-callout info">
+                <i class="bi bi-lightbulb" aria-hidden="true"></i>
+                <div><strong>The lesson behind it</strong><p>Anything checked only in the browser can be bypassed, because the user controls the browser. Real applications must check passwords, prices and permissions on the server. More on this in the <a class="text-link" href="tools.html">Tools</a> topic.</p></div>
+              </div>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-forensics"><span class="t-num">07</span>Forensics: files are not what their names say</h2>
+              <p>A file's extension is just part of its name. Its real type is decided by its first bytes, called the <strong>magic bytes</strong> or file signature.</p>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">First bytes (hex)</th><th scope="col">As text</th><th scope="col">File type</th></tr></thead>
+                  <tbody>
+                    <tr><td><code class="t-code" dir="ltr">89 50 4E 47</code></td><td dir="ltr">.PNG</td><td>PNG image</td></tr>
+                    <tr><td><code class="t-code" dir="ltr">FF D8 FF</code></td><td>—</td><td>JPEG image</td></tr>
+                    <tr><td><code class="t-code" dir="ltr">25 50 44 46</code></td><td dir="ltr">%PDF</td><td>PDF document</td></tr>
+                    <tr><td><code class="t-code" dir="ltr">50 4B 03 04</code></td><td dir="ltr">PK</td><td>ZIP archive (also .docx, .xlsx, .apk and .jar)</td></tr>
+                    <tr><td><code class="t-code" dir="ltr">7F 45 4C 46</code></td><td dir="ltr">.ELF</td><td>Linux program</td></tr>
+                    <tr><td><code class="t-code" dir="ltr">4D 5A</code></td><td dir="ltr">MZ</td><td>Windows program (.exe, .dll)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <pre class="t-pre" dir="ltr" aria-label="First commands for a forensics file"><code><span class="t-pre-c"># What is this file really?</span>
+<span class="t-pre-p">$</span> file holiday.jpg
+holiday.jpg: <span class="t-pre-warn">Zip archive data</span>, at least v2.0 to extract
+
+<span class="t-pre-c"># Readable text inside any file, searched for the flag format</span>
+<span class="t-pre-p">$</span> strings -n 6 holiday.jpg | grep -i "mhk{"
+
+<span class="t-pre-c"># Metadata (author, camera, GPS) and files hidden inside other files</span>
+<span class="t-pre-p">$</span> exiftool photo.jpg
+<span class="t-pre-p">$</span> binwalk -e firmware.bin</code></pre>
+              <p class="t-caption">The first command shows a "photo" that is really a ZIP archive. In Wireshark, "Follow TCP Stream" and "File → Export Objects" recover conversations and files from a capture.</p>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-crypto"><span class="t-num">08</span>Cryptography challenges</h2>
+              <h3>Classical ciphers</h3>
+              <p>A <strong>Caesar</strong> cipher shifts every letter by the same amount, so there are only 25 possible keys and you can simply try them all. If you know part of the plaintext, such as the flag format, compare it with the ciphertext: the distance between the letters is the key. Substitution ciphers that scramble the alphabet are broken with <strong>frequency analysis</strong>, because in English the letters E, T, A and O appear most often.</p>
+              <h3>XOR</h3>
+              <p>XOR combines two values bit by bit and undoes itself: <code class="t-code" dir="ltr">data ⊕ key ⊕ key = data</code>. For example, <code class="t-code" dir="ltr">A</code> (0x41) XOR 0x20 gives <code class="t-code" dir="ltr">a</code> (0x61), and XOR 0x20 again gives back <code class="t-code" dir="ltr">A</code>. If you know some plaintext, XOR it with the ciphertext to reveal the key.</p>
+              <h3>Hashes</h3>
+              <p>A hash cannot be decrypted, only matched: you hash candidate words until one gives the same value. The length of a hex hash suggests the algorithm.</p>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">Hex characters</th><th scope="col">Probably</th></tr></thead>
+                  <tbody>
+                    <tr><td dir="ltr">32</td><td>MD5</td></tr>
+                    <tr><td dir="ltr">40</td><td>SHA-1</td></tr>
+                    <tr><td dir="ltr">64</td><td>SHA-256</td></tr>
+                    <tr><td>Starts with <code class="t-code" dir="ltr">$2b$</code></td><td>bcrypt</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>The flags on this page are checked the same way: your answer is hashed with SHA-256 in your browser and compared with a stored hash, so the answers never appear in the site's code.</p>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-advanced"><span class="t-num">09</span>Reversing, pwn and OSINT</h2>
+              <dl class="t-terms">
+                <div><dt><i class="bi bi-cpu" aria-hidden="true"></i> Reverse engineering</dt><dd>Start with <code class="t-code" dir="ltr">strings</code> to spot messages and passwords, then open the program in a decompiler such as Ghidra to read its logic. A debugger such as gdb lets you pause it and inspect values while it runs.</dd></div>
+                <div><dt><i class="bi bi-bug" aria-hidden="true"></i> Pwn</dt><dd>You usually connect to a service with <code class="t-code" dir="ltr">nc host port</code> and send input that overflows a buffer or abuses a format string. Learn how the stack works first, then the protections that block attacks: ASLR, NX and stack canaries. The Python library pwntools automates the interaction.</dd></div>
+                <div><dt><i class="bi bi-binoculars" aria-hidden="true"></i> OSINT</dt><dd>Reverse image search, map street views, file metadata and archived web pages answer most questions. Investigate only the fictional targets the organisers give you, never real private people.</dd></div>
+              </dl>
+              <p>These categories have the steepest learning curve. Get comfortable with encodings, web and forensics first.</p>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-rules"><span class="t-num">10</span>Rules and ethics</h2>
+              <div class="t-callout danger">
+                <i class="bi bi-exclamation-octagon" aria-hidden="true"></i>
+                <div><strong>A CTF is permission for its targets only</strong><p>Skills from CTFs work on real systems, but permission does not transfer. Attacking anything outside the competition is still illegal.</p></div>
+              </div>
+              <ul class="t-list">
+                <li><strong>Stay in scope.</strong> Attack only the challenges and machines the organisers provide.</li>
+                <li><strong>Leave the platform alone.</strong> The scoreboard and login servers are off-limits unless a challenge says otherwise.</li>
+                <li><strong>No flag sharing</strong> between teams, and no brute-forcing the flag submission form.</li>
+                <li><strong>No denial of service</strong> against the infrastructure or other teams.</li>
+                <li><strong>Publish write-ups only after the event ends</strong>, and respect any rules the organisers set about sharing.</li>
+              </ul>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-practice"><span class="t-num">11</span>Where to practise</h2>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">Platform</th><th scope="col">What it offers</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>picoCTF</strong></td><td>A free beginner competition from Carnegie Mellon University, with a year-round practice area called picoGym.</td></tr>
+                    <tr><td><strong>OverTheWire</strong></td><td>Free "wargames". Bandit teaches the Linux command line one level at a time over SSH.</td></tr>
+                    <tr><td><strong>TryHackMe</strong></td><td>Guided rooms that explain each step, plus beginner CTF rooms.</td></tr>
+                    <tr><td><strong>Hack The Box</strong></td><td>Boot-to-root machines and challenges, from easy to very hard.</td></tr>
+                    <tr><td><strong>PortSwigger Web Security Academy</strong></td><td>Free web security lessons with a lab for each vulnerability.</td></tr>
+                    <tr><td><strong>CTFtime</strong></td><td>A calendar of upcoming CTFs worldwide, with team rankings and links to write-ups.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ol class="t-timeline">
+                <li><span class="t-when">Weeks 1–2</span><p>Learn the Linux command line with OverTheWire Bandit and this site's <a class="text-link" href="soc.html#terminal">terminal simulator</a>.</p></li>
+                <li><span class="t-when">Weeks 3–6</span><p>Work through beginner picoGym challenges in every category, and write notes for each one.</p></li>
+                <li><span class="t-when">Month 2</span><p>Join or form a team and play your first live Jeopardy CTF from CTFtime. Solving even one challenge is a win.</p></li>
+                <li><span class="t-when">After each event</span><p>Read other teams' write-ups for the challenges you missed, then publish your own.</p></li>
+              </ol>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-case"><span class="t-num">12</span>Case study: when machines played CTF (2016)</h2>
+              <p>In 2016 DARPA, the research agency of the US Department of Defense, held the Cyber Grand Challenge: the first CTF played entirely by computers, with no human help during the game.</p>
+              <ol class="t-timeline">
+                <li><span class="t-when">2014–2015</span><p>More than 100 teams register to build autonomous systems that can find bugs, exploit them and patch them on their own. Seven teams reach the final.</p></li>
+                <li><span class="t-when">4 August 2016</span><p>In Las Vegas, seven high-performance computers play an Attack-Defence CTF against each other on software none of them had seen before.</p></li>
+                <li><span class="t-when">The winner</span><p>Mayhem, built by the Carnegie Mellon spin-off ForAllSecure, wins the $2 million first prize.</p></li>
+                <li><span class="t-when">The following days</span><p>Mayhem plays in the DEF CON CTF final against the world's best human teams, and finishes last.</p></li>
+              </ol>
+              <div class="t-callout info">
+                <i class="bi bi-lightbulb" aria-hidden="true"></i>
+                <div><strong>Lessons</strong><p>Machines can find and patch some bugs at enormous speed, which is why automated testing is now normal in industry. But creative human reasoning still won on the hardest problems. DARPA ran a follow-up, the AI Cyber Challenge, with its final at DEF CON in 2025, this time using AI to secure open-source software.</p></div>
+              </div>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-flags"><span class="t-num">13</span>Your first six flags</h2>
+              <p>Each challenge below practises one skill from this page. Read the matching section first, then try it without the hint.</p>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">Challenge</th><th scope="col">Points</th><th scope="col">Skill</th><th scope="col">Learn it in</th><th scope="col"><span class="sr-only">Open</span></th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Not So Secret</strong></td><td dir="ltr">50</td><td>Recognising an encoding</td><td><a class="text-link" href="#en-encodings">Section 05</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="b64">Open</button></td></tr>
+                    <tr><td><strong>Hex Dump</strong></td><td dir="ltr">75</td><td>Reading bytes</td><td><a class="text-link" href="#en-encodings">Section 05</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="hex">Open</button></td></tr>
+                    <tr><td><strong>Secure Door</strong></td><td dir="ltr">75</td><td>Common ports</td><td><a class="text-link" href="network-lab.html">Network Lab</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="port">Open</button></td></tr>
+                    <tr><td><strong>Caesar's Secret</strong></td><td dir="ltr">100</td><td>Shift ciphers and known plaintext</td><td><a class="text-link" href="#en-crypto">Section 08</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="caesar">Open</button></td></tr>
+                    <tr><td><strong>Hidden in the Source</strong></td><td dir="ltr">100</td><td>Reading what the browser receives</td><td><a class="text-link" href="#en-web">Section 06</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="source">Open</button></td></tr>
+                    <tr><td><strong>Log Detective</strong></td><td dir="ltr">150</td><td>Reading login logs</td><td><a class="text-link" href="soc.html">SOC Center</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="log">Open</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="t-caption">550 points in total. Your score is saved in this browser.</p>
+            </section>
+
+            <details class="t-deep">
+              <summary><i class="bi bi-layers-half" aria-hidden="true"></i> Go deeper: advanced notes <span class="t-deep-badge">Optional</span></summary>
+              <div class="t-deep-body">
+                <h3>1. Search for the flag format</h3>
+                <p>When you have a large file or a long output, search it for the flag format instead of reading everything: <code class="t-code" dir="ltr">grep -oE 'MHK\{[^}]+\}' output.txt</code>. Remember that the flag might itself be encoded, so also search for the encoded form of the prefix.</p>
+                <h3>2. Use the scoreboard as a hint</h3>
+                <p>In a live event, challenges that many teams have solved are usually easier. Start there, and avoid spending hours on one problem while easier points wait.</p>
+                <h3>3. Script the repetitive parts</h3>
+                <p>When a challenge needs hundreds of requests or answers, write a short Python script. Libraries such as requests (web) and pwntools (network services) are standard CTF tools.</p>
+              </div>
+            </details>
+
+            <section class="t-sec">
+              <h2 id="en-summary"><span class="t-num">14</span>Key takeaways</h2>
+              <ul class="t-takeaways">
+                <li>A CTF is a legal security competition where you find flags such as <code class="t-code" dir="ltr">MHK{...}</code> to score points.</li>
+                <li>Jeopardy events with independent challenges are the best place to start.</li>
+                <li>Follow a method: read, identify, test one idea at a time, keep notes and write up.</li>
+                <li>Encoding is not encryption. Learn to recognise Base64, hex, binary and letter shifts on sight.</li>
+                <li>Trust a file's magic bytes, not its extension.</li>
+                <li>CTF permission covers the competition only, so stay in scope.</li>
+              </ul>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-quiz"><span class="t-num">15</span>Check yourself</h2>
+              <div class="t-quiz">
+                <div class="t-q" data-answer="2">
+                  <p class="t-q-text">1. In a Jeopardy-style CTF, what are you trying to find?</p>
+                  <div class="t-q-options"><button type="button">The organisers' admin password</button><button type="button">The IP address of the scoreboard</button><button type="button">A flag string, such as MHK{...}, that proves you solved the challenge</button><button type="button">A way to take other teams offline</button></div>
+                  <p class="t-q-explain" hidden>Each challenge hides a flag in a known format. Submitting it earns the challenge's points.</p>
+                </div>
+                <div class="t-q" data-answer="0">
+                  <p class="t-q-text">2. A string uses letters, digits, + and / and ends with "=". What is it most likely?</p>
+                  <div class="t-q-options"><button type="button">Base64</button><button type="button">An MD5 hash</button><button type="button">Binary</button><button type="button">ROT13</button></div>
+                  <p class="t-q-explain" hidden>Base64 uses 64 characters (A–Z, a–z, 0–9, + and /) and pads the end with "=".</p>
+                </div>
+                <div class="t-q" data-answer="1">
+                  <p class="t-q-text">3. A file named photo.jpg starts with the bytes 50 4B 03 04. What should you try?</p>
+                  <div class="t-q-options"><button type="button">Open it in an image editor</button><button type="button">Treat it as a ZIP archive and extract it</button><button type="button">Delete it, because it is damaged</button><button type="button">Run it as a program</button></div>
+                  <p class="t-q-explain" hidden>50 4B 03 04 ("PK") is the signature of a ZIP archive. The .jpg extension is just part of the name.</p>
+                </div>
+                <div class="t-q" data-answer="3">
+                  <p class="t-q-text">4. Which of these is allowed during a CTF?</p>
+                  <div class="t-q-options"><button type="button">Attacking the scoreboard server to change scores</button><button type="button">Sharing flags with other teams</button><button type="button">Flooding other teams' services to knock them offline</button><button type="button">Attacking the targets the organisers put in scope</button></div>
+                  <p class="t-q-explain" hidden>Permission covers only the challenges and machines in scope. The platform, other players and denial of service are off-limits.</p>
+                </div>
+                <div class="t-q" data-answer="1">
+                  <p class="t-q-text">5. You find a string of 64 hexadecimal characters. What is it probably?</p>
+                  <div class="t-q-options"><button type="button">An MD5 hash</button><button type="button">A SHA-256 hash</button><button type="button">Base64 text</button><button type="button">A Caesar cipher</button></div>
+                  <p class="t-q-explain" hidden>SHA-256 produces 256 bits, which is 64 hex characters. MD5 produces 32.</p>
+                </div>
+                <p class="t-quiz-score" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="en-refs"><span class="t-num">16</span>Trusted sources</h2>
+              <ul class="t-refs" dir="ltr">
+                <li><a href="https://picoctf.org/" target="_blank" rel="noopener noreferrer">picoCTF (Carnegie Mellon University)</a></li>
+                <li><a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener noreferrer">OverTheWire: Bandit</a></li>
+                <li><a href="https://ctftime.org/" target="_blank" rel="noopener noreferrer">CTFtime: events, teams and write-ups</a></li>
+                <li><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a></li>
+                <li><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef</a></li>
+                <li><a href="https://exiftool.org/" target="_blank" rel="noopener noreferrer">ExifTool</a></li>
+                <li><a href="https://github.com/ReFirmLabs/binwalk" target="_blank" rel="noopener noreferrer">binwalk</a></li>
+                <li><a href="https://ghidra-sre.org/" target="_blank" rel="noopener noreferrer">Ghidra</a></li>
+                <li><a href="https://docs.pwntools.com/" target="_blank" rel="noopener noreferrer">pwntools documentation</a></li>
+                <li><a href="https://www.darpa.mil/research/programs/cyber-grand-challenge" target="_blank" rel="noopener noreferrer">DARPA: Cyber Grand Challenge</a></li>
+                <li><a href="https://aicyberchallenge.com/" target="_blank" rel="noopener noreferrer">DARPA AI Cyber Challenge (AIxCC)</a></li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- ============================== العربية ============================== -->
+          <div class="lang-block" data-lang="ar" lang="ar" dir="rtl">
+            <p class="t-lead">مسابقات التقاط العلم <bdi class="t-en">(Capture the Flag)</bdi> تحوّل مهارات الأمن إلى ألغاز. كل تحدٍّ يخفي نصاً سرياً اسمه <em>العلم</em>، وتثبت أنك حللته بإرسال هذا النص. هذه المسابقات قانونية، ومصممة لتُهاجَم، وهي من أسرع طرق التعلم. يشرح هذا الموضوع كيف تعمل، والمهارات التي يدرّبها كل نوع من التحديات، وطريقة لحل تحديات لم ترَ مثلها من قبل.</p>
+
+            <div class="t-goals">
+              <h3><i class="bi bi-bullseye" aria-hidden="true"></i> بعد هذا الموضوع ستكون قادراً على</h3>
+              <ul>
+                <li>شرح الأنواع الرئيسية لمسابقات CTF وفئات التحديات.</li>
+                <li>اتباع طريقة ثابتة عندما تعلق.</li>
+                <li>التعرّف على الترميزات الشائعة وأنواع الملفات وقيم التجزئة من النظرة الأولى.</li>
+                <li>بدء تحديات الويب والتحليل الجنائي والتشفير بالأدوات المناسبة.</li>
+                <li>الالتزام بالقواعد وكتابة شرح لما تعلّمته.</li>
+                <li>حل التحديات الستة في أسفل هذه الصفحة.</li>
+              </ul>
+            </div>
+
+            <section class="t-sec">
+              <h2 id="ar-what"><span class="t-num">01</span>ما هي مسابقات CTF؟</h2>
+              <p>مسابقة CTF هي مسابقة أمنية يحتوي كل تحدٍّ فيها على علم: نص بصيغة معروفة مثل <code class="t-code" dir="ltr">MHK{...}</code> أو <code class="t-code" dir="ltr">picoCTF{...}</code>. وقد يعني الوصول إليه فك رسالة مرمّزة، أو استغلال صفحة ويب، أو استخراج ملف من التقاط شبكة، أو تحليل برنامج عكسياً. وإرسال العلم يمنحك النقاط. وأشهر مسابقة، DEF CON CTF، تُقام منذ عام 1996.</p>
+              <div class="t-cards cols-3">
+                <article class="t-card tone-green">
+                  <span class="t-card-letter" aria-hidden="true"><i class="bi bi-joystick"></i></span>
+                  <h3>تعلّم بالممارسة</h3>
+                  <p>كل تحدٍّ يعلّمك مفهوماً واحداً بشكل عملي، والعلم يخبرك بوضوح متى أصبت.</p>
+                </article>
+                <article class="t-card tone-blue">
+                  <span class="t-card-letter" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+                  <h3>ساحة تدريب قانونية</h3>
+                  <p>الأهداف مبنية لتُهاجَم، فتستطيع التدرب على أساليب الهجوم دون أن تؤذي أحداً.</p>
+                </article>
+                <article class="t-card tone-amber">
+                  <span class="t-card-letter" aria-hidden="true"><i class="bi bi-briefcase"></i></span>
+                  <h3>إشارة مهنية</h3>
+                  <p>كثير من فرق الأمن توظّف من لاعبي CTF، والشروحات المنشورة ملف أعمال قوي.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-formats"><span class="t-num">02</span>أنواع مسابقات CTF</h2>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">النوع</th><th scope="col">كيف يعمل</th><th scope="col">الأنسب لـ</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>جيوباردي <bdi class="t-en">(Jeopardy)</bdi></strong></td><td>لوحة تحديات مستقلة مجمّعة حسب الفئة، لكل منها نقاط، والتحديات الأصعب تستحق نقاطاً أكثر.</td><td>المبتدئين ومعظم المسابقات عبر الإنترنت</td></tr>
+                    <tr><td><strong>هجوم ودفاع <bdi class="t-en">(Attack-Defence)</bdi></strong></td><td>كل فريق يشغّل نفس الخدمات الضعيفة. تُصلح خدماتك وتستغل خدمات الفرق الأخرى لسرقة أعلامها.</td><td>الفرق المتمرسة، ونهائي DEF CON CTF</td></tr>
+                    <tr><td><strong>ملك التل <bdi class="t-en">(King of the Hill)</bdi></strong></td><td>تتنافس الفرق للسيطرة على جهاز مشترك والاحتفاظ به أطول مدة ممكنة.</td><td>التدرب على الهجوم والدفاع معاً</td></tr>
+                    <tr><td><strong>من الإقلاع إلى الجذر <bdi class="t-en">(Boot-to-root)</bdi></strong></td><td>جهاز واحد فيه علمان: واحد لمستخدم عادي وآخر لصلاحيات المدير الكاملة (root).</td><td>منصات التدريب مثل Hack The Box و TryHackMe</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>التحديات في هذه الصفحة من نوع جيوباردي: ستة ألغاز مستقلة، قيمة كل منها بين 50 و150 نقطة.</p>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-categories"><span class="t-num">03</span>فئات التحديات</h2>
+              <div class="t-cards cols-4 even">
+                <article class="t-card mini"><i class="bi bi-globe2" aria-hidden="true"></i><h4>الويب</h4><p>إيجاد ثغرات في المواقع: صفحات مخفية، وتسجيل دخول ضعيف، وحقن، وملفات تعريف ارتباط يمكنك تغييرها.</p></article>
+                <article class="t-card mini"><i class="bi bi-key" aria-hidden="true"></i><h4>التشفير</h4><p>كسر التشفير الضعيف أو المستخدم بشكل خاطئ، من إزاحة قيصر إلى مفاتيح RSA المختارة بشكل سيئ.</p></article>
+                <article class="t-card mini"><i class="bi bi-search" aria-hidden="true"></i><h4>التحليل الجنائي</h4><p>استخراج الأدلة من الملفات وصور الأقراص ونسخ الذاكرة والتقاطات الشبكة.</p></article>
+                <article class="t-card mini"><i class="bi bi-cpu" aria-hidden="true"></i><h4>الهندسة العكسية</h4><p>فهم ما يفعله برنامج مترجَم، غالباً لإيجاد كلمة المرور التي يتحقق منها.</p></article>
+                <article class="t-card mini"><i class="bi bi-bug" aria-hidden="true"></i><h4>استغلال البرامج <bdi class="t-en">(Pwn)</bdi></h4><p>استغلال أخطاء الذاكرة لجعل البرنامج ينفّذ أوامرك.</p></article>
+                <article class="t-card mini"><i class="bi bi-binoculars" aria-hidden="true"></i><h4>الاستخبارات المفتوحة <bdi class="t-en">(OSINT)</bdi></h4><p>الإجابة عن الأسئلة بالمعلومات العامة فقط: الصور والخرائط والسجلات ووسائل التواصل.</p></article>
+                <article class="t-card mini"><i class="bi bi-image" aria-hidden="true"></i><h4>إخفاء المعلومات <bdi class="t-en">(Stego)</bdi></h4><p>إيجاد بيانات مخفية داخل صور أو ملفات صوتية أو ملفات تبدو بريئة.</p></article>
+                <article class="t-card mini"><i class="bi bi-puzzle" aria-hidden="true"></i><h4>متنوعة <bdi class="t-en">(Misc)</bdi></h4><p>كل ما تبقى: ألغاز برمجية، وترميزات غريبة، وألعاب، وأسئلة معلومات.</p></article>
+              </div>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-method"><span class="t-num">04</span>طريقة لحل أي تحدٍّ</h2>
+              <p>اللاعبون الأقوياء ليسوا من يعرفون كل حيلة، بل من يحافظون على طريقة هادئة وثابتة عندما لا ينجح شيء.</p>
+              <ol class="t-flow">
+                <li><span class="t-flow-n">1</span><div><strong>اقرأ كل شيء</strong><p>العنوان والفئة والنقاط والوصف كلها تلميحات. فتحدٍّ اسمه "سر غير سري" يخبرك بشيء.</p></div></li>
+                <li><span class="t-flow-n">2</span><div><strong>حدّد ما بين يديك</strong><p>هل هو نص، أم ملف، أم موقع، أم خدمة تعمل؟ وما الترميز أو نوع الملف أو التقنية المستخدمة؟</p></div></li>
+                <li><span class="t-flow-n">3</span><div><strong>ضع فرضية واختبرها</strong><p>جرّب أبسط فكرة أولاً، وغيّر شيئاً واحداً في كل مرة حتى تعرف ما الذي صنع الفرق.</p></div></li>
+                <li><span class="t-flow-n">4</span><div><strong>دوّن ملاحظاتك</strong><p>سجّل الأوامر والنتائج والطرق المسدودة. فالملاحظات تمنعك من تكرار العمل، وتصبح شرحك لاحقاً.</p></div></li>
+                <li><span class="t-flow-n">5</span><div><strong>تراجع خطوة عندما تعلق</strong><p>أعد قراءة المهمة، وابحث عن اسم التقنية مع كلمة "CTF"، أو خذ استراحة، أو افتح التلميح. فالتعثر جزء من التعلم.</p></div></li>
+                <li><span class="t-flow-n">6</span><div><strong>اكتب الشرح</strong><p>بعد انتهاء المسابقة، اشرح كيف حللت التحدي، بما في ذلك الطرق المسدودة. فتعليم الشيء هو ما يثبّته فعلاً.</p></div></li>
+              </ol>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-encodings"><span class="t-num">05</span>تعرّف على الترميزات من النظرة الأولى</h2>
+              <p>كثير من تحديات المبتدئين تخفي الأعلام خلف ترميزات. والترميز <strong>ليس</strong> تشفيراً: لا يوجد مفتاح، فأي شخص يعرف الصيغة يستطيع عكسها. كل مثال في الأسفل يرمّز الكلمة <code class="t-code" dir="ltr">Hello</code> أو <code class="t-code" dir="ltr">Hi</code>.</p>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">إذا كان يبدو هكذا</th><th scope="col">فهو على الأرجح</th><th scope="col">مثال</th></tr></thead>
+                  <tbody>
+                    <tr><td>حروف وأرقام و <code class="t-code">+</code> و <code class="t-code">/</code>، وينتهي غالباً بـ <code class="t-code">=</code></td><td><strong>Base64</strong></td><td><code class="t-code" dir="ltr">SGVsbG8=</code></td></tr>
+                    <tr><td>حروف كبيرة وأرقام من 2 إلى 7، وينتهي غالباً بعدة علامات <code class="t-code">=</code></td><td><strong>Base32</strong></td><td><code class="t-code" dir="ltr">JBUQ====</code></td></tr>
+                    <tr><td>فقط 0–9 و a–f، على شكل أزواج</td><td><strong>النظام الست عشري <bdi class="t-en">(Hex)</bdi></strong></td><td><code class="t-code" dir="ltr">48 65 6c 6c 6f</code></td></tr>
+                    <tr><td>مجموعات من ثمانية أصفار وآحاد</td><td><strong>النظام الثنائي</strong></td><td><code class="t-code" dir="ltr">01001000 01101001</code></td></tr>
+                    <tr><td>أرقام بين 32 و126</td><td><strong>رموز ASCII العشرية</strong></td><td><code class="t-code" dir="ltr">72 105</code></td></tr>
+                    <tr><td>كلمات شكلها طبيعي لكن قراءتها بلا معنى، وعلامات الترقيم لم تتغير</td><td><strong>إزاحة حروف مثل ROT13 أو قيصر</strong></td><td><code class="t-code" dir="ltr">Uryyb</code></td></tr>
+                    <tr><td>علامة % يتبعها رقمان ست عشريان</td><td><strong>ترميز الروابط <bdi class="t-en">(URL encoding)</bdi></strong></td><td><code class="t-code" dir="ltr">a%20b%26c</code> = <code class="t-code" dir="ltr">a b&amp;c</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="t-callout tip">
+                <i class="bi bi-layers" aria-hidden="true"></i>
+                <div><strong>قشّر الطبقات</strong><p>كثيراً ما تكدّس التحديات الترميزات فوق بعضها، مثل Hex داخل Base64. فكّ طبقة واحدة، وانظر إلى النتيجة من جديد، وكرّر حتى يظهر شيء مقروء. ويستطيع <a class="text-link" href="security-lab.html?tab=crypto">مختبر التشفير</a> في هذا الموقع وعملية "Magic" في CyberChef أن يقوما بالكثير من ذلك عنك.</p></div>
+              </div>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-web"><span class="t-num">06</span>تحديات الويب: ابدأ من المتصفح</h2>
+              <p>كل ما يرسله الموقع إلى متصفحك يمكن قراءته، والكثير منه يمكن تغييره. فقبل أن تلجأ إلى أي أداة، انظر إلى ما هو أمامك أصلاً.</p>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">افحص</th><th scope="col">كيف</th><th scope="col">ما قد تجده</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>كود الصفحة</strong></td><td><kbd>Ctrl</kbd> + <kbd>U</kbd></td><td>تعليقات HTML، وحقول نماذج مخفية، وروابط لصفحات منسية</td></tr>
+                    <tr><td><strong>أدوات المطوّر</strong></td><td><kbd>F12</kbd> ← <bdi dir="ltr">Elements, Console, Network</bdi></td><td>سكربتات تتحقق من كلمة المرور داخل المتصفح، واتصالات API، وعناصر مخفية</td></tr>
+                    <tr><td><strong>التخزين</strong></td><td><kbd>F12</kbd> ← <bdi dir="ltr">Application</bdi> (أو Storage في Firefox)</td><td>ملفات تعريف ارتباط أو قيم تخزين محلي مثل <code class="t-code" dir="ltr">admin=false</code></td></tr>
+                    <tr><td><strong><bdi dir="ltr">robots.txt</bdi></strong></td><td>أضف <code class="t-code" dir="ltr">/robots.txt</code> إلى عنوان الموقع</td><td>مسارات طلب المالك من محركات البحث ألا تفهرسها</td></tr>
+                    <tr><td><strong>الطلبات</strong></td><td>وكيل اعتراض مثل Burp Suite أو ZAP</td><td>معاملات يمكنك تغييرها قبل وصولها إلى الخادم</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="t-callout info">
+                <i class="bi bi-lightbulb" aria-hidden="true"></i>
+                <div><strong>الدرس من وراء ذلك</strong><p>أي شيء يُتحقق منه داخل المتصفح فقط يمكن تجاوزه، لأن المستخدم يتحكم بمتصفحه. فالتطبيقات الحقيقية يجب أن تتحقق من كلمات المرور والأسعار والصلاحيات على الخادم. والمزيد عن هذا في موضوع <a class="text-link" href="tools.html">الأدوات</a>.</p></div>
+              </div>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-forensics"><span class="t-num">07</span>التحليل الجنائي: الملفات ليست كما تقول أسماؤها</h2>
+              <p>امتداد الملف مجرد جزء من اسمه. أما نوعه الحقيقي فتحدده بايتاته الأولى، وتسمى <strong>البايتات السحرية</strong> <bdi class="t-en">(Magic bytes)</bdi> أو توقيع الملف.</p>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">البايتات الأولى (Hex)</th><th scope="col">كنص</th><th scope="col">نوع الملف</th></tr></thead>
+                  <tbody>
+                    <tr><td><code class="t-code" dir="ltr">89 50 4E 47</code></td><td dir="ltr">.PNG</td><td>صورة PNG</td></tr>
+                    <tr><td><code class="t-code" dir="ltr">FF D8 FF</code></td><td>—</td><td>صورة JPEG</td></tr>
+                    <tr><td><code class="t-code" dir="ltr">25 50 44 46</code></td><td dir="ltr">%PDF</td><td>مستند PDF</td></tr>
+                    <tr><td><code class="t-code" dir="ltr">50 4B 03 04</code></td><td dir="ltr">PK</td><td>أرشيف ZIP (وكذلك ملفات <bdi dir="ltr">.docx</bdi> و <bdi dir="ltr">.xlsx</bdi> و <bdi dir="ltr">.apk</bdi> و <bdi dir="ltr">.jar</bdi>)</td></tr>
+                    <tr><td><code class="t-code" dir="ltr">7F 45 4C 46</code></td><td dir="ltr">.ELF</td><td>برنامج لينكس</td></tr>
+                    <tr><td><code class="t-code" dir="ltr">4D 5A</code></td><td dir="ltr">MZ</td><td>برنامج ويندوز (<bdi dir="ltr">.exe</bdi> و <bdi dir="ltr">.dll</bdi>)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <pre class="t-pre" dir="ltr" aria-label="أول الأوامر لفحص ملف في تحدي تحليل جنائي"><code><span class="t-pre-c"># What is this file really?</span>
+<span class="t-pre-p">$</span> file holiday.jpg
+holiday.jpg: <span class="t-pre-warn">Zip archive data</span>, at least v2.0 to extract
+
+<span class="t-pre-c"># Readable text inside any file, searched for the flag format</span>
+<span class="t-pre-p">$</span> strings -n 6 holiday.jpg | grep -i "mhk{"
+
+<span class="t-pre-c"># Metadata (author, camera, GPS) and files hidden inside other files</span>
+<span class="t-pre-p">$</span> exiftool photo.jpg
+<span class="t-pre-p">$</span> binwalk -e firmware.bin</code></pre>
+              <p class="t-caption">الأمر الأول يكشف أن "الصورة" هي في الحقيقة أرشيف ZIP، والثاني يبحث عن صيغة العلم في النصوص المقروءة داخل الملف، والأخيران يعرضان البيانات الوصفية ويستخرجان الملفات المخفية داخل ملفات أخرى. وفي Wireshark تستعيد ميزتا "Follow TCP Stream" و "File ← Export Objects" المحادثات والملفات من الالتقاط.</p>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-crypto"><span class="t-num">08</span>تحديات التشفير</h2>
+              <h3>الشيفرات الكلاسيكية</h3>
+              <p>شيفرة <strong>قيصر</strong> تزيح كل حرف بالمقدار نفسه، فلا يوجد سوى 25 مفتاحاً ممكناً، وتستطيع ببساطة تجربتها كلها. وإذا كنت تعرف جزءاً من النص الأصلي، مثل صيغة العلم، فقارنه بالنص المشفّر: المسافة بين الحروف هي المفتاح. أما شيفرات الاستبدال التي تبعثر الأبجدية فتُكسر <strong>بتحليل التكرار</strong>، لأن الحروف E و T و A و O هي الأكثر تكراراً في الإنكليزية.</p>
+              <h3>عملية XOR</h3>
+              <p>تدمج XOR قيمتين بتاً ببت، وتلغي نفسها: <code class="t-code" dir="ltr">data ⊕ key ⊕ key = data</code>. فمثلاً الحرف <code class="t-code" dir="ltr">A</code> (<bdi dir="ltr">0x41</bdi>) مع XOR بالقيمة <bdi dir="ltr">0x20</bdi> يعطي <code class="t-code" dir="ltr">a</code> (<bdi dir="ltr">0x61</bdi>)، وتطبيق XOR بالقيمة <bdi dir="ltr">0x20</bdi> مرة ثانية يعيد <code class="t-code" dir="ltr">A</code>. وإذا عرفت جزءاً من النص الأصلي، فطبّق عليه XOR مع النص المشفّر لتكشف المفتاح.</p>
+              <h3>قيم التجزئة</h3>
+              <p>قيمة التجزئة لا يمكن فك تشفيرها، بل مطابقتها فقط: تجزّئ كلمات مرشحة حتى تعطي إحداها القيمة نفسها. وطول قيمة التجزئة الست عشرية يدل على الخوارزمية.</p>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">عدد الرموز الست عشرية</th><th scope="col">على الأرجح</th></tr></thead>
+                  <tbody>
+                    <tr><td dir="ltr">32</td><td>MD5</td></tr>
+                    <tr><td dir="ltr">40</td><td>SHA-1</td></tr>
+                    <tr><td dir="ltr">64</td><td>SHA-256</td></tr>
+                    <tr><td>تبدأ بـ <code class="t-code" dir="ltr">$2b$</code></td><td>bcrypt</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>والأعلام في هذه الصفحة تُفحص بالطريقة نفسها: تُجزَّأ إجابتك بخوارزمية SHA-256 داخل متصفحك وتُقارن بقيمة مخزّنة، فلا تظهر الإجابات أبداً في كود الموقع.</p>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-advanced"><span class="t-num">09</span>الهندسة العكسية والاستغلال والاستخبارات المفتوحة</h2>
+              <dl class="t-terms">
+                <div><dt><i class="bi bi-cpu" aria-hidden="true"></i> الهندسة العكسية</dt><dd>ابدأ بالأمر <code class="t-code" dir="ltr">strings</code> لتلاحظ الرسائل وكلمات المرور، ثم افتح البرنامج في أداة فك ترجمة مثل Ghidra لتقرأ منطقه. ومصحح الأخطاء مثل gdb يتيح لك إيقافه وفحص القيم أثناء تشغيله.</dd></div>
+                <div><dt><i class="bi bi-bug" aria-hidden="true"></i> استغلال البرامج <bdi class="t-en">(Pwn)</bdi></dt><dd>عادةً تتصل بخدمة عبر <code class="t-code" dir="ltr">nc host port</code> وترسل مدخلات تتجاوز حجم ذاكرة مؤقتة أو تسيء استخدام نص تنسيق. تعلّم أولاً كيف يعمل المكدس، ثم الحمايات التي تصد الهجمات: ASLR و NX و stack canaries. ومكتبة pwntools في بايثون تؤتمت هذا التفاعل.</dd></div>
+                <div><dt><i class="bi bi-binoculars" aria-hidden="true"></i> الاستخبارات المفتوحة</dt><dd>البحث العكسي عن الصور، والتجوّل في الخرائط، والبيانات الوصفية للملفات، والنسخ المؤرشفة من صفحات الويب تجيب عن معظم الأسئلة. وابحث فقط في الأهداف الوهمية التي يعطيك إياها المنظمون، ولا تتقصَّ أبداً عن أشخاص حقيقيين.</dd></div>
+              </dl>
+              <p>هذه الفئات هي الأصعب في التعلم، فتمكّن أولاً من الترميزات والويب والتحليل الجنائي.</p>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-rules"><span class="t-num">10</span>القواعد والأخلاقيات</h2>
+              <div class="t-callout danger">
+                <i class="bi bi-exclamation-octagon" aria-hidden="true"></i>
+                <div><strong>المسابقة إذن لأهدافها فقط</strong><p>مهارات CTF تعمل على الأنظمة الحقيقية، لكن الإذن لا ينتقل معها. فمهاجمة أي شيء خارج المسابقة تبقى جريمة.</p></div>
+              </div>
+              <ul class="t-list">
+                <li><strong>التزم بالنطاق.</strong> هاجم فقط التحديات والأجهزة التي يوفرها المنظمون.</li>
+                <li><strong>اترك المنصة بحالها.</strong> خوادم لوحة النتائج وتسجيل الدخول ممنوعة ما لم يقل التحدي غير ذلك.</li>
+                <li><strong>لا مشاركة للأعلام</strong> بين الفرق، ولا تخمين عشوائي لنموذج إرسال الأعلام.</li>
+                <li><strong>لا هجمات حجب خدمة</strong> على البنية التحتية أو على الفرق الأخرى.</li>
+                <li><strong>انشر الشروحات بعد انتهاء المسابقة فقط</strong>، والتزم بأي قواعد يضعها المنظمون عن المشاركة.</li>
+              </ul>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-practice"><span class="t-num">11</span>أين تتدرب</h2>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">المنصة</th><th scope="col">ماذا تقدّم</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>picoCTF</strong></td><td>مسابقة مجانية للمبتدئين من جامعة كارنيغي ميلون، مع منطقة تدريب طوال العام اسمها picoGym.</td></tr>
+                    <tr><td><strong>OverTheWire</strong></td><td>"ألعاب حرب" مجانية، ولعبة Bandit تعلّمك سطر أوامر لينكس مستوى بعد مستوى عبر SSH.</td></tr>
+                    <tr><td><strong>TryHackMe</strong></td><td>غرف موجّهة تشرح كل خطوة، إضافة إلى غرف CTF للمبتدئين.</td></tr>
+                    <tr><td><strong>Hack The Box</strong></td><td>أجهزة من نوع Boot-to-root وتحديات، من السهلة إلى الصعبة جداً.</td></tr>
+                    <tr><td><strong>PortSwigger Web Security Academy</strong></td><td>دروس مجانية في أمن الويب مع مختبر لكل ثغرة.</td></tr>
+                    <tr><td><strong>CTFtime</strong></td><td>تقويم لمسابقات CTF القادمة حول العالم، مع ترتيب الفرق وروابط للشروحات.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ol class="t-timeline">
+                <li><span class="t-when">الأسبوعان 1–2</span><p>تعلّم سطر أوامر لينكس مع OverTheWire Bandit و<a class="text-link" href="soc.html#terminal">محاكي الطرفية</a> في هذا الموقع.</p></li>
+                <li><span class="t-when">الأسابيع 3–6</span><p>حلّ تحديات picoGym للمبتدئين في كل الفئات، ودوّن ملاحظات لكل واحد منها.</p></li>
+                <li><span class="t-when">الشهر الثاني</span><p>انضم إلى فريق أو كوّن فريقاً، والعب أول مسابقة جيوباردي مباشرة من CTFtime. فحل تحدٍّ واحد فقط يُعد فوزاً.</p></li>
+                <li><span class="t-when">بعد كل مسابقة</span><p>اقرأ شروحات الفرق الأخرى للتحديات التي فاتتك، ثم انشر شروحاتك.</p></li>
+              </ol>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-case"><span class="t-num">12</span>دراسة حالة: عندما لعبت الآلات CTF عام 2016</h2>
+              <p>في 2016 نظّمت DARPA، وكالة الأبحاث التابعة لوزارة الدفاع الأمريكية، تحدي <bdi class="t-en">Cyber Grand Challenge</bdi>: أول مسابقة CTF لعبتها الحواسيب بالكامل، دون أي مساعدة بشرية أثناء اللعب.</p>
+              <ol class="t-timeline">
+                <li><span class="t-when">2014–2015</span><p>أكثر من 100 فريق يسجّلون لبناء أنظمة ذاتية تستطيع إيجاد الثغرات واستغلالها وإصلاحها وحدها، ويصل سبعة فرق إلى النهائي.</p></li>
+                <li><span class="t-when">4 أغسطس 2016</span><p>في لاس فيغاس، تلعب سبعة حواسيب عالية الأداء مسابقة هجوم ودفاع ضد بعضها، على برامج لم يرَها أي منها من قبل.</p></li>
+                <li><span class="t-when">الفائز</span><p>النظام Mayhem، الذي بنته شركة ForAllSecure المنبثقة من جامعة كارنيغي ميلون، يفوز بالجائزة الأولى البالغة مليوني دولار.</p></li>
+                <li><span class="t-when">في الأيام التالية</span><p>يلعب Mayhem في نهائي DEF CON CTF ضد أفضل الفرق البشرية في العالم، وينهي المسابقة في المركز الأخير.</p></li>
+              </ol>
+              <div class="t-callout info">
+                <i class="bi bi-lightbulb" aria-hidden="true"></i>
+                <div><strong>الدروس</strong><p>تستطيع الآلات إيجاد بعض الثغرات وإصلاحها بسرعة هائلة، ولهذا أصبح الاختبار المؤتمت أمراً طبيعياً في الصناعة. لكن التفكير البشري المبدع بقي متفوقاً في أصعب المسائل. وأطلقت DARPA مسابقة لاحقة هي <bdi class="t-en">AI Cyber Challenge</bdi>، وأُقيم نهائيها في DEF CON عام 2025، واستخدمت هذه المرة الذكاء الاصطناعي لتأمين البرمجيات مفتوحة المصدر.</p></div>
+              </div>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-flags"><span class="t-num">13</span>أعلامك الستة الأولى</h2>
+              <p>كل تحدٍّ في الأسفل يدرّبك على مهارة واحدة من هذه الصفحة. اقرأ القسم المرتبط به أولاً، ثم جرّبه دون تلميح.</p>
+              <div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">التحدي</th><th scope="col">النقاط</th><th scope="col">المهارة</th><th scope="col">تعلّمها في</th><th scope="col"><span class="sr-only">فتح</span></th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>سر غير سري</strong></td><td dir="ltr">50</td><td>التعرّف على الترميز</td><td><a class="text-link" href="#ar-encodings">القسم 05</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="b64">افتح</button></td></tr>
+                    <tr><td><strong>تفريغ Hex</strong></td><td dir="ltr">75</td><td>قراءة البايتات</td><td><a class="text-link" href="#ar-encodings">القسم 05</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="hex">افتح</button></td></tr>
+                    <tr><td><strong>الباب الآمن</strong></td><td dir="ltr">75</td><td>المنافذ الشائعة</td><td><a class="text-link" href="network-lab.html">مختبر الشبكات</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="port">افتح</button></td></tr>
+                    <tr><td><strong>سر قيصر</strong></td><td dir="ltr">100</td><td>شيفرات الإزاحة والنص المعروف</td><td><a class="text-link" href="#ar-crypto">القسم 08</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="caesar">افتح</button></td></tr>
+                    <tr><td><strong>مخفي في الكود</strong></td><td dir="ltr">100</td><td>قراءة ما يستلمه المتصفح</td><td><a class="text-link" href="#ar-web">القسم 06</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="source">افتح</button></td></tr>
+                    <tr><td><strong>محقق السجلات</strong></td><td dir="ltr">150</td><td>قراءة سجلات تسجيل الدخول</td><td><a class="text-link" href="soc.html">مركز SOC</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="log">افتح</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="t-caption">المجموع 550 نقطة، ونتيجتك تُحفظ في هذا المتصفح.</p>
+            </section>
+
+            <details class="t-deep">
+              <summary><i class="bi bi-layers-half" aria-hidden="true"></i> تعمّق أكثر: ملاحظات متقدمة <span class="t-deep-badge">اختياري</span></summary>
+              <div class="t-deep-body">
+                <h3>1. ابحث عن صيغة العلم</h3>
+                <p>عندما يكون لديك ملف كبير أو مخرجات طويلة، ابحث فيها عن صيغة العلم بدلاً من قراءة كل شيء: <code class="t-code" dir="ltr">grep -oE 'MHK\{[^}]+\}' output.txt</code>. وتذكّر أن العلم نفسه قد يكون مرمّزاً، فابحث أيضاً عن الشكل المرمّز لبدايته.</p>
+                <h3>2. استخدم لوحة النتائج كتلميح</h3>
+                <p>في المسابقات المباشرة، التحديات التي حلّها فرق كثيرة تكون غالباً أسهل. ابدأ بها، ولا تقضِ ساعات على مسألة واحدة بينما تنتظرك نقاط أسهل.</p>
+                <h3>3. اكتب سكربتات للأجزاء المتكررة</h3>
+                <p>عندما يحتاج التحدي مئات الطلبات أو الإجابات، اكتب سكربت بايثون قصيراً. فمكتبات مثل requests للويب و pwntools لخدمات الشبكة أدوات أساسية في CTF.</p>
+              </div>
+            </details>
+
+            <section class="t-sec">
+              <h2 id="ar-summary"><span class="t-num">14</span>الخلاصة</h2>
+              <ul class="t-takeaways">
+                <li>مسابقة CTF مسابقة أمنية قانونية تبحث فيها عن أعلام مثل <code class="t-code" dir="ltr">MHK{...}</code> لتجمع النقاط.</li>
+                <li>مسابقات جيوباردي ذات التحديات المستقلة هي أفضل مكان للبداية.</li>
+                <li>اتبع طريقة: اقرأ، وحدّد، واختبر فكرة واحدة في كل مرة، ودوّن ملاحظاتك، واكتب الشرح.</li>
+                <li>الترميز ليس تشفيراً. تعلّم التعرّف على Base64 و Hex والنظام الثنائي وإزاحة الحروف من النظرة الأولى.</li>
+                <li>ثق بالبايتات السحرية للملف، لا بامتداده.</li>
+                <li>إذن المسابقة يشمل المسابقة فقط، فالتزم بالنطاق.</li>
+              </ul>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-quiz"><span class="t-num">15</span>اختبر نفسك</h2>
+              <div class="t-quiz">
+                <div class="t-q" data-answer="2">
+                  <p class="t-q-text">1. في مسابقة CTF من نوع جيوباردي، عن ماذا تبحث؟</p>
+                  <div class="t-q-options"><button type="button">كلمة مرور المدير الخاصة بالمنظمين</button><button type="button">عنوان IP للوحة النتائج</button><button type="button">نص العلم، مثل MHK{...}، الذي يثبت أنك حللت التحدي</button><button type="button">طريقة لإيقاف الفرق الأخرى عن العمل</button></div>
+                  <p class="t-q-explain" hidden>كل تحدٍّ يخفي علماً بصيغة معروفة، وإرساله يمنحك نقاط التحدي.</p>
+                </div>
+                <div class="t-q" data-answer="0">
+                  <p class="t-q-text">2. نص يستخدم الحروف والأرقام و + و / وينتهي بعلامة "=". ما هو على الأرجح؟</p>
+                  <div class="t-q-options"><button type="button">Base64</button><button type="button">قيمة تجزئة MD5</button><button type="button">النظام الثنائي</button><button type="button">ROT13</button></div>
+                  <p class="t-q-explain" hidden>يستخدم Base64 أربعة وستين رمزاً (A–Z و a–z و 0–9 و + و /) ويكمل النهاية بعلامة "=".</p>
+                </div>
+                <div class="t-q" data-answer="1">
+                  <p class="t-q-text">3. ملف اسمه photo.jpg يبدأ بالبايتات 50 4B 03 04. ماذا تجرّب؟</p>
+                  <div class="t-q-options"><button type="button">أفتحه في برنامج تعديل الصور</button><button type="button">أتعامل معه كأرشيف ZIP وأستخرج محتواه</button><button type="button">أحذفه لأنه تالف</button><button type="button">أشغّله كبرنامج</button></div>
+                  <p class="t-q-explain" hidden>البايتات 50 4B 03 04 (أي "PK") هي توقيع أرشيف ZIP، والامتداد .jpg مجرد جزء من الاسم.</p>
+                </div>
+                <div class="t-q" data-answer="3">
+                  <p class="t-q-text">4. أيٌّ مما يلي مسموح أثناء مسابقة CTF؟</p>
+                  <div class="t-q-options"><button type="button">مهاجمة خادم لوحة النتائج لتغيير النقاط</button><button type="button">مشاركة الأعلام مع الفرق الأخرى</button><button type="button">إغراق خدمات الفرق الأخرى لإيقافها</button><button type="button">مهاجمة الأهداف التي وضعها المنظمون ضمن النطاق</button></div>
+                  <p class="t-q-explain" hidden>الإذن يشمل فقط التحديات والأجهزة ضمن النطاق. أما المنصة واللاعبون الآخرون وهجمات حجب الخدمة فممنوعة.</p>
+                </div>
+                <div class="t-q" data-answer="1">
+                  <p class="t-q-text">5. وجدت نصاً من 64 رمزاً ست عشرياً. ما هو على الأرجح؟</p>
+                  <div class="t-q-options"><button type="button">قيمة تجزئة MD5</button><button type="button">قيمة تجزئة SHA-256</button><button type="button">نص Base64</button><button type="button">شيفرة قيصر</button></div>
+                  <p class="t-q-explain" hidden>تُنتج SHA-256 قيمة من 256 بت، أي 64 رمزاً ست عشرياً، بينما تُنتج MD5 اثنين وثلاثين رمزاً.</p>
+                </div>
+                <p class="t-quiz-score" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <section class="t-sec">
+              <h2 id="ar-refs"><span class="t-num">16</span>مصادر موثوقة</h2>
+              <ul class="t-refs" dir="ltr">
+                <li><a href="https://picoctf.org/" target="_blank" rel="noopener noreferrer">picoCTF (Carnegie Mellon University)</a></li>
+                <li><a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener noreferrer">OverTheWire: Bandit</a></li>
+                <li><a href="https://ctftime.org/" target="_blank" rel="noopener noreferrer">CTFtime: events, teams and write-ups</a></li>
+                <li><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a></li>
+                <li><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef</a></li>
+                <li><a href="https://exiftool.org/" target="_blank" rel="noopener noreferrer">ExifTool</a></li>
+                <li><a href="https://github.com/ReFirmLabs/binwalk" target="_blank" rel="noopener noreferrer">binwalk</a></li>
+                <li><a href="https://ghidra-sre.org/" target="_blank" rel="noopener noreferrer">Ghidra</a></li>
+                <li><a href="https://docs.pwntools.com/" target="_blank" rel="noopener noreferrer">pwntools documentation</a></li>
+                <li><a href="https://www.darpa.mil/research/programs/cyber-grand-challenge" target="_blank" rel="noopener noreferrer">DARPA: Cyber Grand Challenge</a></li>
+                <li><a href="https://aicyberchallenge.com/" target="_blank" rel="noopener noreferrer">DARPA AI Cyber Challenge (AIxCC)</a></li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Shared footer of the topic (translated with data-i18n) -->
+          <div class="t-actions">
+            <a class="btn btn-primary" href="#ctf-challenges"><i class="bi bi-flag" aria-hidden="true"></i><span data-i18n="ctfp.startBtn">Start the challenges</span></a>
+            <a class="btn btn-outline" href="security-lab.html?tab=crypto"><i class="bi bi-key" aria-hidden="true"></i><span data-i18n="ctfp.tipLink">Open the Crypto Lab</span></a>
+          </div>
+          <nav class="t-pager" data-i18n-aria="topic.pager" aria-label="Topics">
+            <a href="soc.html" class="t-pager-link prev"><span data-i18n="topic.prev">Previous</span><strong data-i18n="nav.soc">SOC Center</strong></a>
+            <a href="quizzes.html" class="t-pager-link next"><span data-i18n="topic.nextStep">Next step</span><strong data-i18n="nav.quizzes">Quizzes &amp; Certificates</strong></a>
+          </nav>
+        </article>
+      </div>
+    </div>
+
+    <!-- ===================== LIVE CHALLENGES ===================== -->
+    <section id="ctf" class="section section-alt" aria-labelledby="ctf-mod-title">
       <div class="container">
+        <header class="section-head reveal" id="ctf-challenges">
+          <span class="section-kicker" data-i18n="ctfp.modKicker">Live challenges</span>
+          <h2 class="section-title" id="ctf-mod-title" data-i18n="ctfp.modTitle">Capture your first flags</h2>
+          <p class="section-sub" data-i18n="ctfp.modSub">Six beginner challenges worth 550 points. Your score is saved in this browser.</p>
+        </header>
         <div class="ctf-head">
           <ol class="how-steps reveal">
             <li><span class="how-num">1</span><div><strong data-i18n="ctfp.s1T">Read the challenge</strong><p data-i18n="ctfp.s1">Each card hides a flag inside encoded text, a log or a puzzle.</p></div></li>

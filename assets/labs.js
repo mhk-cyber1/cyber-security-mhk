@@ -605,11 +605,17 @@
     const grid = $('#ctf-grid');
     if (!grid) return;
     // Search result "open this challenge": scroll to its card and focus the flag field
-    M.registerAction('ctf', id => {
+    const openCard = id => {
       const card = $(`.ctf-card[data-id="${CSS.escape(String(id))}"]`, grid);
       if (!card) return;
       card.scrollIntoView({ behavior: state.reducedMotion ? 'auto' : 'smooth', block: 'center' });
       $('input', card)?.focus({ preventScroll: true });
+    };
+    M.registerAction('ctf', openCard);
+    // "Open" buttons in the topic's challenge table (ctf.html)
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-ctf-open]');
+      if (btn) openCard(btn.dataset.ctfOpen);
     });
     const scoreEl = $('#ctf-score');
     const total = L.CTF.reduce((sum, c) => sum + c.points, 0);
