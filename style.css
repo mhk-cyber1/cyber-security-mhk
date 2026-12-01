@@ -1410,6 +1410,35 @@ mark { padding: 0 2px; border-radius: 3px; background: rgba(0, 255, 156, 0.28); 
 .lesson.is-done > i { color: var(--green); animation: pop 0.4s var(--ease); }
 .lesson.is-done .lesson-title { color: var(--text-dim); }
 
+/* Course player: one lesson at a time inside the course modal */
+.lesson-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.lesson-count { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+.lesson-heading { margin: 6px 0 10px; font-size: 1.3rem; line-height: 1.35; color: var(--text); }
+.lesson-heading:focus, .sub-title:focus { outline: none; }
+.lesson-state { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 0.85rem; font-weight: 600; color: var(--green); }
+.lesson-deeper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.lesson-deeper:hover, .lesson-deeper:focus-visible { border-color: var(--border-strong); background: rgba(0, 255, 156, 0.05); }
+.lesson-deeper span { flex: 1; font-weight: 600; }
+.lesson-deeper > i:first-child { font-size: 1.15rem; color: var(--green); }
+.lesson-deeper > i:last-child { color: var(--muted); }
+.lesson-nav { justify-content: space-between; }
+.lesson-nav .btn:disabled { opacity: 0.4; cursor: default; }
+[dir='rtl'] .lesson-nav .bi-arrow-left { transform: scaleX(-1); }
+@media (max-width: 560px) {
+  .lesson-nav .btn { flex: 1 1 100%; justify-content: center; }
+}
+
 /* ---------- 12. DASHBOARD ---------- */
 .dash-top {
   display: flex;

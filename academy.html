@@ -7,13 +7,13 @@
   <!-- Privacy: never tell other sites which page a visitor came from -->
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Eight structured cybersecurity courses from fundamentals to SOC operations, with progress tracking and quizzes.">
+  <meta name="description" content="Eight bilingual cybersecurity courses with 54 lessons and three learning paths (Foundations, Blue Team SOC analyst, Red Team penetration tester), with progress tracking, quizzes and certificates.">
   <meta name="theme-color" content="#06080b">
   <meta name="color-scheme" content="dark light">
   <meta property="og:site_name" content="CYBER SECURITY MHK">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Academy — CYBER SECURITY MHK">
-  <meta property="og:description" content="Eight structured cybersecurity courses from fundamentals to SOC operations, with progress tracking and quizzes.">
+  <meta property="og:description" content="Eight bilingual cybersecurity courses with 54 lessons and three learning paths (Foundations, Blue Team SOC analyst, Red Team penetration tester), with progress tracking, quizzes and certificates.">
   <title>Academy — CYBER SECURITY MHK</title>
 
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -34,6 +34,7 @@
   <script src="assets/data.js" defer></script>
   <script src="assets/labs-data.js" defer></script>
   <script src="assets/pages-data.js" defer></script>
+  <script src="assets/academy-data.js" defer></script>
   <script src="script.js" defer></script>
   <script src="assets/labs.js" defer></script>
   <script src="assets/server-sync.js" defer></script>
@@ -157,15 +158,37 @@
           <div class="page-hero-text">
             <span class="section-kicker"><span data-i18n="nav.learn">Learn</span></span>
             <h1 class="section-title page-title" id="academy-title" data-i18n="academy.title">Learning Academy</h1>
-            <p class="section-sub" data-i18n="academy.sub">Structured tracks from fundamentals to SOC operations. Progress is demo data saved only in your browser.</p>
+            <p class="section-sub" data-i18n="academy.sub">Eight courses and three learning paths, from fundamentals to SOC operations. Your progress is saved in this browser.</p>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- ===================== ACADEMY ===================== -->
-    <section id="academy" class="section section-alt" aria-labelledby="academy-title">
+    <!-- ===================== HOW IT WORKS + LEARNING PATHS ===================== -->
+    <section id="paths" class="section" aria-labelledby="paths-title">
       <div class="container">
+        <ol class="how-steps reveal">
+          <li><span class="how-num">1</span><div><strong data-i18n="academyp.s1T">Study the lessons</strong><p data-i18n="academyp.s1">Each lesson explains one idea with key points, and links to the full topic when you want more depth.</p></div></li>
+          <li><span class="how-num">2</span><div><strong data-i18n="academyp.s2T">Track your progress</strong><p data-i18n="academyp.s2">Mark lessons complete as you go. Your courses and paths update instantly, and progress is saved in this browser.</p></div></li>
+          <li><span class="how-num">3</span><div><strong data-i18n="academyp.s3T">Earn a certificate</strong><p data-i18n="academyp.s3">Score 80% or more in a course quiz to download a certificate of completion.</p></div></li>
+        </ol>
+        <header class="section-head reveal">
+          <span class="section-kicker" data-i18n="paths.kicker">Learning paths</span>
+          <h2 class="section-title" id="paths-title" data-i18n="paths.title">Choose your path</h2>
+          <p class="section-sub" data-i18n="paths.sub">Each path puts courses in an order where every one builds on the last. Start with Foundations, then choose the blue team or the red team.</p>
+        </header>
+        <div class="path-grid" id="path-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== COURSE CATALOGUE ===================== -->
+    <section id="academy" class="section section-alt" aria-labelledby="courses-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-kicker" data-i18n="academyp.listKicker">Course catalogue</span>
+          <h2 class="section-title" id="courses-title" data-i18n="academyp.listTitle">All courses</h2>
+          <p class="section-sub" data-i18n="academyp.listSub">Search by course or lesson title, or filter by level.</p>
+        </header>
 
         <div class="toolbar reveal">
           <label class="search-field">

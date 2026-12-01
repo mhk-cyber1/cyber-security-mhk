@@ -150,7 +150,7 @@ window.MHK_DATA = (function () {
 
       'academy.kicker': '06 // Learning Paths',
       'academy.title': 'Learning Academy',
-      'academy.sub': 'Structured tracks from fundamentals to SOC operations. Progress is demo data saved only in your browser.',
+      'academy.sub': 'Eight courses and three learning paths, from fundamentals to SOC operations. Your progress is saved in this browser.',
       'academy.search': 'Search courses and lessons…',
       'academy.searchLabel': 'Search courses and lessons',
       'academy.lessons': 'lessons',
@@ -161,7 +161,7 @@ window.MHK_DATA = (function () {
       'academy.empty': 'No courses or lessons match your search.',
       'academy.count': 'courses shown',
       'academy.curriculum': 'Curriculum',
-      'academy.markHint': 'Click a lesson to mark it complete (demo — stored locally).',
+      'academy.markHint': 'Open a lesson to read it, then mark it complete.',
       'academy.reset': 'Reset progress',
 
       'dash.kicker': '08 // Security Operations',
@@ -427,7 +427,7 @@ window.MHK_DATA = (function () {
 
       'academy.kicker': '06 // مسارات التعلّم',
       'academy.title': 'أكاديمية التعلّم',
-      'academy.sub': 'مسارات منظمة من الأساسيات حتى عمليات مراكز الأمن. نسب التقدم بيانات تجريبية تُحفظ في متصفحك فقط.',
+      'academy.sub': 'ثماني دورات وثلاثة مسارات تعلّم، من الأساسيات حتى عمليات مراكز الأمن. يُحفظ تقدمك في هذا المتصفح.',
       'academy.search': 'ابحث في الدورات والدروس…',
       'academy.searchLabel': 'البحث في الدورات والدروس',
       'academy.lessons': 'دروس',
@@ -438,7 +438,7 @@ window.MHK_DATA = (function () {
       'academy.empty': 'لا توجد دورات أو دروس تطابق بحثك.',
       'academy.count': 'دورة معروضة',
       'academy.curriculum': 'المنهج',
-      'academy.markHint': 'انقر على أي درس لتحديده كمكتمل (تجريبي — يُحفظ محلياً).',
+      'academy.markHint': 'افتح أي درس لتقرأه، ثم حدّده كمكتمل.',
       'academy.reset': 'إعادة ضبط التقدم',
 
       'dash.kicker': '08 // العمليات الأمنية',
@@ -1002,11 +1002,11 @@ window.MHK_DATA = (function () {
   ];
 
   /* ---------------------------------------------------------
-     6. ACADEMY COURSES  (demoDone = lessons completed by default)
+     6. ACADEMY COURSES  (lesson notes and learning paths: assets/academy-data.js)
      --------------------------------------------------------- */
   const COURSES = [
     {
-      id: 'fundamentals', icon: 'bi-shield-lock', level: 1, hours: 12, demoDone: 4,
+      id: 'fundamentals', icon: 'bi-shield-lock', level: 1, hours: 12,
       title: { en: 'Cybersecurity Fundamentals', ar: 'أساسيات الأمن السيبراني' },
       desc: { en: 'Build a solid foundation: core principles, threats, risk and the frameworks professionals use.', ar: 'ابنِ أساساً متيناً: المبادئ الأساسية والتهديدات والمخاطر والأطر التي يعتمدها المحترفون.' },
       lessons: {
@@ -1015,7 +1015,7 @@ window.MHK_DATA = (function () {
       }
     },
     {
-      id: 'networking', icon: 'bi-diagram-3', level: 1, hours: 16, demoDone: 3,
+      id: 'networking', icon: 'bi-diagram-3', level: 1, hours: 16,
       title: { en: 'Networking Fundamentals', ar: 'أساسيات الشبكات' },
       desc: { en: 'Understand how data moves: models, addressing, switching, routing and core services.', ar: 'افهم كيف تنتقل البيانات: النماذج والعناوين والتبديل والتوجيه والخدمات الأساسية.' },
       lessons: {
@@ -1024,7 +1024,7 @@ window.MHK_DATA = (function () {
       }
     },
     {
-      id: 'linux', icon: 'bi-terminal', level: 1, hours: 14, demoDone: 5,
+      id: 'linux', icon: 'bi-terminal', level: 1, hours: 14,
       title: { en: 'Linux Fundamentals', ar: 'أساسيات لينكس' },
       desc: { en: 'Master the command line and the Linux system that powers most security tooling.', ar: 'أتقن سطر الأوامر ونظام لينكس الذي تعمل عليه معظم أدوات الأمن.' },
       lessons: {
@@ -1033,7 +1033,7 @@ window.MHK_DATA = (function () {
       }
     },
     {
-      id: 'python', icon: 'bi-filetype-py', level: 2, hours: 18, demoDone: 2,
+      id: 'python', icon: 'bi-filetype-py', level: 2, hours: 18,
       title: { en: 'Python for Cybersecurity', ar: 'بايثون للأمن السيبراني' },
       desc: { en: 'Automate security tasks with Python: parsing logs and working with sockets and APIs.', ar: 'أتمتة المهام الأمنية باستخدام بايثون: تحليل السجلات والتعامل مع المقابس وواجهات البرمجة.' },
       lessons: {
@@ -1042,7 +1042,7 @@ window.MHK_DATA = (function () {
       }
     },
     {
-      id: 'web', icon: 'bi-globe2', level: 2, hours: 20, demoDone: 4,
+      id: 'web', icon: 'bi-globe2', level: 2, hours: 20,
       title: { en: 'Web Security', ar: 'أمن الويب' },
       desc: { en: 'Learn how web applications are attacked and, more importantly, how to defend them.', ar: 'تعلّم كيف تُهاجَم تطبيقات الويب، والأهم من ذلك كيف تُحمى.' },
       lessons: {
@@ -1051,7 +1051,7 @@ window.MHK_DATA = (function () {
       }
     },
     {
-      id: 'hacking', icon: 'bi-incognito', level: 3, hours: 24, demoDone: 1,
+      id: 'hacking', icon: 'bi-incognito', level: 3, hours: 24,
       title: { en: 'Ethical Hacking', ar: 'الاختراق الأخلاقي' },
       desc: { en: 'A legal, methodology-driven introduction to ethical hacking inside your own lab.', ar: 'مقدمة قانونية ومنهجية في الاختراق الأخلاقي داخل مختبرك الخاص.' },
       lessons: {
@@ -1060,7 +1060,7 @@ window.MHK_DATA = (function () {
       }
     },
     {
-      id: 'forensics', icon: 'bi-fingerprint', level: 3, hours: 18, demoDone: 0,
+      id: 'forensics', icon: 'bi-fingerprint', level: 3, hours: 18,
       title: { en: 'Digital Forensics', ar: 'التحليل الجنائي الرقمي' },
       desc: { en: 'Collect, preserve and analyze digital evidence using sound forensic principles.', ar: 'اجمع الأدلة الرقمية واحفظها وحللها وفق مبادئ جنائية سليمة.' },
       lessons: {
@@ -1069,7 +1069,7 @@ window.MHK_DATA = (function () {
       }
     },
     {
-      id: 'soc', icon: 'bi-display', level: 2, hours: 16, demoDone: 2,
+      id: 'soc', icon: 'bi-display', level: 2, hours: 16,
       title: { en: 'SOC Analyst Fundamentals', ar: 'أساسيات محلل مركز العمليات الأمنية' },
       desc: { en: 'Step into the SOC: triage alerts, apply SIEM concepts and handle incidents.', ar: 'ادخل إلى مركز العمليات الأمنية: فرز التنبيهات وتطبيق مفاهيم SIEM والتعامل مع الحوادث.' },
       lessons: {

@@ -16,15 +16,15 @@ A bilingual (Arabic / English) cyber security learning platform in a SOC style.
 |---|---|---|
 | الرئيسية | `index.html` | واجهة متحركة، دليل لكل الصفحات، مسار تعلّم من 5 خطوات |
 | المبادئ الأساسية | `fundamentals.html` | **موضوع كامل بالعربي والإنجليزي**: مثلث CIA، الخطر، الضوابط، Zero Trust، سلسلة القتل، دراسة حالة Equifax، أطر NIST و ISO، أسئلة "اختبر نفسك" ومصادر |
-| الاختراق الأخلاقي | `ethical-hacking.html` | مراحل اختبار الاختراق |
-| الأكاديمية | `academy.html` | ثمانية كورسات مع تتبع التقدم |
+| الاختراق الأخلاقي | `ethical-hacking.html` | **موضوع كامل**: القانون والإذن، مراحل اختبار الاختراق، الاستطلاع والفحص، CVSS، التقرير، الإفصاح المسؤول، دراسة حالة Hack the Pentagon، ومراحل تفاعلية |
+| الأكاديمية | `academy.html` | ثمانية كورسات و54 درساً بالعربي والإنجليزي في مشغّل دروس (شرح، نقاط أساسية، رابط للموضوع الكامل)، وثلاثة مسارات تعلّم (الأساسيات، الفريق الأزرق، الفريق الأحمر) مع تتبع التقدم |
 | القاموس | `glossary.html` | 42 مصطلحاً مع بحث وتصنيف |
-| مختبر الأمان | `security-lab.html` | فاحص كلمات المرور، مختبر التشفير، لعبة كشف التصيّد |
-| تحديات CTF | `ctf.html` | ستة ألغاز لالتقاط العلم |
+| مختبر الأمان | `security-lab.html` | **موضوع كامل** عن المصادقة وكلمات المرور والتشفير والتصيّد، مع فاحص كلمات المرور، مختبر التشفير، ولعبة كشف التصيّد |
+| تحديات CTF | `ctf.html` | **موضوع كامل** عن مسابقات CTF (الأنواع، الترميزات، توقيعات الملفات، القواعد، أماكن التدريب) مع ستة ألغاز لالتقاط العلم |
 | الاختبارات والشهادات | `quizzes.html` | اختبار كل كورس، أفضل نتيجة، وتحميل الشهادة |
-| الأدوات | `tools.html` | مكتبة أدوات أمنية مع فلترة وبحث |
-| مختبر الشبكات | `network-lab.html` | مخطط شبكة تفاعلي وحاسبة الشبكات الفرعية |
-| مركز SOC | `soc.html` | لوحة مراقبة حية وطرفية تعليمية |
+| الأدوات | `tools.html` | **موضوع كامل** عن عائلات الأدوات، المختبر الآمن، Nmap و Wireshark و Burp، الأدوات الدفاعية والتحقق من التنزيلات، مع مكتبة أدوات قابلة للبحث |
+| مختبر الشبكات | `network-lab.html` | **موضوع كامل** عن النماذج والعناوين والتقسيم والبروتوكولات والهجمات، مع مخطط شبكة تفاعلي وحاسبة الشبكات الفرعية |
+| مركز SOC | `soc.html` | **موضوع كامل** عن عمل مركز العمليات الأمنية والسجلات والفرز والاستجابة للحوادث، مع لوحة مراقبة حية وطرفية تعليمية |
 | من نحن | `about.html` | الرسالة ونموذج التواصل |
 | 404 | `404.html` | تظهر عند فتح رابط غير موجود |
 
@@ -134,6 +134,7 @@ style.css, script.js                 core styles and scripts (menu, search, sect
 assets/pages.css, pages-data.js      multi-page layout, mega menu, topic template, page strings
 assets/topic.js                      topic pages: table of contents, reading progress, self-check questions
 assets/data.js                       content and translations
+assets/academy-data.js               academy lesson notes and learning paths (academy, quizzes)
 assets/labs-data.js, labs.js/.css    Security Lab, quizzes, glossary, privacy, light theme
 assets/server-sync.js                optional server mode (accounts, sync, contact)
 assets/theme-init.js                 applies the saved theme before first paint

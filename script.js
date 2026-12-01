@@ -1380,7 +1380,7 @@
     const saved = store.get('progress', null);
     const data = {};
     COURSES.forEach(c => {
-      const list = saved && Array.isArray(saved[c.id]) ? saved[c.id] : Array.from({ length: c.demoDone }, (_, i) => i);
+      const list = saved && Array.isArray(saved[c.id]) ? saved[c.id] : [];
       data[c.id] = list.filter(i => Number.isInteger(i) && i >= 0 && i < c.lessons.en.length);
     });
     return data;
@@ -1481,6 +1481,7 @@
   }
 
   function updateCourseCard(id) {
+    updatePaths();
     const c = COURSES.find(x => x.id === id);
     const card = $(`#course-grid .course-card[data-id="${id}"]`);
     if (!c || !card) return;
@@ -1492,80 +1493,221 @@
     $('.progress', card).setAttribute('aria-valuenow', p);
   }
 
+  /* Lesson notes and learning paths come from assets/academy-data.js (academy.html and quizzes.html) */
+  const ACADEMY = window.MHK_ACADEMY || null;
+  const lessonNote = (c, i) => (ACADEMY && ACADEMY.LESSONS[c.id] && ACADEMY.LESSONS[c.id][i]) || null;
+  // "fundamentals.html#cia" -> "fundamentals.html#en-cia" (topic sections are prefixed by language)
+  const lessonLink = note => {
+    if (!note || !note.ref) return '';
+    const [page, id] = note.ref.split('#');
+    return `${page}#${state.lang}-${id}`;
+  };
+  const firstOpenLesson = c => {
+    const done = new Set(progress[c.id]);
+    const i = c.lessons.en.findIndex((_, k) => !done.has(k));
+    return i < 0 ? 0 : i;
+  };
+
+  /* Course player: the curriculum first, then one lesson at a time.
+     id is a course id ("web") or a course id plus a lesson index ("web:3" opens the 4th lesson). */
   function openCourse(id) {
-    const c = COURSES.find(x => x.id === id);
+    const [courseId, startAt] = String(id).split(':');
+    const c = COURSES.find(x => x.id === courseId);
     if (!c) return;
-    const lessonsHTML = () => {
-      const done = new Set(progress[c.id]);
-      return tx(c.lessons).map((l, i) => `
-        <li>
-          <button type="button" class="lesson ${done.has(i) ? 'is-done' : ''}" data-lesson="${i}" aria-pressed="${done.has(i)}">
-            <span class="lesson-num">${pad(i + 1)}</span>
-            <span class="lesson-title">${escapeHTML(l)}</span>
-            <i class="bi ${done.has(i) ? 'bi-check-circle-fill' : 'bi-circle'}" aria-hidden="true"></i>
-          </button>
-        </li>`).join('');
-    };
-    const p = coursePercent(c);
+    const count = c.lessons.en.length;
     const body = Modal.open({
       icon: c.icon,
       kicker: t('level.' + c.level),
       title: tx(c.title),
-      accent: c.level === 3 ? 'var(--red)' : (c.level === 2 ? 'var(--amber)' : ''),
-      html: `
+      accent: c.level === 3 ? 'var(--red)' : (c.level === 2 ? 'var(--amber)' : '')
+    });
+    const isDone = i => progress[c.id].includes(i);
+    const progressBar = big => {
+      const p = coursePercent(c);
+      return `
+        <div class="progress-row"><span>${escapeHTML(t('academy.progress'))}</span><span class="p-val">${p}%</span></div>
+        <div class="progress${big ? ' lg' : ''}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="${escapeHTML(t('academy.progress') + ' — ' + tx(c.title))}"><span style="width:${p}%"></span></div>`;
+    };
+
+    const curriculumHTML = () => {
+      const p = coursePercent(c);
+      const started = progress[c.id].length > 0;
+      const startKey = p === 100 ? 'academy.review' : (started ? 'academy.continue' : 'academy.start');
+      return `
         <div class="modal-meta">
           <span class="level-badge lvl-${c.level}">${escapeHTML(t('level.' + c.level))}</span>
-          <span><i class="bi bi-journal-text" aria-hidden="true"></i> ${c.lessons.en.length} ${escapeHTML(t('academy.lessons'))}</span>
+          <span><i class="bi bi-journal-text" aria-hidden="true"></i> ${count} ${escapeHTML(t('academy.lessons'))}</span>
           <span><i class="bi bi-clock" aria-hidden="true"></i> ${c.hours} ${escapeHTML(t('academy.hours'))}</span>
         </div>
         <p class="modal-lead">${escapeHTML(tx(c.desc))}</p>
-        <div class="progress-row"><span>${escapeHTML(t('academy.progress'))}</span><span class="p-val" id="cm-pval">${p}%</span></div>
-        <div class="progress lg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" id="cm-progress"><span id="cm-bar" style="width:${p}%"></span></div>
-        <h3 class="sub-title">${escapeHTML(t('academy.curriculum'))}</h3>
+        ${progressBar(true)}
+        <h3 class="sub-title" tabindex="-1" data-focus>${escapeHTML(t('academy.curriculum'))}</h3>
         <p class="hint">${escapeHTML(t('academy.markHint'))}</p>
-        <ol class="lesson-list" id="cm-lessons">${lessonsHTML()}</ol>
+        <ol class="lesson-list">${tx(c.lessons).map((l, i) => `
+          <li>
+            <button type="button" class="lesson ${isDone(i) ? 'is-done' : ''}" data-open="${i}">
+              <span class="lesson-num">${pad(i + 1)}</span>
+              <span class="lesson-title">${escapeHTML(l)}</span>
+              <span class="sr-only">${escapeHTML(t(isDone(i) ? 'academy.completed' : 'academy.notDone'))}</span>
+              <i class="bi ${isDone(i) ? 'bi-check-circle-fill' : 'bi-circle'}" aria-hidden="true"></i>
+            </button>
+          </li>`).join('')}</ol>
         <div class="modal-actions">
-          ${ext.openQuiz ? `<button type="button" class="btn btn-primary btn-sm" data-quiz><i class="bi bi-patch-question" aria-hidden="true"></i><span>${escapeHTML(t('quiz.start'))}</span></button>` : ''}
-          <button type="button" class="btn btn-ghost btn-sm" data-reset><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>${escapeHTML(t('academy.reset'))}</span></button>
-        </div>`
-    });
+          <button type="button" class="btn btn-primary btn-sm" data-open="${p === 100 ? 0 : firstOpenLesson(c)}"><i class="bi bi-play-fill" aria-hidden="true"></i><span>${escapeHTML(t(startKey))}</span></button>
+          ${ext.openQuiz ? `<button type="button" class="btn btn-outline btn-sm" data-quiz><i class="bi bi-patch-question" aria-hidden="true"></i><span>${escapeHTML(t('quiz.start'))}</span></button>` : ''}
+          <button type="button" class="btn btn-ghost btn-sm" data-reset ${started ? '' : 'disabled'}><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>${escapeHTML(t('academy.reset'))}</span></button>
+        </div>`;
+    };
 
-    const refresh = () => {
-      const pct = coursePercent(c);
-      $('#cm-pval').textContent = pct + '%';
-      $('#cm-bar').style.width = pct + '%';
-      $('#cm-progress').setAttribute('aria-valuenow', pct);
+    const lessonHTML = i => {
+      const done = isDone(i);
+      const note = lessonNote(c, i);
+      const text = note && note[state.lang];
+      const link = lessonLink(note);
+      const last = i === count - 1;
+      const nextKey = last ? (ext.openQuiz ? 'academy.finishQuiz' : 'academy.finish') : 'academy.completeNext';
+      return `
+        <div class="lesson-bar">
+          <button type="button" class="btn btn-ghost btn-sm" data-back><i class="bi bi-list-ol" aria-hidden="true"></i><span>${escapeHTML(t('academy.curriculum'))}</span></button>
+          <span class="lesson-count">${escapeHTML(t('academy.lessonOf').replace('{n}', i + 1).replace('{m}', count))}</span>
+        </div>
+        ${progressBar(false)}
+        <h3 class="lesson-heading" tabindex="-1" data-focus>${escapeHTML(tx(c.lessons)[i])}</h3>
+        ${done ? `<p class="lesson-state"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> ${escapeHTML(t('academy.completed'))}</p>` : ''}
+        ${text
+          ? `<p class="modal-lead">${escapeHTML(text.s)}</p>
+        <h4 class="sub-title">${escapeHTML(t('academy.keyPoints'))}</h4>
+        ${checkList(text.p)}`
+          : `<p class="modal-lead">${escapeHTML(t('academy.noNotes'))} <a class="text-link" href="academy.html">${escapeHTML(t('nav.academy'))}</a></p>`}
+        ${link ? `<a class="lesson-deeper" href="${escapeHTML(link)}"><i class="bi bi-book" aria-hidden="true"></i><span>${escapeHTML(t('academy.deeper'))}</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>` : ''}
+        <div class="modal-actions lesson-nav">
+          <button type="button" class="btn btn-ghost btn-sm" data-open="${i - 1}" ${i === 0 ? 'disabled' : ''}><i class="bi bi-arrow-left" aria-hidden="true"></i><span>${escapeHTML(t('academy.prev'))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm" data-toggle="${i}" aria-pressed="${done}"><i class="bi ${done ? 'bi-check-circle-fill' : 'bi-circle'}" aria-hidden="true"></i><span>${escapeHTML(t('academy.markDone'))}</span></button>
+          <button type="button" class="btn btn-primary btn-sm" data-advance="${i}"><span>${escapeHTML(t(nextKey))}</span><i class="bi ${last ? 'bi-award' : 'bi-arrow-right'}" aria-hidden="true"></i></button>
+        </div>`;
+    };
+
+    const show = (view, focus = true) => {
+      body.innerHTML = view < 0 ? curriculumHTML() : lessonHTML(view);
+      body.scrollTop = 0;
+      if (focus) $('[data-focus]', body)?.focus({ preventScroll: true });
+    };
+    const setDone = (i, on) => {
+      if (isDone(i) === on) return;
+      const set = new Set(progress[c.id]);
+      if (on) set.add(i); else set.delete(i);
+      progress[c.id] = [...set].sort((x, y) => x - y);
+      saveProgress();
       updateCourseCard(c.id);
+      if (on) Sound.success();
     };
 
     body.onclick = e => {
-      const lesson = e.target.closest('.lesson');
-      if (lesson) {
-        const idx = Number(lesson.dataset.lesson);
-        const set = new Set(progress[c.id]);
-        if (set.has(idx)) set.delete(idx); else set.add(idx);
-        progress[c.id] = [...set].sort((x, y) => x - y);
-        saveProgress();
-        const done = set.has(idx);
-        lesson.classList.toggle('is-done', done);
-        lesson.setAttribute('aria-pressed', String(done));
-        $('i', lesson).className = 'bi ' + (done ? 'bi-check-circle-fill' : 'bi-circle');
-        if (done) Sound.success();
-        refresh();
+      const btn = e.target.closest('button');
+      if (!btn || btn.disabled) return;
+      const d = btn.dataset;
+      if (d.open !== undefined) { show(Math.min(Math.max(Number(d.open) || 0, 0), count - 1)); return; }
+      if (d.back !== undefined) { show(-1); return; }
+      if (d.toggle !== undefined) {
+        const i = Number(d.toggle);
+        setDone(i, !isDone(i));
+        show(i, false);
+        $('[data-toggle]', body)?.focus();
         return;
       }
-      if (e.target.closest('[data-quiz]') && ext.openQuiz) {
-        ext.openQuiz(c.id);
+      if (d.advance !== undefined) {
+        const i = Number(d.advance);
+        setDone(i, true);
+        if (i < count - 1) show(i + 1);
+        else if (ext.openQuiz) ext.openQuiz(c.id);
+        else show(-1);
         return;
       }
-      if (e.target.closest('[data-reset]')) {
+      if (d.quiz !== undefined && ext.openQuiz) { ext.openQuiz(c.id); return; }
+      if (d.reset !== undefined) {
         progress[c.id] = [];
         saveProgress();
-        $('#cm-lessons').innerHTML = lessonsHTML();
-        refresh();
+        updateCourseCard(c.id);
+        show(-1);
         toast(t('toast.reset'), 'bi-arrow-counterclockwise');
       }
     };
+
+    const start = startAt === undefined || startAt === '' ? -1 : Math.min(Math.max(Number(startAt) || 0, 0), count - 1);
+    show(start, false); // the dialog places focus itself when it opens
+  }
+
+  /* Learning paths (academy.html): ordered courses with combined progress */
+  const pathCourses = p => p.courses.map(id => COURSES.find(c => c.id === id)).filter(Boolean);
+
+  function renderPaths(instant = false) {
+    const grid = $('#path-grid');
+    if (!grid || !ACADEMY) return;
+    grid.innerHTML = ACADEMY.PATHS.map((p, n) => {
+      const list = pathCourses(p);
+      const hours = list.reduce((sum, c) => sum + c.hours, 0);
+      return `
+      <article class="card path-card tone-${p.tone} ${revealClass(instant)}" data-path="${p.id}" style="--d:${n * 90}ms">
+        <div class="path-top">
+          <span class="card-icon"><i class="bi ${p.icon}" aria-hidden="true"></i></span>
+          <span class="path-who">${escapeHTML(tx(p.who))}</span>
+        </div>
+        <h3 class="card-title">${escapeHTML(tx(p.title))}</h3>
+        <p class="card-text">${escapeHTML(tx(p.desc))}</p>
+        <ol class="path-steps">${list.map(c => `
+          <li data-step="${c.id}"><span class="path-dot" aria-hidden="true"></span><button type="button" class="path-name" data-course="${c.id}">${escapeHTML(tx(c.title))}</button><span class="path-pct" dir="ltr"></span></li>`).join('')}</ol>
+        <div class="course-meta">
+          <span><i class="bi bi-collection" aria-hidden="true"></i> ${list.length} ${escapeHTML(t('paths.courses'))}</span>
+          <span><i class="bi bi-clock" aria-hidden="true"></i> ${hours} ${escapeHTML(t('academy.hours'))}</span>
+        </div>
+        <div class="progress-row"><span>${escapeHTML(t('academy.progress'))}</span><span class="p-val"></span></div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHTML(t('academy.progress') + ' — ' + tx(p.title))}"><span></span></div>
+        <p class="path-certs"><i class="bi bi-award" aria-hidden="true"></i> <span>${escapeHTML(t('paths.certs'))}</span> <bdi dir="ltr">${escapeHTML(p.certs)}</bdi></p>
+        <button type="button" class="btn btn-primary btn-sm btn-block" data-path-go="${p.id}"><i class="bi bi-play-fill" aria-hidden="true"></i><span></span></button>
+      </article>`;
+    }).join('');
+    updatePaths();
+    if (!instant) observeReveal(grid);
+  }
+
+  function updatePaths() {
+    if (!ACADEMY) return;
+    $$('#path-grid .path-card').forEach(card => {
+      const p = ACADEMY.PATHS.find(x => x.id === card.dataset.path);
+      if (!p) return;
+      const list = pathCourses(p);
+      const total = list.reduce((sum, c) => sum + c.lessons.en.length, 0);
+      const done = list.reduce((sum, c) => sum + progress[c.id].length, 0);
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      list.forEach(c => {
+        const step = $(`[data-step="${c.id}"]`, card);
+        const cp = coursePercent(c);
+        step.classList.toggle('is-done', cp === 100);
+        step.classList.toggle('is-started', cp > 0 && cp < 100);
+        $('.path-pct', step).textContent = cp + '%';
+      });
+      $('.p-val', card).textContent = pct + '%';
+      $('.progress > span', card).style.width = pct + '%';
+      $('.progress', card).setAttribute('aria-valuenow', pct);
+      $('[data-path-go] span', card).textContent = t(pct === 100 ? 'academy.review' : (done ? 'academy.continue' : 'paths.start'));
+    });
+  }
+
+  function initPaths() {
+    const grid = $('#path-grid');
+    if (!grid || !ACADEMY) return;
+    renderPaths();
+    grid.addEventListener('click', e => {
+      const course = e.target.closest('[data-course]');
+      if (course) { openCourse(course.dataset.course); return; }
+      const go = e.target.closest('[data-path-go]');
+      if (!go) return;
+      const list = pathCourses(ACADEMY.PATHS.find(x => x.id === go.dataset.pathGo));
+      const next = list.find(c => coursePercent(c) < 100);
+      // Continue where the learner stopped; a finished path opens its first course for review
+      openCourse(next ? `${next.id}:${firstOpenLesson(next)}` : list[0].id);
+    });
+    onLangChange(() => renderPaths(true));
   }
 
   function initAcademy() {
@@ -1581,6 +1723,7 @@
       if (btn) openCourse(btn.dataset.course);
     });
     onLangChange(() => renderCourses(true));
+    initPaths();
   }
 
   /* =======================================================
@@ -2208,7 +2351,7 @@
       NET_NODES.forEach(n => items.push({ type: 'search.device', icon: n.icon, title: tx(n.title), sub: tx(n.role), terms: both(n.title) + both(n.type), go: section('network-lab', 'node', n.id) }));
       COURSES.forEach(c => {
         items.push({ type: 'search.course', icon: c.icon, title: tx(c.title), sub: tx(c.desc), terms: both(c.title) + both(c.desc), go: section('academy', 'course', c.id) });
-        c.lessons.en.forEach((l, i) => items.push({ type: 'search.lesson', icon: 'bi-journal-text', title: tx(c.lessons)[i], sub: tx(c.title), terms: l + ' ' + c.lessons.ar[i], go: section('academy', 'course', c.id) }));
+        c.lessons.en.forEach((l, i) => items.push({ type: 'search.lesson', icon: 'bi-journal-text', title: tx(c.lessons)[i], sub: tx(c.title), terms: l + ' ' + c.lessons.ar[i], go: section('academy', 'course', `${c.id}:${i}`) }));
       });
       [['dashboard', 'nav.dashboard', 'bi-speedometer2'], ['terminal', 'term.title', 'bi-terminal'], ['about', 'about.title', 'bi-people'], ['contact', 'nav.contact', 'bi-envelope']]
         .forEach(([id, key, icon]) => items.push({ type: 'search.section', icon, title: t(key), sub: '#' + id, terms: enAr(key), go: section(id) }));

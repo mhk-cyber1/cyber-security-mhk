@@ -303,6 +303,33 @@ html.i18n-wait body { visibility: hidden; }
   box-shadow: var(--glow-green);
 }
 .how-steps strong { display: block; margin-bottom: 4px; color: var(--text); }
+
+/* Learning paths (academy.html) */
+.path-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px; }
+.path-card { --tone: var(--green); display: flex; flex-direction: column; gap: 12px; border-top: 3px solid var(--tone); }
+.path-card.tone-blue { --tone: var(--blue); }
+.path-card.tone-red { --tone: var(--red); }
+.path-card .card-icon { margin-bottom: 0; color: var(--tone); }
+.path-card .card-title, .path-card .card-text { margin: 0; }
+.path-card .progress { margin-bottom: 0; }
+.path-card .progress-row { margin-bottom: -4px; }
+.path-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.path-who { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; color: var(--tone); }
+.path-steps { display: grid; margin: 2px 0; padding: 0; list-style: none; }
+.path-steps li { position: relative; display: flex; align-items: center; gap: 12px; padding: 6px 0; }
+.path-steps li + li::before { content: ''; position: absolute; inset-inline-start: 6px; top: -10px; width: 2px; height: 20px; background: var(--border); }
+.path-dot { flex: none; position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border-strong); background: var(--bg, #06080b); }
+.path-steps li.is-started .path-dot { border-color: var(--tone); box-shadow: inset 0 0 0 3px var(--bg, #06080b); background: var(--tone); }
+.path-steps li.is-done .path-dot { border-color: var(--tone); background: var(--tone); }
+.path-name { flex: 1; padding: 0; border: 0; background: none; font: inherit; font-size: 0.92rem; color: var(--text); text-align: start; cursor: pointer; }
+.path-name:hover, .path-name:focus-visible { color: var(--tone); text-decoration: underline; text-underline-offset: 3px; }
+.path-pct { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.path-steps li.is-done .path-pct { color: var(--tone); }
+.path-certs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 0.82rem; color: var(--text-dim); }
+.path-certs i { color: var(--amber); }
+.path-certs bdi { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text); }
+.path-card .btn-block { margin-top: auto; }
+#paths .how-steps { margin-bottom: clamp(48px, 7vw, 72px); }
 .how-steps p { margin: 0; font-size: 0.88rem; line-height: 1.55; color: var(--text-dim); }
 
 .quiz-hub-head { max-width: 640px; margin: 0 auto 30px; text-align: center; }

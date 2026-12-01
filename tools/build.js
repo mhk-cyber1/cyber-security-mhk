@@ -61,11 +61,11 @@ const PAGE_META = {
   home: { home: true, desc: 'CYBER SECURITY MHK — a bilingual educational cybersecurity platform: fundamentals, ethical hacking, a security lab, CTF challenges, an academy with certificates and a SOC simulator.' },
   fundamentals: { title: 'fund.title', sub: 'fund.sub', h1: 'fund-title', topic: true, desc: 'Cybersecurity fundamentals: the CIA triad, threats, vulnerabilities and risk, security controls, defence in depth, least privilege and Zero Trust — explained with real examples.' },
   hacking: { title: 'hack.title', sub: 'hack.sub', h1: 'hack-title', topic: true, desc: 'Ethical hacking explained in English and Arabic: law and scope, types of security testing, the phases of a penetration test, Nmap scanning, CVSS, reporting and responsible disclosure.' },
-  academy: { title: 'academy.title', sub: 'academy.sub', h1: 'academy-title', desc: 'Eight structured cybersecurity courses from fundamentals to SOC operations, with progress tracking and quizzes.' },
+  academy: { title: 'academy.title', sub: 'academy.sub', h1: 'academy-title', academy: true, desc: 'Eight bilingual cybersecurity courses with 54 lessons and three learning paths (Foundations, Blue Team SOC analyst, Red Team penetration tester), with progress tracking, quizzes and certificates.' },
   glossary: { title: 'gl.title', sub: 'gl.sub', h1: 'glossary-title', desc: 'A bilingual cybersecurity glossary: 42 key terms in English and Arabic, explained simply.' },
   seclab: { title: 'seclab.title', sub: 'seclab.sub', h1: 'seclab-title', topic: true, desc: 'Passwords, MFA, cryptography and phishing explained in English and Arabic, with hands-on tools: a password strength checker and generator, a crypto lab (Caesar, Base64, Hex, SHA-256) and a phishing detection game.' },
   ctf: { title: 'ctfp.title', sub: 'ctfp.sub', h1: 'ctf-page-title', topic: true, desc: 'Capture the Flag explained in English and Arabic: CTF formats and categories, a solving method, recognising encodings, file signatures and hashes, web, forensics and crypto basics, rules, where to practise and the DARPA Cyber Grand Challenge, plus six browser challenges.' },
-  quizzes: { title: 'qz.title', sub: 'qz.sub', h1: 'quizzes-title', desc: 'Cybersecurity quizzes for every course, with downloadable certificates of completion.' },
+  quizzes: { title: 'qz.title', sub: 'qz.sub', academy: true, h1: 'quizzes-title', desc: 'Cybersecurity quizzes for every course, with downloadable certificates of completion.' },
   tools: { title: 'tools.title', sub: 'tools.sub', h1: 'tools-title', topic: true, desc: 'Security tools explained in English and Arabic: tool families, building a safe practice lab, Kali Linux, Nmap, tcpdump and Wireshark, Burp Suite and ZAP, scanners, Hashcat, defensive tools, verifying downloads and the XZ Utils backdoor, plus a searchable tool library.' },
   lab: { title: 'lab.title', sub: 'lab.sub', h1: 'lab-title', topic: true, desc: 'Networking for cybersecurity in English and Arabic: the OSI model, IP and MAC addresses, subnetting, TCP/UDP and ports, DNS and HTTPS, firewalls and segmentation, network attacks, Wireshark and Wi-Fi security, plus an interactive network lab.' },
   soc: { title: 'soc.title', sub: 'soc.sub', h1: 'dash-title', chart: true, topic: true, desc: 'Security operations explained in English and Arabic: SOC roles, log sources and Windows event IDs, SIEM, EDR and SOAR, detection rules and Sigma, alert triage, incident response, a log investigation and the Target case, plus a simulated SOC dashboard.' },
@@ -83,6 +83,7 @@ function head(id) {
   const scripts = [
     m.chart && 'assets/vendor/chart/chart.umd.min.js',
     'assets/data.js', 'assets/labs-data.js', 'assets/pages-data.js',
+    m.academy && 'assets/academy-data.js',
     'script.js', 'assets/labs.js',
     m.topic && 'assets/topic.js',
     'assets/server-sync.js'
