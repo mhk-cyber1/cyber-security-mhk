@@ -6,7 +6,7 @@
      2. Security Lab tabs           7. Glossary
      3. Password checker/generator  8. Privacy policy + data deletion
      4. Crypto lab (pure-JS SHA-256)9. Global search entries
-     5. Phishing game + CTF
+     5. Phishing game + CTF        10. Progress backup + restore
    Everything runs locally in the browser. Nothing typed in
    the Security Lab is stored or sent anywhere.
    ========================================================= */
@@ -1393,6 +1393,7 @@
           ${keys.length ? `<ul class="storage-list">${keys.map(k => `<li><code dir="ltr">mhk:${escapeHTML(k)}</code><span>${escapeHTML(tx(L.STORAGE_LABELS[k]) || '')}</span></li>`).join('')}</ul>`
             : `<p class="hint">${escapeHTML(t('privacy.none'))}</p>`}
           <div class="modal-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-open-backup><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i><span>${escapeHTML(t('bk.short'))}</span></button>
             <button type="button" class="btn btn-danger btn-sm" data-clear ${keys.length ? '' : 'disabled'}><i class="bi bi-trash3" aria-hidden="true"></i><span>${escapeHTML(t('privacy.clear'))}</span></button>
           </div>`
       });
@@ -1420,9 +1421,208 @@
   }
 
   /* =======================================================
+     10. PROGRESS BACKUP (download a file, restore it on any device)
+     Progress lives only in this browser. A backup is a small JSON
+     file made in the browser and saved on the learner's device;
+     nothing is uploaded. Restoring treats the file as untrusted:
+     every value is checked against the real courses, quizzes and
+     challenges, then merged with what is already here (lessons and
+     flags are combined, the best quiz score wins), so it never
+     deletes progress.
+     ======================================================= */
+  function initBackup() {
+    const KIND = 'cyber-security-mhk-progress';
+    const VERSION = 1;
+    const MAX_BYTES = 256 * 1024;
+    const COURSES = M.DATA.COURSES;
+    const quizIds = new Set([...COURSES.filter(c => L.QUIZZES[c.id]).map(c => c.id), L.FINAL_EXAM.id]);
+    const asObject = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+
+    /* Keeps only values that match the site's real data. */
+    function clean(raw) {
+      const src = asObject(raw);
+      const prog = asObject(src.progress);
+      const progress = {};
+      COURSES.forEach(c => {
+        const list = Array.isArray(prog[c.id]) ? prog[c.id] : [];
+        progress[c.id] = [...new Set(list.filter(i => Number.isInteger(i) && i >= 0 && i < c.lessons.en.length))].sort((x, y) => x - y);
+      });
+      const quiz = {};
+      const qz = asObject(src.quiz);
+      Object.keys(qz).forEach(id => {
+        if (!quizIds.has(id)) return;
+        const q = asObject(qz[id]);
+        const best = Math.round(Number(q.best));
+        if (!Number.isFinite(best)) return;
+        const score = Math.min(100, Math.max(0, best));
+        quiz[id] = { best: score, passed: q.passed === true || score >= 80 };
+      });
+      const ctf = Array.isArray(src.ctf) ? [...new Set(src.ctf.filter(id => typeof id === 'string' && ctfIds.has(id)))] : [];
+      return { progress, quiz, ctf };
+    }
+
+    function merge(a, b) {
+      const progress = {};
+      COURSES.forEach(c => { progress[c.id] = [...new Set([...a.progress[c.id], ...b.progress[c.id]])].sort((x, y) => x - y); });
+      const quiz = {};
+      new Set([...Object.keys(a.quiz), ...Object.keys(b.quiz)]).forEach(id => {
+        const x = a.quiz[id] || {}, y = b.quiz[id] || {};
+        quiz[id] = { best: Math.max(x.best || 0, y.best || 0), passed: Boolean(x.passed || y.passed) };
+      });
+      return { progress, quiz, ctf: [...new Set([...a.ctf, ...b.ctf])] };
+    }
+
+    const local = () => clean({ progress: M.getProgress(), quiz: labState.quiz, ctf: labState.ctf });
+    const counts = s => ({
+      lessons: COURSES.reduce((sum, c) => sum + s.progress[c.id].length, 0),
+      quizzes: Object.values(s.quiz).filter(q => q.passed).length,
+      flags: s.ctf.length
+    });
+    const TOTAL = {
+      lessons: COURSES.reduce((sum, c) => sum + c.lessons.en.length, 0),
+      quizzes: quizIds.size,
+      flags: ctfIds.size
+    };
+    const ROWS = [['lessons', 'bi-journal-check', 'bk.lessons'], ['quizzes', 'bi-patch-check', 'bk.quizzes'], ['flags', 'bi-flag', 'bk.flags']];
+    const hasAny = s => COURSES.some(c => s.progress[c.id].length > 0) || Object.keys(s.quiz).length > 0 || s.ctf.length > 0;
+    const dateText = d => {
+      try { return d.toLocaleDateString(state.lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' }); }
+      catch { return d.toISOString().slice(0, 10); }
+    };
+
+    const statsHTML = (now, before) => `<ul class="bk-stats">${ROWS.map(([key, icon, label]) => {
+      const gain = before ? now[key] - before[key] : 0;
+      return `<li><i class="bi ${icon}" aria-hidden="true"></i><strong dir="ltr">${now[key]}<small> / ${TOTAL[key]}</small></strong>`
+        + `<span>${escapeHTML(t(label))}</span>${gain > 0 ? `<em class="bk-gain" dir="ltr">+${gain}</em>` : ''}</li>`;
+    }).join('')}</ul>`;
+
+    function download() {
+      const data = local();
+      if (!hasAny(data)) return;
+      const now = new Date();
+      const file = { kind: KIND, version: VERSION, site: 'CYBER SECURITY MHK', created: now.toISOString(), ...data };
+      const blob = new Blob([JSON.stringify(file, null, 2) + '\n'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cyber-security-mhk-progress-${now.toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast(t('bk.saved'), 'bi-download');
+    }
+
+    /* Reads a chosen file. Resolves to { data, date } or { error: key }. */
+    async function read(fileObj) {
+      if (!fileObj) return { error: 'bk.errRead' };
+      if (fileObj.size > MAX_BYTES) return { error: 'bk.errSize' };
+      let text;
+      try { text = await fileObj.text(); } catch { return { error: 'bk.errRead' }; }
+      let raw;
+      try { raw = JSON.parse(text); } catch { return { error: 'bk.errType' }; }
+      raw = asObject(raw);
+      if (raw.kind !== KIND || !Number.isInteger(raw.version) || raw.version < 1) return { error: 'bk.errType' };
+      if (raw.version > VERSION) return { error: 'bk.errNewer' };
+      const data = clean(raw);
+      if (!hasAny(data)) return { error: 'bk.errEmpty' };
+      const created = new Date(typeof raw.created === 'string' ? raw.created : NaN);
+      return { data, date: Number.isNaN(created.getTime()) ? null : created };
+    }
+
+    function apply(incoming) {
+      const next = merge(local(), incoming);
+      try {
+        localStorage.setItem('mhk:progress', JSON.stringify(next.progress));
+        localStorage.setItem('mhk:quiz', JSON.stringify(next.quiz));
+        localStorage.setItem('mhk:ctf', JSON.stringify(next.ctf));
+      } catch { return false; }
+      safe('restore progress', () => M.setProgress(next.progress));
+      labState.quiz = next.quiz;
+      labState.ctf = next.ctf;
+      saveLabs();   // tells the optional server (if signed in) about the restored progress
+      return true;
+    }
+
+    function open() {
+      const here = local();
+      const mine = counts(here);
+      const empty = !hasAny(here);
+      const body = Modal.open({
+        icon: 'bi-cloud-arrow-down',
+        kicker: t('bk.kicker'),
+        title: t('bk.title'),
+        html: `
+          <p class="bk-intro">${escapeHTML(t('bk.intro'))}</p>
+          <h3 class="sub-title">${escapeHTML(t('bk.here'))}</h3>
+          ${statsHTML(mine)}
+          ${empty ? `<p class="hint bk-empty"><i class="bi bi-info-circle" aria-hidden="true"></i> ${escapeHTML(t('bk.empty'))}</p>` : ''}
+          <div class="modal-actions bk-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-bk-pick><i class="bi bi-upload" aria-hidden="true"></i><span>${escapeHTML(t('bk.restore'))}</span></button>
+            <button type="button" class="btn btn-primary btn-sm" data-bk-download ${empty ? 'disabled' : ''}><i class="bi bi-download" aria-hidden="true"></i><span>${escapeHTML(t('bk.download'))}</span></button>
+          </div>
+          <input type="file" accept=".json,application/json" hidden data-bk-file>
+          <div class="bk-result" data-bk-result role="status" aria-live="polite"></div>
+          <p class="hint bk-note"><i class="bi bi-shield-lock" aria-hidden="true"></i> ${escapeHTML(t('bk.note'))}</p>`
+      });
+      const input = $('[data-bk-file]', body);
+      const result = $('[data-bk-result]', body);
+      let pending = null;
+
+      const showError = key => {
+        pending = null;
+        result.innerHTML = `<p class="bk-error"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> ${escapeHTML(t(key))}</p>`;
+      };
+
+      input.addEventListener('change', async () => {
+        const fileObj = input.files && input.files[0];
+        input.value = '';   // choosing the same file again still fires "change"
+        if (!fileObj) return;
+        const res = await read(fileObj);
+        if (res.error) { showError(res.error); return; }
+        const current = local();
+        const merged = merge(current, res.data);
+        const before = counts(current);
+        const after = counts(merged);
+        const gained = JSON.stringify(merged) !== JSON.stringify(current);   // new lessons, flags or a better score
+        pending = gained ? res.data : null;
+        result.innerHTML = `
+          <div class="bk-preview">
+            <p class="bk-file"><i class="bi bi-file-earmark-check" aria-hidden="true"></i> <strong>${escapeHTML(res.date ? fill(t('bk.from'), { date: dateText(res.date) }) : t('bk.fileOk'))}</strong></p>
+            ${gained ? `<h3 class="sub-title">${escapeHTML(t('bk.after'))}</h3>${statsHTML(after, before)}
+            <div class="modal-actions">
+              <button type="button" class="btn btn-ghost btn-sm" data-bk-cancel><span>${escapeHTML(t('bk.cancel'))}</span></button>
+              <button type="button" class="btn btn-primary btn-sm" data-bk-apply><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span>${escapeHTML(t('bk.apply'))}</span></button>
+            </div>` : `<p class="hint">${escapeHTML(t('bk.nothingNew'))}</p>`}
+          </div>`;
+        const applyBtn = $('[data-bk-apply]', result);
+        if (applyBtn) applyBtn.focus();
+      });
+
+      body.onclick = e => {
+        if (e.target.closest('[data-bk-download]')) { download(); return; }
+        if (e.target.closest('[data-bk-pick]')) { input.click(); return; }
+        if (e.target.closest('[data-bk-cancel]')) { pending = null; result.innerHTML = ''; return; }
+        const btn = e.target.closest('[data-bk-apply]');
+        if (btn && pending) {
+          if (!apply(pending)) { showError('bk.errStorage'); return; }
+          btn.disabled = true;
+          toast(t('bk.done'), 'bi-check2-circle');
+          setTimeout(() => location.reload(), 1300);
+        }
+      };
+    }
+
+    document.addEventListener('click', e => {
+      if (e.target.closest('[data-open-backup]')) { e.preventDefault(); open(); }
+    });
+    return { open };
+  }
+
+  /* =======================================================
      9. GLOBAL SEARCH ENTRIES
      ======================================================= */
-  function registerSearch(tabs, glossary, privacy) {
+  function registerSearch(tabs, glossary, privacy, backup) {
     const both = key => `${I18N.en[key] || ''} ${I18N.ar[key] || ''}`;
     const goLab = index => () => M.openSection('security-lab', 'labTab', index);
     ext.searchProviders.push(() => {
@@ -1438,6 +1638,7 @@
       }));
       items.push({ type: 'search.section', icon: 'bi-book', title: t('gl.title'), sub: '#glossary', terms: both('gl.title') + ' glossary', go: () => M.openSection('glossary') });
       items.push({ type: 'search.section', icon: 'bi-shield-lock', title: t('privacy.title'), sub: t('privacy.kicker'), terms: both('privacy.title') + ' privacy data', go: () => privacy.open() });
+      items.push({ type: 'search.section', icon: 'bi-cloud-arrow-down', title: t('bk.title'), sub: t('bk.kicker'), terms: `${both('bk.title')} ${both('bk.link')} backup restore export import save progress file`, go: () => backup.open() });
       return items;
     });
   }
@@ -1456,7 +1657,8 @@
   safe('home progress', initResume);
   const glossary = safe('glossary', initGlossary) || { show() {} };
   const privacy = safe('privacy', initPrivacy) || { open() {} };
-  safe('search entries', () => registerSearch(tabs, glossary, privacy));
+  const backup = safe('backup', initBackup) || { open() {} };
+  safe('search entries', () => registerSearch(tabs, glossary, privacy, backup));
   safe('lab reveal', () => M.observeReveal(document));
 
   window.MHK_LABS = Object.freeze({

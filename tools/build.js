@@ -316,6 +316,7 @@ function footer() {
             <li><a href="about.html#contact" data-i18n="nav.contact">${esc(en('nav.contact'))}</a></li>
             <li><a href="soc.html#terminal" data-i18n="footer.terminal">${esc(en('footer.terminal'))}</a></li>
             <li><button type="button" class="link-btn" data-open-privacy data-i18n="privacy.link">${esc(en('privacy.link'))}</button></li>
+            <li><button type="button" class="link-btn" data-open-backup data-i18n="bk.link">${esc(en('bk.link'))}</button></li>
           </ul>
         </nav>
         <nav class="footer-col" aria-labelledby="f-res">

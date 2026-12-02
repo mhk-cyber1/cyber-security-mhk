@@ -31,6 +31,8 @@ A bilingual (Arabic / English) cyber security learning platform in a SOC style.
 
 **الظهور في Google والمشاركة والتطبيق:** أمر البناء يكتب أيضاً `sitemap.xml` و `robots.txt` و `manifest.webmanifest` و `sw.js`. كل صفحة فيها رابط أساسي (canonical) وبطاقة مشاركة بصورة `assets/og-image.png`، والموقع يُثبَّت على الموبايل كتطبيق (أيقونات `assets/icons/`)، والصفحات التي فتحتها تشتغل بدون إنترنت. لا تعدّل `sw.js` مباشرة: مصدره `src/sw.js`.
 
+**النسخة الاحتياطية للتقدّم:** التقدّم محفوظ في المتصفح فقط، لذلك يقدر المتعلّم ينزّل ملف نسخة احتياطية ويسترجعه على أي جهاز (رابط "نسخة احتياطية لتقدّمك" أسفل كل صفحة، وبطاقة التقدّم في الرئيسية). الاسترجاع يفحص الملف ويدمجه مع الموجود بدون ما يحذف شي.
+
 صفحات المواضيع فيها: فهرس جانبي يتبع القراءة، شريط تقدّم القراءة، وقت القراءة، أقسام "تعمّق أكثر" اختيارية، وأسئلة سريعة في النهاية.
 
 ### تعديل الصفحات
@@ -142,7 +144,7 @@ assets/pages.css, pages-data.js      multi-page layout, mega menu, topic templat
 assets/topic.js                      topic pages: table of contents, reading progress, self-check questions
 assets/data.js                       content and translations
 assets/academy-data.js               academy lesson notes and learning paths (academy, quizzes)
-assets/labs-data.js, labs.js/.css    Security Lab, quizzes + final exam, glossary, home progress, privacy, light theme
+assets/labs-data.js, labs.js/.css    Security Lab, quizzes + final exam, glossary, home progress, privacy, progress backup, light theme
 assets/server-sync.js                optional server mode (accounts, sync, contact)
 assets/theme-init.js                 applies the saved theme before first paint
 assets/og-image.png, assets/icons/   share image (1200 x 630) and app icons

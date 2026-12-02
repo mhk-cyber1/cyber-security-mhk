@@ -362,6 +362,8 @@ html.i18n-wait body { visibility: hidden; }
 .resume-ring strong { font-size: 1.15rem; }
 .resume-overall-label { display: block; font-size: 1rem; color: var(--text); }
 .resume-saved { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
+.resume-backup { display: flex; align-items: center; gap: 6px; margin-top: 6px; padding: 0; font-size: 0.84rem; font-weight: 600; color: var(--green); text-align: start; transition: gap 0.25s, color 0.25s; }
+.resume-backup:hover, .resume-backup:focus-visible { gap: 9px; text-decoration: underline; text-underline-offset: 3px; }
 .resume-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 .resume-stats li { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--inset-bg); }
 .resume-stats li > i { font-size: 1.1rem; color: var(--green); }

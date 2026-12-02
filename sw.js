@@ -16,7 +16,7 @@
    ========================================================= */
 'use strict';
 
-const VERSION = 'fddcaa58c0bd';
+const VERSION = '2549e3a72874';
 const SHELL = 'mhk-shell-' + VERSION;        // the files every page needs (replaced on each update)
 const PAGES = 'mhk-pages';                    // everything else that has been opened (kept across updates)
 const PRECACHE = [
