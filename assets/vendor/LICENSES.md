@@ -13,3 +13,6 @@ never contacts an outside server. All of it is free and open source.
 | Orbitron font (`fonts/`) | Google Fonts | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Orbitron |
 
 Only the `latin`, `latin-ext` and `arabic` font subsets are included.
+
+The pages do not load the full Bootstrap Icons set. They load `assets/icon-font/`, a copy with only
+the icons the site uses, made from `bootstrap-icons/` by `tools/subset-icons.py` (same MIT license).

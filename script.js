@@ -294,6 +294,9 @@
       document.body.classList.add('is-loaded');
     };
     if (!loader) { finishPage(); return; }
+    // Once per visit: returning to the home page opens it straight away
+    if (document.documentElement.classList.contains('boot-seen')) { loader.remove(); finishPage(); return; }
+    try { sessionStorage.setItem('mhk:booted', '1'); } catch { /* storage blocked: the screen plays each time */ }
 
     const term = $('#loader-terminal');
     const bar = $('#loader-progress');
@@ -334,13 +337,13 @@
         const div = document.createElement('div');
         div.className = 'term-line ' + line.cls;
         term.appendChild(div);
-        await typeInto(div, line.text, 14, 16);
-        await sleep(70);
+        await typeInto(div, line.text, 12, 8);
+        await sleep(40);
       }
     })();
 
     // Progress bar
-    const duration = 2900;
+    const duration = 1200;   // short on purpose: the screen is a greeting, not a wait
     const start = performance.now();
     const tick = now => {
       if (done) return;
@@ -349,7 +352,7 @@
       bar.style.width = (eased * 100).toFixed(1) + '%';
       pct.textContent = Math.round(eased * 100) + '%';
       if (p < 1) requestAnimationFrame(tick);
-      else setTimeout(finish, 380);
+      else setTimeout(finish, 200);
     };
     requestAnimationFrame(tick);
   }
@@ -1856,9 +1859,24 @@
       return `${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
     });
 
+    // Chart.js (70 KB) is only fetched when the dashboard comes near the screen, so it never slows the page down
+    let chartLib = null;
+    const loadChartLib = () => chartLib || (chartLib = new Promise(resolve => {
+      if (window.Chart) { resolve(); return; }
+      const script = document.createElement('script');
+      script.src = SITE_ROOT + 'assets/vendor/chart/chart.umd.min.js';
+      script.addEventListener('load', resolve);
+      script.addEventListener('error', resolve);   // offline and never saved: drawCharts shows a short note
+      document.head.appendChild(script);
+    }));
+
     const initCharts = () => {
       if (chartsReady) return;
       chartsReady = true;
+      loadChartLib().then(() => safe('charts', drawCharts));
+    };
+
+    const drawCharts = () => {
       const C = window.Chart;
       if (typeof C === 'undefined') {
         $$('.chart-box', section).forEach(box => {
@@ -2000,6 +2018,11 @@
         if (visible) safe('charts', initCharts);
         update();
       }, { threshold: 0.05 }).observe(section);
+      // Start fetching Chart.js a little before the dashboard scrolls into view
+      const early = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) { early.disconnect(); loadChartLib(); }
+      }, { rootMargin: '800px 0px' });
+      early.observe(section);
     } else {
       visible = true;
       safe('charts', initCharts);

@@ -75,7 +75,7 @@ const PAGE_META = {
   quizzes: { title: 'qz.title', sub: 'qz.sub', academy: true, h1: 'quizzes-title', desc: 'Cybersecurity quizzes in English and Arabic: 80 questions across eight courses, a final exam, a review of your mistakes and downloadable certificates of completion.', descAr: 'اختبارات الأمن السيبراني بالعربي والإنجليزي: 80 سؤالاً في ثماني دورات، واختبار شامل، ومراجعة لأخطائك، وشهادات إتمام قابلة للتنزيل.' },
   tools: { title: 'tools.title', sub: 'tools.sub', h1: 'tools-title', topic: true, desc: 'Security tools explained in English and Arabic: tool families, building a safe practice lab, Kali Linux, Nmap, tcpdump and Wireshark, Burp Suite and ZAP, scanners, Hashcat, defensive tools, verifying downloads and the XZ Utils backdoor, plus a searchable tool library.', descAr: 'أدوات الأمن السيبراني بالعربي: عائلات الأدوات، وبناء مختبر تدريب آمن، وKali Linux وNmap وtcpdump وWireshark وBurp Suite وZAP، والماسحات وHashcat والأدوات الدفاعية، والتحقق من التنزيلات، مع مكتبة أدوات قابلة للبحث.' },
   lab: { title: 'lab.title', sub: 'lab.sub', h1: 'lab-title', topic: true, desc: 'Networking for cybersecurity in English and Arabic: the OSI model, IP and MAC addresses, subnetting, TCP/UDP and ports, DNS and HTTPS, firewalls and segmentation, network attacks, Wireshark and Wi-Fi security, plus an interactive network lab.', descAr: 'الشبكات للأمن السيبراني بالعربي: نموذج OSI، وعناوين IP وMAC، وتقسيم الشبكات، وTCP وUDP والمنافذ، وDNS وHTTPS، والجدران النارية، وهجمات الشبكات، وWireshark وأمن الواي فاي، مع مختبر شبكات تفاعلي.' },
-  soc: { title: 'soc.title', sub: 'soc.sub', h1: 'dash-title', chart: true, topic: true, desc: 'Security operations explained in English and Arabic: SOC roles, log sources and Windows event IDs, SIEM, EDR and SOAR, detection rules and Sigma, alert triage, incident response, a log investigation and the Target case, plus a simulated SOC dashboard.', descAr: 'العمليات الأمنية بالعربي: أدوار مركز SOC، ومصادر السجلات وأحداث ويندوز، وSIEM وEDR وSOAR، وقواعد الكشف وSigma، وفرز التنبيهات، والاستجابة للحوادث، مع لوحة SOC محاكاة.' },
+  soc: { title: 'soc.title', sub: 'soc.sub', h1: 'dash-title', topic: true, desc: 'Security operations explained in English and Arabic: SOC roles, log sources and Windows event IDs, SIEM, EDR and SOAR, detection rules and Sigma, alert triage, incident response, a log investigation and the Target case, plus a simulated SOC dashboard.', descAr: 'العمليات الأمنية بالعربي: أدوار مركز SOC، ومصادر السجلات وأحداث ويندوز، وSIEM وEDR وSOAR، وقواعد الكشف وSigma، وفرز التنبيهات، والاستجابة للحوادث، مع لوحة SOC محاكاة.' },
   about: { title: 'about.title', sub: 'footer.desc', h1: 'about-title', desc: 'About CYBER SECURITY MHK: mission and values, how the content is built, frequently asked questions and how to get in touch.', descAr: 'عن CYBER SECURITY MHK: الرسالة والقيم، وكيف نبني المحتوى، والأسئلة الشائعة، وطريقة التواصل معنا.' },
   notfound: { notFound: true, noindex: true, runtimeLang: true, desc: 'Page not found.', descAr: 'الصفحة غير موجودة.' },
   offline: { notFound: true, noindex: true, desc: 'You are offline. Pages you have already opened still work without a connection.', descAr: 'أنت غير متصل بالإنترنت. الصفحات التي فتحتها سابقاً تعمل بدون اتصال.' }
@@ -86,6 +86,9 @@ const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inl
 
 /* ---------- public address: canonical links, share cards, sitemap ---------- */
 const SITE_URL = 'https://mhk-cyber1.github.io/cyber-security-mhk/';
+// The icon font's exact address (with its ?v= version), so the page can ask for it early (icons show sooner)
+const ICON_FONT = (fs.readFileSync(path.join(ROOT, 'assets/icon-font/icons.css'), 'utf8').match(/url\("(icons\.woff2\?v=[0-9a-f]+)"\)/) || [])[1];
+if (!ICON_FONT) throw new Error('assets/icon-font/icons.css: font address not found. Run: python tools/subset-icons.py');
 const APP_NAME = 'CYBER SECURITY MHK';
 const APP_SHORT = 'CYBER MHK';                   // label under the icon on a phone's home screen
 const SHARE_IMAGE = 'assets/og-image.png';       // 1200 x 630
@@ -118,7 +121,6 @@ function head(id) {
   const m = PAGE_META[id];
   const title = m.home ? tr('meta.title') : `${tr(p.key)} — CYBER SECURITY MHK`;
   const scripts = [
-    m.chart && 'assets/vendor/chart/chart.umd.min.js',
     'assets/data.js', 'assets/labs-data.js', 'assets/pages-data.js',
     m.academy && 'assets/academy-data.js',
     'script.js', 'assets/labs.js',
@@ -172,7 +174,8 @@ ${m.home && LANG === 'en' ? `  <script type="application/ld+json">${JSON.stringi
 
   <!-- Fonts + icons (self-hosted: the site makes no external requests) -->
   <link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/icon-font/icons.css">
+  <link rel="preload" href="assets/icon-font/${ICON_FONT}" as="font" type="font/woff2" crossorigin>
 
   <!-- Styles -->
   <link rel="stylesheet" href="style.css">
@@ -490,6 +493,26 @@ const rebase = html => html.replace(/(\s(?:src|href)=")((?:assets\/|style\.css|s
 const BASE_PATH = new URL(SITE_URL).pathname;
 const absolutize = html => html.replace(/(\s(?:src|href)=")(?![a-z][a-z0-9+.-]*:|\/|#)/gi, '$1' + BASE_PATH);
 
+/* ---------- icons ----------
+   Pages load a small copy of Bootstrap Icons with only the icons the site uses (assets/icon-font,
+   made by tools/subset-icons.py from the full set in assets/vendor/bootstrap-icons). Stop the build
+   if a page or script uses an icon that is not in that copy, or it would show as an empty box. */
+function checkIcons() {
+  const names = file => new Set([...fs.readFileSync(path.join(ROOT, file), 'utf8').matchAll(/\.(bi-[a-z0-9-]+)::before/g)].map(m => m[1]));
+  const have = names('assets/icon-font/icons.css');
+  const all = names('assets/vendor/bootstrap-icons/bootstrap-icons.min.css');
+  const files = ['script.js', 'tools/build.js',
+    ...fs.readdirSync(path.join(ROOT, 'assets')).filter(f => f.endsWith('.js')).map(f => 'assets/' + f),
+    ...fs.readdirSync(SRC).filter(f => f.endsWith('.html')).map(f => 'src/pages/' + f)];
+  const missing = new Set();
+  for (const file of files) {
+    for (const [name] of fs.readFileSync(path.join(ROOT, file), 'utf8').matchAll(/\bbi-[a-z0-9]+(?:-[a-z0-9]+)*/g)) {
+      if (all.has(name) && !have.has(name)) missing.add(name);
+    }
+  }
+  if (missing.size) throw new Error(`Icons not in assets/icon-font yet: ${[...missing].join(', ')}. Run: python tools/subset-icons.py`);
+}
+
 /* ---------- build ---------- */
 function build() {
   const written = [];
@@ -539,6 +562,7 @@ ${DIALOGS}
   }
   LANG = 'en';
   console.log(`Built ${written.length} pages: ${written.join(', ')}`);
+  checkIcons();
   writeDiscovery();
   writeServiceWorker();
 }
@@ -591,14 +615,15 @@ Sitemap: ${SITE_URL}sitemap.xml
 
 /* ---------- sw.js (offline support) from src/sw.js ---------- */
 function writeServiceWorker() {
-  const fonts = fs.readdirSync(path.join(ROOT, 'assets/vendor/fonts')).filter(f => f.endsWith('.woff2')).sort().map(f => 'assets/vendor/fonts/' + f);
+  // Fonts for the characters the pages use; the rarely needed latin-ext files are saved only once a page uses them.
+  const fonts = fs.readdirSync(path.join(ROOT, 'assets/vendor/fonts')).filter(f => f.endsWith('.woff2') && !f.includes('latin-ext')).sort().map(f => 'assets/vendor/fonts/' + f);
   const shell = [
     'index.html', 'offline.html', 'ar/index.html', 'ar/offline.html', 'style.css', 'script.js',
     'assets/theme-init.js', 'assets/data.js', 'assets/labs-data.js', 'assets/pages-data.js', 'assets/academy-data.js',
     'assets/labs.js', 'assets/topic.js', 'assets/server-sync.js', 'assets/labs.css', 'assets/pages.css',
     'assets/logo.svg', 'assets/icons/icon-192.png', 'manifest.webmanifest',
     'assets/vendor/fonts/fonts.css', ...fonts,
-    'assets/vendor/bootstrap-icons/bootstrap-icons.min.css', 'assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2'
+    'assets/icon-font/icons.css', 'assets/icon-font/icons.woff2'
   ];
   const template = fs.readFileSync(path.join(ROOT, 'src', 'sw.js'), 'utf8');
   // The version changes whenever a saved file or the template changes, so browsers pick up the update.

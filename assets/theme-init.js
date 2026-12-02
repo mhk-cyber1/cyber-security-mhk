@@ -16,6 +16,9 @@
   var theme = read('theme');
   root.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
 
+  // The home page boot screen plays once per visit (browser session), not on every return to the home page
+  try { if (sessionStorage.getItem('mhk:booted')) root.classList.add('boot-seen'); } catch (e) { /* storage blocked */ }
+
   var saved = read('lang');
   var browserAr = (navigator.language || 'en').toLowerCase().indexOf('ar') === 0;
 

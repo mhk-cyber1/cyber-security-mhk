@@ -16,7 +16,7 @@
    ========================================================= */
 'use strict';
 
-const VERSION = '16740c1e2efe';
+const VERSION = '2f478b0d54be';
 const SHELL = 'mhk-shell-' + VERSION;        // the files every page needs (replaced on each update)
 const PAGES = 'mhk-pages';                    // everything else that has been opened (kept across updates)
 const PRECACHE = [
@@ -44,14 +44,11 @@ const PRECACHE = [
   'assets/vendor/fonts/fonts.css',
   'assets/vendor/fonts/cairo-arabic-0.woff2',
   'assets/vendor/fonts/cairo-latin-2.woff2',
-  'assets/vendor/fonts/cairo-latin-ext-1.woff2',
   'assets/vendor/fonts/inter-latin-4.woff2',
-  'assets/vendor/fonts/inter-latin-ext-3.woff2',
   'assets/vendor/fonts/jetbrains-mono-latin-6.woff2',
-  'assets/vendor/fonts/jetbrains-mono-latin-ext-5.woff2',
   'assets/vendor/fonts/orbitron-latin-7.woff2',
-  'assets/vendor/bootstrap-icons/bootstrap-icons.min.css',
-  'assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2'
+  'assets/icon-font/icons.css',
+  'assets/icon-font/icons.woff2'
 ];
 const SLOW_MS = 5000;                         // on a slow network, show the saved copy after this long
 const SCOPE = self.registration.scope;
