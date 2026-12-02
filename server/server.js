@@ -365,11 +365,12 @@ async function handleApi(req, res, pathname) {
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
-  '.woff2': 'font/woff2', '.woff': 'font/woff', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8'
+  '.woff2': 'font/woff2', '.woff': 'font/woff', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8', '.xml': 'application/xml; charset=utf-8'
 };
-const PUBLIC_FILES = new Set(['/style.css', '/script.js']);
+const PUBLIC_FILES = new Set(['/style.css', '/script.js', '/sw.js', '/manifest.webmanifest', '/sitemap.xml', '/robots.txt']);
 const PAGE_RE = /^\/[a-z0-9-]+\.html$/;          // the built pages in the project root (index.html, ctf.html …)
-const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.svg', '.md', '.txt']);
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.svg', '.md', '.txt', '.webmanifest', '.xml']);
 const fileCache = new Map();
 
 function resolveStatic(pathname) {
@@ -379,7 +380,7 @@ function resolveStatic(pathname) {
   if (rel.includes('\0') || rel.includes('\\')) return null;
   rel = path.posix.normalize(rel);
   if (/^\/[a-z0-9-]+$/.test(rel)) rel += '.html';      // pretty URLs: /ctf → /ctf.html
-  // Only the site itself: root pages, style.css, script.js and the assets folder.
+  // Only the site itself: root pages, style.css, script.js, sw.js, the manifest, sitemap, robots.txt and the assets folder.
   // Never server/, src/, tools/, data or dotfiles.
   if (!PUBLIC_FILES.has(rel) && !PAGE_RE.test(rel) && !rel.startsWith('/assets/')) return null;
   if (rel.split('/').some(seg => seg.startsWith('.'))) return null;

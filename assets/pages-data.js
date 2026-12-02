@@ -244,7 +244,10 @@
       'nf.title': 'Page not found',
       'nf.text': 'This page does not exist, or it moved when the platform was reorganised into separate pages.',
       'nf.home': 'Back to home',
-      'nf.search': 'Search the platform'
+      'nf.search': 'Search the platform',
+      'off.title': 'You are offline',
+      'off.text': 'This page has not been saved on this device yet. Pages you have already opened still work without a connection.',
+      'off.retry': 'Try again'
     },
 
     ar: {
@@ -478,7 +481,10 @@
       'nf.title': 'الصفحة غير موجودة',
       'nf.text': 'هذه الصفحة غير موجودة، أو انتقلت عندما أُعيد تنظيم المنصة إلى صفحات مستقلة.',
       'nf.home': 'العودة للرئيسية',
-      'nf.search': 'ابحث في المنصة'
+      'nf.search': 'ابحث في المنصة',
+      'off.title': 'أنت غير متصل بالإنترنت',
+      'off.text': 'هذه الصفحة لم تُحفظ على جهازك بعد. الصفحات التي فتحتها سابقاً تعمل بدون اتصال.',
+      'off.retry': 'حاول مرة أخرى'
     }
   };
 

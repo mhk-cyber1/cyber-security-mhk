@@ -27,6 +27,9 @@ A bilingual (Arabic / English) cyber security learning platform in a SOC style.
 | مركز SOC | `soc.html` | **موضوع كامل** عن عمل مركز العمليات الأمنية والسجلات والفرز والاستجابة للحوادث، مع لوحة مراقبة حية وطرفية تعليمية |
 | من نحن | `about.html` | الرسالة، كيف نبني المحتوى، الأسئلة الشائعة، ونموذج التواصل |
 | 404 | `404.html` | تظهر عند فتح رابط غير موجود |
+| بدون إنترنت | `offline.html` | تظهر عند فتح صفحة لم تُحفظ بعد والجهاز غير متصل |
+
+**الظهور في Google والمشاركة والتطبيق:** أمر البناء يكتب أيضاً `sitemap.xml` و `robots.txt` و `manifest.webmanifest` و `sw.js`. كل صفحة فيها رابط أساسي (canonical) وبطاقة مشاركة بصورة `assets/og-image.png`، والموقع يُثبَّت على الموبايل كتطبيق (أيقونات `assets/icons/`)، والصفحات التي فتحتها تشتغل بدون إنترنت. لا تعدّل `sw.js` مباشرة: مصدره `src/sw.js`.
 
 صفحات المواضيع فيها: فهرس جانبي يتبع القراءة، شريط تقدّم القراءة، وقت القراءة، أقسام "تعمّق أكثر" اختيارية، وأسئلة سريعة في النهاية.
 
@@ -58,9 +61,10 @@ node server/server.js
 **GitHub Pages** (النسخة الثابتة، مجاناً):
 1. سوّ حساب على github.com.
 2. سوّ مستودع جديد عام (Public)، مثلاً `cyber-security-mhk`.
-3. ارفع كل ملفات `.html` الموجودة بالمجلد الرئيسي، و `style.css` و `script.js` ومجلد `assets` (ومعها ملف `.nojekyll`). استخدم **Add file → Upload files**.
+3. ارفع كل ملفات `.html` الموجودة بالمجلد الرئيسي، و `style.css` و `script.js` و `sw.js` و `manifest.webmanifest` و `sitemap.xml` و `robots.txt` ومجلد `assets` (ومعها ملف `.nojekyll`). استخدم **Add file → Upload files**.
 4. افتح **Settings → Pages**. من **Source** اختر `Deploy from a branch`، ثم `main` و `/ (root)`، ثم **Save**.
 5. بعد دقيقة أو دقيقتين يصير الرابط: `https://اسم-حسابك.github.io/cyber-security-mhk/`
+6. (اختياري) حتى يظهر الموقع في Google أسرع: أضفه في **Google Search Console** وأرسل له رابط `sitemap.xml`. إذا غيّرت اسم الحساب أو المستودع، عدّل `SITE_URL` في `tools/build.js` وأعد البناء.
 
 **Netlify Drop** (أسرع طريقة): افتح app.netlify.com/drop واسحب المجلد كله إلى الصفحة.
 
@@ -111,7 +115,8 @@ node server/server.js
 State-changing requests must send `X-MHK: 1` and `Content-Type: application/json`, and must come from the same origin.
 
 ### Free hosting
-- **GitHub Pages:** upload every root `.html` page, `style.css`, `script.js`, `assets/` and `.nojekyll` to a public repo, then open **Settings → Pages → Deploy from a branch → main / root**.
+- **GitHub Pages:** upload every root `.html` page, `style.css`, `script.js`, `sw.js`, `manifest.webmanifest`, `sitemap.xml`, `robots.txt`, `assets/` and `.nojekyll` to a public repo, then open **Settings → Pages → Deploy from a branch → main / root**.
+- **Search engines:** submit `sitemap.xml` in Google Search Console. Crawlers only read `robots.txt` at a domain root, so on a GitHub Pages project site the sitemap must be submitted there. If the address changes, update `SITE_URL` in `tools/build.js` and rebuild.
 - **Netlify Drop:** drag the folder onto app.netlify.com/drop.
 - **Server:** any Node.js host (for example Render or Railway). Use the start command `npm start` and set `TRUST_PROXY=1`.
 
@@ -127,7 +132,9 @@ Old one-page links such as `/#academy` still work: they redirect to the new page
 ### Project structure
 ```
 *.html (root)                        built pages: index, fundamentals, ethical-hacking, academy, glossary,
-                                     security-lab, ctf, quizzes, tools, network-lab, soc, about, 404
+                                     security-lab, ctf, quizzes, tools, network-lab, soc, about, 404, offline
+sw.js, manifest.webmanifest         offline support and the installable app (generated; source: src/sw.js)
+sitemap.xml, robots.txt             search engine files (generated)
 src/pages/                           page content (edit these, then rebuild)
 tools/build.js                       zero-dependency static page builder
 style.css, script.js                 core styles and scripts (menu, search, sections)
@@ -138,6 +145,7 @@ assets/academy-data.js               academy lesson notes and learning paths (ac
 assets/labs-data.js, labs.js/.css    Security Lab, quizzes + final exam, glossary, home progress, privacy, light theme
 assets/server-sync.js                optional server mode (accounts, sync, contact)
 assets/theme-init.js                 applies the saved theme before first paint
+assets/og-image.png, assets/icons/   share image (1200 x 630) and app icons
 assets/vendor/                       self-hosted fonts, Bootstrap Icons, Chart.js (see LICENSES.md)
 server/server.js                     zero-dependency secure Node server (node:sqlite)
 server/list-messages.js              admin script that prints contact messages

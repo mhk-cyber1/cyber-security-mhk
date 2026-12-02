@@ -1,0 +1,15 @@
+    <!-- ===================== OFFLINE (shown by sw.js when a page is not saved yet) ===================== -->
+    <section class="section not-found" aria-labelledby="off-title">
+      <div class="container">
+        <div class="nf-code nf-icon" aria-hidden="true"><i class="bi bi-wifi-off"></i></div>
+        <h1 class="section-title" id="off-title" data-i18n="off.title">You are offline</h1>
+        <p class="section-sub" data-i18n="off.text">This page has not been saved on this device yet. Pages you have already opened still work without a connection.</p>
+        <div class="nf-actions">
+          <button type="button" class="btn btn-primary" data-reload><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span data-i18n="off.retry">Try again</span></button>
+          <a href="index.html" class="btn btn-ghost"><i class="bi bi-house" aria-hidden="true"></i><span data-i18n="nf.home">Back to home</span></a>
+        </div>
+        <pre class="nf-term" dir="ltr" aria-hidden="true">$ ping mhk-cyber1.github.io
+ping: Network is unreachable
+# Saved pages still open. Reconnect for the rest.</pre>
+      </div>
+    </section>

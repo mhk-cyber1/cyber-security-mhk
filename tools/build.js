@@ -45,7 +45,8 @@ const PAGES = {
   lab: { file: 'network-lab.html', key: 'nav.lab', desc: 'navd.lab', icon: 'bi-diagram-3' },
   soc: { file: 'soc.html', key: 'nav.soc', desc: 'navd.soc', icon: 'bi-speedometer2' },
   about: { file: 'about.html', key: 'nav.about', icon: 'bi-people' },
-  notfound: { file: '404.html', key: 'nf.title', icon: 'bi-signpost-split' }
+  notfound: { file: '404.html', key: 'nf.title', icon: 'bi-signpost-split' },
+  offline: { file: 'offline.html', key: 'off.title', icon: 'bi-wifi-off' }
 };
 
 const GROUPS = [
@@ -70,11 +71,31 @@ const PAGE_META = {
   lab: { title: 'lab.title', sub: 'lab.sub', h1: 'lab-title', topic: true, desc: 'Networking for cybersecurity in English and Arabic: the OSI model, IP and MAC addresses, subnetting, TCP/UDP and ports, DNS and HTTPS, firewalls and segmentation, network attacks, Wireshark and Wi-Fi security, plus an interactive network lab.' },
   soc: { title: 'soc.title', sub: 'soc.sub', h1: 'dash-title', chart: true, topic: true, desc: 'Security operations explained in English and Arabic: SOC roles, log sources and Windows event IDs, SIEM, EDR and SOAR, detection rules and Sigma, alert triage, incident response, a log investigation and the Target case, plus a simulated SOC dashboard.' },
   about: { title: 'about.title', sub: 'footer.desc', h1: 'about-title', desc: 'About CYBER SECURITY MHK: mission and values, how the content is built, frequently asked questions and how to get in touch.' },
-  notfound: { notFound: true, desc: 'Page not found.' }
+  notfound: { notFound: true, noindex: true, desc: 'Page not found.' },
+  offline: { notFound: true, noindex: true, desc: 'You are offline. Pages you have already opened still work without a connection.' }
 };
 
 /* ---------- shared fragments ---------- */
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'";
+
+/* ---------- public address: canonical links, share cards, sitemap ---------- */
+const SITE_URL = 'https://mhk-cyber1.github.io/cyber-security-mhk/';
+const APP_NAME = 'CYBER SECURITY MHK';
+const APP_SHORT = 'CYBER MHK';                   // label under the icon on a phone's home screen
+const SHARE_IMAGE = 'assets/og-image.png';       // 1200 x 630
+const SHARE_ALT = 'CYBER SECURITY MHK — Secure the Digital World. A free bilingual cybersecurity academy.';
+const pageUrl = id => SITE_URL + (PAGES[id].file === 'index.html' ? '' : PAGES[id].file);
+const indexed = id => !PAGE_META[id].noindex;
+
+/* Structured data for search engines (home page only). A data block, not a script: the CSP does not apply to it. */
+const WEBSITE_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: APP_NAME,
+  url: SITE_URL,
+  inLanguage: ['en', 'ar'],
+  description: PAGE_META.home.desc
+};
 
 function head(id) {
   const p = PAGES[id];
@@ -100,14 +121,28 @@ function head(id) {
   <meta name="description" content="${esc(m.desc)}">
   <meta name="theme-color" content="#06080b">
   <meta name="color-scheme" content="dark light">
-  <meta property="og:site_name" content="CYBER SECURITY MHK">
+${indexed(id) ? `  <link rel="canonical" href="${pageUrl(id)}">` : '  <meta name="robots" content="noindex">'}
+
+  <!-- Share card (WhatsApp, Telegram, X, Facebook, LinkedIn …) -->
+  <meta property="og:site_name" content="${APP_NAME}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(m.desc)}">
+${indexed(id) ? `  <meta property="og:url" content="${pageUrl(id)}">\n` : ''}  <meta property="og:image" content="${SITE_URL}${SHARE_IMAGE}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(SHARE_ALT)}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta name="twitter:card" content="summary_large_image">
   <title>${esc(title)}</title>
 
+  <!-- Icons + installable app (manifest.webmanifest and sw.js are written by this script) -->
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="${APP_SHORT}">
+${m.home ? `  <script type="application/ld+json">${JSON.stringify(WEBSITE_LD).replace(/</g, '\\u003c')}</script>\n` : ''}
   <!-- Applies the saved theme and language before the first paint (no flash) -->
   <script src="assets/theme-init.js"></script>
 
@@ -390,13 +425,82 @@ ${DIALOGS}
 </html>
 `;
     // Guard: the CSP forbids inline scripts and event-handler attributes, so never emit them.
-    if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(html) || /\son[a-z]+\s*=/i.test(html.replace(/<!--[\s\S]*?-->/g, ''))) {
+    if (/<script(?![^>]*\b(?:src=|type="application\/ld\+json"))[^>]*>/i.test(html) || /\son[a-z]+\s*=/i.test(html.replace(/<!--[\s\S]*?-->/g, ''))) {
       throw new Error(`${p.file}: inline script or on* handler found — not allowed by the CSP`);
     }
     fs.writeFileSync(path.join(ROOT, p.file), html);
     written.push(p.file);
   }
   console.log(`Built ${written.length} pages: ${written.join(', ')}`);
+  writeDiscovery();
+  writeServiceWorker();
+}
+
+/* ---------- sitemap.xml, robots.txt and the app manifest ---------- */
+function writeDiscovery() {
+  const ids = Object.keys(PAGES).filter(indexed);
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated by tools/build.js: every public page of CYBER SECURITY MHK -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${ids.map(id => `  <url><loc>${pageUrl(id)}</loc></url>`).join('\n')}
+</urlset>
+`;
+  // Search engines only read robots.txt at the root of a domain. On GitHub Pages
+  // (a project folder) submit sitemap.xml in Google Search Console instead.
+  const robots = `# CYBER SECURITY MHK: every page may be crawled.
+User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}sitemap.xml
+`;
+  const manifest = {
+    id: './',
+    name: APP_NAME,
+    short_name: APP_SHORT,
+    description: 'A free bilingual (English and Arabic) cybersecurity academy: topic guides, courses, labs, CTF challenges, quizzes and certificates.',
+    lang: 'en',
+    dir: 'ltr',
+    start_url: './',
+    scope: './',
+    display: 'standalone',
+    orientation: 'any',
+    background_color: '#06080b',
+    theme_color: '#06080b',
+    categories: ['education', 'security'],
+    icons: [
+      { src: 'assets/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: 'assets/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: 'assets/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+    ],
+    shortcuts: ['academy', 'quizzes', 'glossary', 'ctf'].map(id => ({ name: en(PAGES[id].key), url: PAGES[id].file }))
+  };
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
+  fs.writeFileSync(path.join(ROOT, 'robots.txt'), robots);
+  fs.writeFileSync(path.join(ROOT, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
+  console.log(`Wrote sitemap.xml (${ids.length} pages), robots.txt, manifest.webmanifest`);
+}
+
+/* ---------- sw.js (offline support) from src/sw.js ---------- */
+function writeServiceWorker() {
+  const fonts = fs.readdirSync(path.join(ROOT, 'assets/vendor/fonts')).filter(f => f.endsWith('.woff2')).sort().map(f => 'assets/vendor/fonts/' + f);
+  const shell = [
+    'index.html', 'offline.html', 'style.css', 'script.js',
+    'assets/theme-init.js', 'assets/data.js', 'assets/labs-data.js', 'assets/pages-data.js', 'assets/academy-data.js',
+    'assets/labs.js', 'assets/topic.js', 'assets/server-sync.js', 'assets/labs.css', 'assets/pages.css',
+    'assets/logo.svg', 'assets/icons/icon-192.png', 'manifest.webmanifest',
+    'assets/vendor/fonts/fonts.css', ...fonts,
+    'assets/vendor/bootstrap-icons/bootstrap-icons.min.css', 'assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2'
+  ];
+  const template = fs.readFileSync(path.join(ROOT, 'src', 'sw.js'), 'utf8');
+  // The version changes whenever a saved file or the template changes, so browsers pick up the update.
+  const hash = require('crypto').createHash('sha256').update(template);
+  for (const f of shell) hash.update(f).update(fs.readFileSync(path.join(ROOT, f)));
+  const version = hash.digest('hex').slice(0, 12);
+  const list = '[\n' + ['./', ...shell].map(f => `  '${f}'`).join(',\n') + '\n]';
+  const sw = template.replace("'__VERSION__'", `'${version}'`).replace('__PRECACHE__', list);
+  if (sw.includes('__VERSION__') || sw.includes('__PRECACHE__')) throw new Error('sw.js: template placeholders not filled');
+  fs.writeFileSync(path.join(ROOT, 'sw.js'), sw);
+  console.log(`Wrote sw.js (version ${version}, ${shell.length + 1} files saved for offline use)`);
 }
 
 build();

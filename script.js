@@ -2485,6 +2485,19 @@
   }
 
   /* =======================================================
+     24b. OFFLINE SUPPORT (installable app + saved pages)
+     sw.js keeps the pages you open on this device. It only runs on
+     https or localhost: opened as a file, the site works as before.
+     ======================================================= */
+  function initOffline() {
+    document.addEventListener('click', e => { if (e.target.closest('[data-reload]')) location.reload(); });
+    if (!('serviceWorker' in navigator) || !window.isSecureContext || !/^https?:$/.test(location.protocol)) return;
+    const register = () => navigator.serviceWorker.register('sw.js').catch(() => { /* blocked (private mode, settings): the site still works online */ });
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register, { once: true });
+  }
+
+  /* =======================================================
      25. INIT
      ======================================================= */
   safe('translations', applyStaticTranslations);
@@ -2508,6 +2521,7 @@
   safe('particles', initParticles);
   safe('parallax', initParallax);
   safe('reveal', () => { observeReveal(); observeCounters(); bindTilt(); });
+  safe('offline', initOffline);
   safe('page actions', () => {
     registerAction('topic', openTopic);
     registerAction('hack', i => selectHackTab(Number(i)));

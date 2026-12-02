@@ -1,0 +1,5 @@
+# CYBER SECURITY MHK: every page may be crawled.
+User-agent: *
+Allow: /
+
+Sitemap: https://mhk-cyber1.github.io/cyber-security-mhk/sitemap.xml
