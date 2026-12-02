@@ -19,8 +19,8 @@
             <a href="fundamentals.html" class="btn btn-ghost"><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="hero.start">Start Learning</span></a>
           </div>
           <ul class="hero-stats hero-anim" style="--d:580ms">
-            <li><span class="stat-num"><span data-count="8">0</span></span><span class="stat-label" data-i18n="hero.stat1">Learning tracks</span></li>
-            <li><span class="stat-num"><span data-count="10">0</span></span><span class="stat-label" data-i18n="hero.stat2">Security tools</span></li>
+            <li><span class="stat-num"><span data-count="7">0</span></span><span class="stat-label" data-i18n="hero.stat1">Topic guides</span></li>
+            <li><span class="stat-num"><span data-count="8">0</span></span><span class="stat-label" data-i18n="hero.stat2">Courses</span></li>
             <li><span class="stat-num"><span id="stat-lessons" data-count="54">0</span><span class="plus">+</span></span><span class="stat-label" data-i18n="hero.stat3">Lessons</span></li>
           </ul>
         </div>
@@ -61,6 +61,33 @@
       </a>
     </section>
 
+    <!-- ===================== YOUR PROGRESS ===================== -->
+    <section id="resume-section" class="section resume-section" aria-labelledby="resume-title">
+      <div class="container">
+        <div class="resume reveal" id="resume">
+          <div class="resume-main">
+            <span class="section-kicker" data-i18n="home.resumeKicker">Your progress</span>
+            <h2 class="resume-title" id="resume-title">Start your journey</h2>
+            <p class="resume-sub" id="resume-sub">Nothing to resume yet. Begin with the fundamentals, or choose a learning path in the academy.</p>
+            <div class="resume-actions" id="resume-actions">
+              <a href="fundamentals.html" class="btn btn-primary"><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="home.ctaBtn">Start with the fundamentals</span></a>
+              <a href="academy.html#paths" class="btn btn-ghost"><i class="bi bi-signpost-split" aria-hidden="true"></i><span data-i18n="home.pathBtn">Choose a learning path</span></a>
+            </div>
+          </div>
+          <div class="resume-side">
+            <div class="resume-overall">
+              <div class="score-ring resume-ring" id="resume-ring" style="--p:0"><strong dir="ltr">0%</strong></div>
+              <div>
+                <strong class="resume-overall-label" data-i18n="home.overall">Overall progress</strong>
+                <span class="resume-saved"><i class="bi bi-shield-lock" aria-hidden="true"></i> <span data-i18n="home.saved">Saved in this browser only</span></span>
+              </div>
+            </div>
+            <ul class="resume-stats" id="resume-stats"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== EXPLORE HUB ===================== -->
     <section id="explore" class="section" aria-labelledby="explore-title">
       <div class="container">
@@ -81,14 +108,17 @@
         <header class="section-head reveal">
           <span class="section-kicker" data-i18n="home.pathKicker">02 // Learning Path</span>
           <h2 class="section-title" id="path-title" data-i18n="home.pathTitle">From zero to defender</h2>
-          <p class="section-sub" data-i18n="home.pathSub">A suggested order. Each step builds on the one before it.</p>
+          <p class="section-sub" data-i18n="home.pathSub">Eight steps in order. Each one builds on the one before it.</p>
         </header>
         <ol class="path-steps">
-          <li class="reveal" style="--d:0ms"><a href="fundamentals.html" class="path-step"><span class="path-num">01</span><span class="path-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span><strong data-i18n="home.step1">Learn the fundamentals</strong><span data-i18n="home.step1d">CIA triad, risk and the principles every defender uses.</span></a></li>
-          <li class="reveal" style="--d:90ms"><a href="ethical-hacking.html" class="path-step"><span class="path-num">02</span><span class="path-icon"><i class="bi bi-incognito" aria-hidden="true"></i></span><strong data-i18n="home.step2">Think like an attacker</strong><span data-i18n="home.step2d">See how ethical hackers find weaknesses before criminals do.</span></a></li>
-          <li class="reveal" style="--d:180ms"><a href="security-lab.html" class="path-step"><span class="path-num">03</span><span class="path-icon"><i class="bi bi-key" aria-hidden="true"></i></span><strong data-i18n="home.step3">Practise in the lab</strong><span data-i18n="home.step3d">Test passwords, break ciphers and spot phishing emails.</span></a></li>
-          <li class="reveal" style="--d:270ms"><a href="ctf.html" class="path-step"><span class="path-num">04</span><span class="path-icon"><i class="bi bi-flag" aria-hidden="true"></i></span><strong data-i18n="home.step4">Capture the flags</strong><span data-i18n="home.step4d">Put your skills to work on six hands-on puzzles.</span></a></li>
-          <li class="reveal" style="--d:360ms"><a href="quizzes.html" class="path-step"><span class="path-num">05</span><span class="path-icon"><i class="bi bi-award" aria-hidden="true"></i></span><strong data-i18n="home.step5">Earn your certificate</strong><span data-i18n="home.step5d">Pass a course quiz with 80% or more and download it.</span></a></li>
+          <li class="reveal" style="--d:0ms"><a href="fundamentals.html" class="path-step"><span class="path-num">01</span><span class="path-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span><strong data-i18n="home.step1">Learn the fundamentals</strong><span data-i18n="home.step1d">CIA triad, risk, controls and the principles every defender uses.</span></a></li>
+          <li class="reveal" style="--d:90ms"><a href="ethical-hacking.html" class="path-step"><span class="path-num">02</span><span class="path-icon"><i class="bi bi-incognito" aria-hidden="true"></i></span><strong data-i18n="home.step2">Think like an attacker</strong><span data-i18n="home.step2d">How ethical hackers work: the law, the scope, the phases and the report.</span></a></li>
+          <li class="reveal" style="--d:180ms"><a href="network-lab.html" class="path-step"><span class="path-num">03</span><span class="path-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></span><strong data-i18n="home.step3">Understand networks</strong><span data-i18n="home.step3d">The OSI model, IP addressing, subnetting, ports, DNS and network attacks.</span></a></li>
+          <li class="reveal" style="--d:270ms"><a href="security-lab.html" class="path-step"><span class="path-num">04</span><span class="path-icon"><i class="bi bi-key" aria-hidden="true"></i></span><strong data-i18n="home.step4">Practise in the lab</strong><span data-i18n="home.step4d">Passwords, MFA, cryptography and phishing, with hands-on tools.</span></a></li>
+          <li class="reveal" style="--d:0ms"><a href="tools.html" class="path-step"><span class="path-num">05</span><span class="path-icon"><i class="bi bi-tools" aria-hidden="true"></i></span><strong data-i18n="home.step5">Master the tools</strong><span data-i18n="home.step5d">Kali, Nmap, Wireshark, Burp Suite and how to build a safe practice lab.</span></a></li>
+          <li class="reveal" style="--d:90ms"><a href="soc.html" class="path-step"><span class="path-num">06</span><span class="path-icon"><i class="bi bi-display" aria-hidden="true"></i></span><strong data-i18n="home.step6">Defend in the SOC</strong><span data-i18n="home.step6d">Logs, SIEM, alert triage and incident response, with a live simulator.</span></a></li>
+          <li class="reveal" style="--d:180ms"><a href="ctf.html" class="path-step"><span class="path-num">07</span><span class="path-icon"><i class="bi bi-flag" aria-hidden="true"></i></span><strong data-i18n="home.step7">Capture the flags</strong><span data-i18n="home.step7d">Put your skills to work on six hands-on challenges.</span></a></li>
+          <li class="reveal" style="--d:270ms"><a href="quizzes.html" class="path-step"><span class="path-num">08</span><span class="path-icon"><i class="bi bi-award" aria-hidden="true"></i></span><strong data-i18n="home.step8">Earn your certificates</strong><span data-i18n="home.step8d">Pass the course quizzes with 80% or more, then take the final exam.</span></a></li>
         </ol>
       </div>
     </section>

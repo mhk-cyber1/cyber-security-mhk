@@ -14,18 +14,18 @@ A bilingual (Arabic / English) cyber security learning platform in a SOC style.
 
 | الصفحة | الملف | المحتوى |
 |---|---|---|
-| الرئيسية | `index.html` | واجهة متحركة، دليل لكل الصفحات، مسار تعلّم من 5 خطوات |
+| الرئيسية | `index.html` | واجهة متحركة، بطاقة "تقدّمك" لمتابعة آخر درس، دليل لكل الصفحات، مسار تعلّم من 8 خطوات |
 | المبادئ الأساسية | `fundamentals.html` | **موضوع كامل بالعربي والإنجليزي**: مثلث CIA، الخطر، الضوابط، Zero Trust، سلسلة القتل، دراسة حالة Equifax، أطر NIST و ISO، أسئلة "اختبر نفسك" ومصادر |
 | الاختراق الأخلاقي | `ethical-hacking.html` | **موضوع كامل**: القانون والإذن، مراحل اختبار الاختراق، الاستطلاع والفحص، CVSS، التقرير، الإفصاح المسؤول، دراسة حالة Hack the Pentagon، ومراحل تفاعلية |
 | الأكاديمية | `academy.html` | ثمانية كورسات و54 درساً بالعربي والإنجليزي في مشغّل دروس (شرح، نقاط أساسية، رابط للموضوع الكامل)، وثلاثة مسارات تعلّم (الأساسيات، الفريق الأزرق، الفريق الأحمر) مع تتبع التقدم |
-| القاموس | `glossary.html` | 42 مصطلحاً مع بحث وتصنيف |
+| القاموس | `glossary.html` | 136 مصطلحاً في 8 تصنيفات، مصطلح اليوم، بحث ورابط قابل للمشاركة (`?q=`)، وروابط للدروس |
 | مختبر الأمان | `security-lab.html` | **موضوع كامل** عن المصادقة وكلمات المرور والتشفير والتصيّد، مع فاحص كلمات المرور، مختبر التشفير، ولعبة كشف التصيّد |
 | تحديات CTF | `ctf.html` | **موضوع كامل** عن مسابقات CTF (الأنواع، الترميزات، توقيعات الملفات، القواعد، أماكن التدريب) مع ستة ألغاز لالتقاط العلم |
-| الاختبارات والشهادات | `quizzes.html` | اختبار كل كورس، أفضل نتيجة، وتحميل الشهادة |
+| الاختبارات والشهادات | `quizzes.html` | 10 أسئلة لكل كورس (80 سؤالاً)، اختبار شامل من 20 سؤالاً، مراجعة الأخطاء، إحصائيات، وتحميل الشهادة |
 | الأدوات | `tools.html` | **موضوع كامل** عن عائلات الأدوات، المختبر الآمن، Nmap و Wireshark و Burp، الأدوات الدفاعية والتحقق من التنزيلات، مع مكتبة أدوات قابلة للبحث |
 | مختبر الشبكات | `network-lab.html` | **موضوع كامل** عن النماذج والعناوين والتقسيم والبروتوكولات والهجمات، مع مخطط شبكة تفاعلي وحاسبة الشبكات الفرعية |
 | مركز SOC | `soc.html` | **موضوع كامل** عن عمل مركز العمليات الأمنية والسجلات والفرز والاستجابة للحوادث، مع لوحة مراقبة حية وطرفية تعليمية |
-| من نحن | `about.html` | الرسالة ونموذج التواصل |
+| من نحن | `about.html` | الرسالة، كيف نبني المحتوى، الأسئلة الشائعة، ونموذج التواصل |
 | 404 | `404.html` | تظهر عند فتح رابط غير موجود |
 
 صفحات المواضيع فيها: فهرس جانبي يتبع القراءة، شريط تقدّم القراءة، وقت القراءة، أقسام "تعمّق أكثر" اختيارية، وأسئلة سريعة في النهاية.
@@ -135,7 +135,7 @@ assets/pages.css, pages-data.js      multi-page layout, mega menu, topic templat
 assets/topic.js                      topic pages: table of contents, reading progress, self-check questions
 assets/data.js                       content and translations
 assets/academy-data.js               academy lesson notes and learning paths (academy, quizzes)
-assets/labs-data.js, labs.js/.css    Security Lab, quizzes, glossary, privacy, light theme
+assets/labs-data.js, labs.js/.css    Security Lab, quizzes + final exam, glossary, home progress, privacy, light theme
 assets/server-sync.js                optional server mode (accounts, sync, contact)
 assets/theme-init.js                 applies the saved theme before first paint
 assets/vendor/                       self-hosted fonts, Bootstrap Icons, Chart.js (see LICENSES.md)

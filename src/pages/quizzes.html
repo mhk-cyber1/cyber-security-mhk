@@ -1,10 +1,20 @@
-    <!-- ===================== QUIZ HUB ===================== -->
+<!-- ===================== QUIZ HUB ===================== -->
     <section id="quizzes" class="section" aria-labelledby="quizzes-title">
       <div class="container">
-        <div class="quiz-hub-head reveal">
-          <p class="quiz-hub-summary" id="quiz-hub-summary" aria-live="polite"></p>
-          <div class="progress quiz-hub-progress" aria-hidden="true"><span id="quiz-hub-bar"></span></div>
-        </div>
+        <ol class="how-steps reveal">
+          <li><span class="how-num">1</span><div><strong data-i18n="qzp.s1T">Study the course</strong><p data-i18n="qzp.s1">Read the course lessons in the academy first. Each quiz covers its own course.</p></div></li>
+          <li><span class="how-num">2</span><div><strong data-i18n="qzp.s2T">Answer and learn</strong><p data-i18n="qzp.s2">Every answer is explained, and at the end you can review the questions you missed.</p></div></li>
+          <li><span class="how-num">3</span><div><strong data-i18n="qzp.s3T">Download your certificate</strong><p data-i18n="qzp.s3">Score 80% or more to download a certificate with your name, your score and a unique ID.</p></div></li>
+        </ol>
+
+        <ul class="quiz-stats reveal" id="quiz-stats" aria-live="polite"></ul>
+        <div class="quiz-final reveal" id="quiz-final"></div>
+
+        <header class="section-head quiz-list-head reveal">
+          <span class="section-kicker" data-i18n="qz.listKicker">Course quizzes</span>
+          <h2 class="section-title" data-i18n="qz.listTitle">One quiz for every course</h2>
+          <p class="section-sub" data-i18n="qz.listSub">Ten questions each, with an explanation after every answer.</p>
+        </header>
         <div class="quiz-hub" id="quiz-hub"></div>
         <p class="academy-note reveal"><i class="bi bi-award" aria-hidden="true"></i> <span data-i18n="quiz.note">Every course has a short quiz. Score 80% or more to download a certificate of completion.</span></p>
       </div>

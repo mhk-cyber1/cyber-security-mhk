@@ -2,7 +2,7 @@
    CYBER SECURITY MHK — assets/labs.js
    Add-on features built on the public API that script.js
    exposes as window.MHK:
-     1. Light / dark theme          6. Course quizzes + certificate
+     1. Light / dark theme          6. Course quizzes, final exam, home progress
      2. Security Lab tabs           7. Glossary
      3. Password checker/generator  8. Privacy policy + data deletion
      4. Crypto lab (pure-JS SHA-256)9. Global search entries
@@ -838,7 +838,7 @@
 
     ctx.fillStyle = '#a8b8b0';
     ctx.font = `400 28px ${body}`;
-    ctx.fillText(t('cert.completed'), W / 2, 690);
+    ctx.fillText(t(course.id === L.FINAL_EXAM.id ? 'cert.passedExam' : 'cert.completed'), W / 2, 690);
     ctx.fillStyle = '#e4efe9';
     ctx.font = `700 44px ${ar ? '"Cairo", sans-serif' : '"Inter", sans-serif'}`;
     ctx.fillText(tx(course.title), W / 2, 758);
@@ -887,25 +887,27 @@
     const dlg = $('#modal');
     let qs = null;
     dlg.addEventListener('close', () => { qs = null; });
-    const findCourse = id => M.DATA.COURSES.find(c => c.id === id);
+    const FINAL = L.FINAL_EXAM;
+    const findCourse = id => (id === FINAL.id ? FINAL : M.DATA.COURSES.find(c => c.id === id));
     const letters = () => (state.lang === 'ar' ? ['أ', 'ب', 'ج', 'د'] : ['A', 'B', 'C', 'D']);
 
     const openShell = () => {
       const c = findCourse(qs.id);
-      Modal.open({ icon: 'bi-patch-question', kicker: t('quiz.kicker'), title: tx(c.title), html: '', accent: 'var(--blue)' });
+      const exam = qs.id === FINAL.id;
+      Modal.open({ icon: exam ? FINAL.icon : 'bi-patch-question', kicker: t(exam ? 'qz.examKicker' : 'quiz.kicker'), title: tx(c.title), html: '', accent: exam ? 'var(--amber)' : 'var(--blue)' });
       Modal.body.onclick = onClick;
     };
 
     const questionHTML = () => {
       const n = qs.items.length;
-      const { item, order } = qs.items[qs.i];
+      const { item, order, from } = qs.items[qs.i];
       const answered = qs.picked !== null;
       const ok = answered && qs.picked === item.answer;
       const opts = tx(item.options);
       return `
         <div class="quiz">
           <div class="quiz-top">
-            <span>${escapeHTML(fill(t('quiz.progress'), { i: qs.i + 1, n }))}</span>
+            <span>${escapeHTML(fill(t('quiz.progress'), { i: qs.i + 1, n }))}${from ? ` <span class="quiz-from">· ${escapeHTML(tx(findCourse(from).title))}</span>` : ''}</span>
             <span class="quiz-score"><i class="bi bi-check2-circle" aria-hidden="true"></i> <span dir="ltr">${qs.score}</span></span>
           </div>
           <div class="progress"><span style="width:${(qs.i / n) * 100}%"></span></div>
@@ -930,6 +932,24 @@
         </div>`;
     };
 
+    const reviewHTML = () => {
+      if (!qs.wrong.length) return `<p class="quiz-perfect"><i class="bi bi-stars" aria-hidden="true"></i> ${escapeHTML(t('quiz.perfect'))}</p>`;
+      return `
+          <details class="quiz-review">
+            <summary><i class="bi bi-journal-x" aria-hidden="true"></i><span>${escapeHTML(t('quiz.review'))}</span><span class="quiz-review-n" dir="ltr">${qs.wrong.length}</span></summary>
+            <ol>${qs.wrong.map(({ item, picked }) => {
+              const opts = tx(item.options);
+              return `
+              <li>
+                <p class="qr-q">${escapeHTML(tx(item.q))}</p>
+                <p class="qr-bad"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><span><b>${escapeHTML(t('quiz.yours'))}:</b> ${escapeHTML(opts[picked])}</span></p>
+                <p class="qr-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><b>${escapeHTML(t('quiz.right'))}:</b> ${escapeHTML(opts[item.answer])}</span></p>
+                <p class="qr-why">${escapeHTML(tx(item.explain))}</p>
+              </li>`;
+            }).join('')}</ol>
+          </details>`;
+    };
+
     const resultHTML = () => {
       const n = qs.items.length;
       const pct = Math.round((qs.score / n) * 100);
@@ -942,9 +962,10 @@
           <p class="modal-lead">${escapeHTML(t(pass ? 'quiz.pass' : 'quiz.fail'))}</p>
           <p class="hint">${escapeHTML(t('quiz.best'))}: <span dir="ltr">${best}%</span></p>
           ${pass ? certFormHTML() : ''}
+          ${reviewHTML()}
           <div class="modal-actions">
             <button type="button" class="btn btn-outline btn-sm" data-qretry><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>${escapeHTML(t('quiz.retry'))}</span></button>
-            <button type="button" class="btn btn-ghost btn-sm" data-qback><i class="bi bi-journal-text" aria-hidden="true"></i><span>${escapeHTML(t('quiz.back'))}</span></button>
+            ${qs.id === FINAL.id ? '' : `<button type="button" class="btn btn-ghost btn-sm" data-qback><i class="bi bi-journal-text" aria-hidden="true"></i><span>${escapeHTML(t('quiz.back'))}</span></button>`}
           </div>
         </div>`;
     };
@@ -1000,7 +1021,7 @@
       if (opt && qs.picked === null) {
         qs.picked = Number(opt.dataset.opt);
         const item = qs.items[qs.i].item;
-        if (qs.picked === item.answer) { qs.score++; Sound.success(); } else Sound.error();
+        if (qs.picked === item.answer) { qs.score++; Sound.success(); } else { qs.wrong.push({ item, picked: qs.picked }); Sound.error(); }
         render('#quiz-explain');
         return;
       }
@@ -1020,13 +1041,17 @@
     }
 
     function start(courseId) {
-      const bank = L.QUIZZES[courseId];
-      if (!bank || !findCourse(courseId)) return;
+      const exam = courseId === FINAL.id;
+      // The final exam mixes every course bank and remembers where each question came from
+      const bank = exam
+        ? Object.entries(L.QUIZZES).flatMap(([from, list]) => list.map(item => ({ item, from })))
+        : (L.QUIZZES[courseId] || []).map(item => ({ item, from: null }));
+      if (!bank.length || !findCourse(courseId)) return;
       const firstOpen = !qs || qs.id !== courseId;
       qs = {
         id: courseId,
-        items: shuffle(bank).map(item => ({ item, order: shuffle([0, 1, 2, 3]) })),
-        i: 0, picked: null, score: 0, finished: false
+        items: shuffle(bank).slice(0, exam ? FINAL.size : bank.length).map(x => ({ ...x, order: shuffle([0, 1, 2, 3]) })),
+        i: 0, picked: null, score: 0, finished: false, wrong: []
       };
       if (firstOpen || !dlg.open) openShell();
       render('#quiz-q');
@@ -1067,19 +1092,23 @@
   }
 
   /* =======================================================
-     6b. QUIZ HUB (quizzes.html): every course quiz, best score, certificate
+     6b. QUIZ HUB (quizzes.html): stats, final exam, every course quiz
      ======================================================= */
   function initQuizHub() {
     const hub = $('#quiz-hub');
     if (!hub) return;
-    const summary = $('#quiz-hub-summary');
-    const bar = $('#quiz-hub-bar');
+    const statsEl = $('#quiz-stats');
+    const finalEl = $('#quiz-final');
+    const FINAL = L.FINAL_EXAM;
     const courses = M.DATA.COURSES.filter(c => L.QUIZZES[c.id]);
+    const bankSize = courses.reduce((sum, c) => sum + L.QUIZZES[c.id].length, 0);
+    const result = id => labState.quiz[id] || {};
+    const bestOf = r => (typeof r.best === 'number' ? Math.max(0, Math.min(100, Math.round(r.best))) : null);
+    const badge = passed => `<span class="qh-badge">${passed ? '<i class="bi bi-patch-check-fill" aria-hidden="true"></i> ' : ''}${escapeHTML(t(passed ? 'qz.passed' : 'qz.notYet'))}</span>`;
 
     const cardHTML = c => {
-      const r = labState.quiz[c.id] || {};
-      const tried = typeof r.best === 'number';
-      const best = tried ? Math.max(0, Math.min(100, r.best)) : 0;
+      const r = result(c.id);
+      const best = bestOf(r);
       const passed = Boolean(r.passed);
       return `
         <article class="card qh-card ${passed ? 'is-passed' : ''}">
@@ -1089,22 +1118,61 @@
               <h3 class="card-title qh-title">${escapeHTML(tx(c.title))}</h3>
               <span class="qh-meta">${escapeHTML(fill(t('qz.questions'), { n: L.QUIZZES[c.id].length }))}</span>
             </div>
-            <span class="qh-badge">${passed ? '<i class="bi bi-patch-check-fill" aria-hidden="true"></i> ' : ''}${escapeHTML(t(passed ? 'qz.passed' : 'qz.notYet'))}</span>
+            ${badge(passed)}
           </div>
-          <div class="qh-best"><span>${escapeHTML(t('qz.best'))}</span><strong dir="ltr">${tried ? best + '%' : '—'}</strong></div>
-          <div class="progress" aria-hidden="true"><span style="width:${best}%"></span></div>
+          <div class="qh-best"><span>${escapeHTML(t('qz.best'))}</span><strong dir="ltr">${best === null ? '—' : best + '%'}</strong></div>
+          <div class="progress" aria-hidden="true"><span style="width:${best || 0}%"></span></div>
           <div class="qh-actions">
-            <button type="button" class="btn ${tried ? 'btn-outline' : 'btn-primary'} btn-sm" data-open-quiz="${c.id}"><i class="bi ${tried ? 'bi-arrow-counterclockwise' : 'bi-play-fill'}" aria-hidden="true"></i><span>${escapeHTML(t(tried ? 'qz.retake' : 'qz.start'))}</span></button>
+            <button type="button" class="btn ${best === null ? 'btn-primary' : 'btn-outline'} btn-sm" data-open-quiz="${c.id}"><i class="bi ${best === null ? 'bi-play-fill' : 'bi-arrow-counterclockwise'}" aria-hidden="true"></i><span>${escapeHTML(t(best === null ? 'qz.start' : 'qz.retake'))}</span></button>
             ${passed ? `<button type="button" class="btn btn-ghost btn-sm" data-open-cert="${c.id}"><i class="bi bi-award" aria-hidden="true"></i><span>${escapeHTML(t('qz.cert'))}</span></button>` : ''}
             <button type="button" class="btn btn-ghost btn-sm" data-hub-course="${c.id}"><i class="bi bi-journal-text" aria-hidden="true"></i><span>${escapeHTML(t('qz.course'))}</span></button>
           </div>
         </article>`;
     };
 
+    const finalHTML = () => {
+      const r = result(FINAL.id);
+      const best = bestOf(r);
+      const passed = Boolean(r.passed);
+      return `
+        <article class="card qf-card ${passed ? 'is-passed' : ''}">
+          <span class="qf-icon" aria-hidden="true"><i class="bi ${FINAL.icon}"></i></span>
+          <div class="qf-body">
+            <span class="qf-kicker">${escapeHTML(t('qz.examKicker'))}</span>
+            <h2 class="qf-title">${escapeHTML(tx(FINAL.title))}</h2>
+            <p class="qf-text">${escapeHTML(fill(t('qz.examText'), { n: Math.min(FINAL.size, bankSize) }))}</p>
+            <div class="qf-meta">${badge(passed)}<span class="qf-best">${escapeHTML(t('qz.best'))}: <strong dir="ltr">${best === null ? '—' : best + '%'}</strong></span></div>
+          </div>
+          <div class="qf-actions">
+            <button type="button" class="btn ${best === null ? 'btn-primary' : 'btn-outline'}" data-open-quiz="${FINAL.id}"><i class="bi ${best === null ? 'bi-play-fill' : 'bi-arrow-counterclockwise'}" aria-hidden="true"></i><span>${escapeHTML(t(best === null ? 'qz.examStart' : 'qz.examRetake'))}</span></button>
+            ${passed ? `<button type="button" class="btn btn-ghost" data-open-cert="${FINAL.id}"><i class="bi bi-award" aria-hidden="true"></i><span>${escapeHTML(t('qz.cert'))}</span></button>` : ''}
+          </div>
+        </article>`;
+    };
+
+    const statsHTML = () => {
+      const tried = courses.map(c => bestOf(result(c.id))).filter(b => b !== null);
+      const passed = courses.filter(c => result(c.id).passed).length;
+      const avg = tried.length ? Math.round(tried.reduce((sum, b) => sum + b, 0) / tried.length) : null;
+      const certs = passed + (result(FINAL.id).passed ? 1 : 0);
+      const tiles = [
+        ['bi-patch-check', `${passed}/${courses.length}`, 'qz.stPassed', courses.length ? (passed / courses.length) * 100 : 0],
+        ['bi-graph-up-arrow', avg === null ? '—' : avg + '%', 'qz.stAvg', avg || 0],
+        ['bi-award', `${certs}/${courses.length + 1}`, 'qz.stCerts', (certs / (courses.length + 1)) * 100],
+        ['bi-collection', String(bankSize), 'qz.stBank', 100]
+      ];
+      return tiles.map(([icon, value, key, pct]) => `
+          <li class="qs-tile">
+            <i class="bi ${icon}" aria-hidden="true"></i>
+            <strong dir="ltr">${escapeHTML(value)}</strong>
+            <span>${escapeHTML(t(key))}</span>
+            <span class="qs-bar" aria-hidden="true"><span style="width:${Math.round(pct)}%"></span></span>
+          </li>`).join('');
+    };
+
     const render = () => {
-      const passed = courses.filter(c => labState.quiz[c.id] && labState.quiz[c.id].passed).length;
-      summary.textContent = fill(t('qz.summary'), { passed, total: courses.length });
-      bar.style.width = (courses.length ? (passed / courses.length) * 100 : 0) + '%';
+      if (statsEl) statsEl.innerHTML = statsHTML();
+      if (finalEl) finalEl.innerHTML = finalHTML();
       hub.innerHTML = courses.map(cardHTML).join('');
     };
     hub.addEventListener('click', e => {
@@ -1118,6 +1186,73 @@
   }
 
   /* =======================================================
+     6c. HOME: "your progress" card (lessons, quizzes, flags, next lesson)
+     ======================================================= */
+  function initResume() {
+    const box = $('#resume');
+    if (!box) return;
+    const COURSES = M.DATA.COURSES;
+    const quizIds = COURSES.filter(c => L.QUIZZES[c.id]).map(c => c.id);
+    const total = COURSES.reduce((sum, c) => sum + c.lessons.en.length, 0);
+    const title = $('#resume-title', box);
+    const sub = $('#resume-sub', box);
+    const actions = $('#resume-actions', box);
+    const stats = $('#resume-stats', box);
+    const ring = $('#resume-ring', box);
+    const btn = (href, cls, icon, key) => `<a href="${href}" class="btn ${cls}"><i class="bi ${icon}" aria-hidden="true"></i><span>${escapeHTML(t(key))}</span></a>`;
+
+    const render = () => {
+      const progress = M.getProgress();
+      const doneOf = c => (progress[c.id] || []).length;
+      const done = COURSES.reduce((sum, c) => sum + doneOf(c), 0);
+      const passed = quizIds.filter(id => labState.quiz[id] && labState.quiz[id].passed).length;
+      // Next lesson: a course already started first, otherwise the first course not finished yet
+      const course = COURSES.find(c => doneOf(c) > 0 && doneOf(c) < c.lessons.en.length) ||
+        (done ? COURSES.find(c => doneOf(c) < c.lessons.en.length) : null);
+      const lesson = course ? course.lessons.en.findIndex((_, i) => !(progress[course.id] || []).includes(i)) : -1;
+      const mode = !done ? 'new' : course ? 'resume' : 'done';
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      title.textContent = t({ new: 'home.resumeNewT', resume: 'home.resumeT', done: 'home.resumeDoneT' }[mode]);
+      if (mode === 'resume') {
+        sub.innerHTML = `${escapeHTML(t('home.resume'))} <strong>${escapeHTML(fill(t('home.lessonLabel'), { course: tx(course.title), n: lesson + 1, lesson: tx(course.lessons)[lesson] }))}</strong>`;
+        actions.innerHTML = `<button type="button" class="btn btn-primary" data-resume="${course.id}:${lesson}"><i class="bi bi-play-circle" aria-hidden="true"></i><span>${escapeHTML(t('home.resumeBtn'))}</span></button>` +
+          btn('academy.html', 'btn-ghost', 'bi-mortarboard', 'home.allCourses');
+      } else if (mode === 'done') {
+        sub.textContent = t('home.resumeDone');
+        actions.innerHTML = btn('quizzes.html#quiz-final', 'btn-primary', 'bi-trophy', 'home.examBtn') + btn('academy.html', 'btn-ghost', 'bi-mortarboard', 'home.allCourses');
+      } else {
+        sub.textContent = t('home.resumeNew');
+        actions.innerHTML = btn('fundamentals.html', 'btn-primary', 'bi-play-circle', 'home.ctaBtn') + btn('academy.html#paths', 'btn-ghost', 'bi-signpost-split', 'home.pathBtn');
+      }
+      ring.style.setProperty('--p', pct);
+      ring.classList.toggle('pass', pct === 100);
+      $('strong', ring).textContent = pct + '%';
+      stats.innerHTML = [
+        ['bi-journal-check', done, total, 'home.stLessons'],
+        ['bi-patch-check', passed, quizIds.length, 'home.stQuizzes'],
+        ['bi-flag', labState.ctf.length, L.CTF.length, 'home.stFlags']
+      ].map(([icon, n, of, key]) => `
+            <li>
+              <i class="bi ${icon}" aria-hidden="true"></i>
+              <span class="resume-stat-label">${escapeHTML(t(key))}</span>
+              <strong dir="ltr">${n}<small>/${of}</small></strong>
+              <span class="qs-bar" aria-hidden="true"><span style="width:${of ? Math.round((n / of) * 100) : 0}%"></span></span>
+            </li>`).join('');
+    };
+
+    box.addEventListener('click', e => {
+      const b = e.target.closest('[data-resume]');
+      if (b) M.openSection('academy', 'course', b.dataset.resume);
+    });
+    render();
+    ext.progressListeners.push(render);
+    changeListeners.push(render);
+    refreshers.push(render);
+    M.onLangChange(render);
+  }
+
+  /* =======================================================
      7. GLOSSARY
      ======================================================= */
   function initGlossary() {
@@ -1125,18 +1260,56 @@
     if (!grid) return null;
     const filters = $('#glossary-filters');
     const search = $('#glossary-search');
+    const spot = $('#glossary-spotlight');
     let cat = 'all';
     let query = '';
+    // Term of the day: everyone sees the same term on the same day
+    let spotIndex = Math.floor(Date.now() / 86400000) % L.GLOSSARY.length;
+
+    const name = g => (state.lang === 'ar' ? g.ar : g.en);
+    const refHref = ref => { const [page, sec] = ref.split('#'); return `${page}#${state.lang}-${sec}`; };
+    const more = g => (g.ref ? `<a class="term-more" href="${refHref(g.ref)}"><span>${escapeHTML(t('gl.more'))}</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>` : '');
+    const syncUrl = () => {
+      try {
+        const url = new URL(location.href);
+        if (query.trim()) url.searchParams.set('q', query.trim()); else url.searchParams.delete('q');
+        history.replaceState(history.state, '', url);
+      } catch { /* the address bar simply stays as it is */ }
+    };
 
     const renderFilters = () => {
+      const count = key => (key === 'all' ? L.GLOSSARY.length : L.GLOSSARY.filter(g => g.cat === key).length);
       const chips = [['all', t('ui.all')], ...Object.entries(L.GLOSSARY_CATS).map(([key, label]) => [key, tx(label)])];
       filters.innerHTML = chips.map(([key, label]) =>
-        `<button type="button" class="chip ${key === cat ? 'is-active' : ''}" data-filter="${key}" aria-pressed="${key === cat}">${escapeHTML(label)}</button>`).join('');
+        `<button type="button" class="chip ${key === cat ? 'is-active' : ''}" data-filter="${key}" aria-pressed="${key === cat}">${escapeHTML(label)} <span class="chip-count" dir="ltr">${count(key)}</span></button>`).join('');
     };
+
+    const renderSpot = () => {
+      if (!spot) return;
+      const g = L.GLOSSARY[spotIndex];
+      spot.innerHTML = `
+        <article class="term-spot cat-${g.cat}">
+          <div class="term-spot-head">
+            <span class="term-spot-kicker"><i class="bi bi-stars" aria-hidden="true"></i>${escapeHTML(t('gl.spot'))}</span>
+            <span class="term-cat">${escapeHTML(tx(L.GLOSSARY_CATS[g.cat]))}</span>
+          </div>
+          <h2 class="term-spot-name"><span class="term-en" lang="en" dir="ltr">${escapeHTML(g.en)}</span><span class="term-ar" lang="ar" dir="rtl">${escapeHTML(g.ar)}</span></h2>
+          <p class="term-spot-def">${escapeHTML(tx(g.def))}</p>
+          <div class="term-spot-actions">
+            ${more(g)}
+            <button type="button" class="btn btn-ghost btn-sm" data-spot-next><i class="bi bi-shuffle" aria-hidden="true"></i><span>${escapeHTML(t('gl.another'))}</span></button>
+          </div>
+        </article>`;
+    };
+
     const render = () => {
       const q = M.norm(query);
+      const lang = state.lang === 'ar' ? 'ar' : 'en';
+      // Terms whose name matches come before terms that only match in the definition
+      const rank = g => (q && !M.norm(`${g.en} ${g.ar}`).includes(q) ? 1 : 0);
       const items = L.GLOSSARY.filter(g => (cat === 'all' || g.cat === cat) &&
-        (!q || M.norm([g.en, g.ar, g.def.en, g.def.ar].join(' ')).includes(q)));
+        (!q || M.norm([g.en, g.ar, g.def.en, g.def.ar].join(' ')).includes(q)))
+        .sort((a, b) => rank(a) - rank(b) || name(a).localeCompare(name(b), lang, { sensitivity: 'base' }));
       grid.innerHTML = items.map(g => `
         <article class="term-card cat-${g.cat}">
           <span class="term-cat">${escapeHTML(tx(L.GLOSSARY_CATS[g.cat]))}</span>
@@ -1145,15 +1318,30 @@
             <span class="term-ar" lang="ar" dir="rtl">${M.highlight(g.ar, query)}</span>
           </h3>
           <p class="term-def">${M.highlight(tx(g.def), query)}</p>
+          ${more(g)}
         </article>`).join('');
       $('#glossary-empty').hidden = items.length > 0;
       $('#glossary-count').textContent = `${items.length} / ${L.GLOSSARY.length} ${t('gl.count')}`;
     };
 
     M.setupChips(filters, value => { cat = value; render(); });
-    search.addEventListener('input', M.debounce(e => { query = e.target.value; render(); }, 120));
-    M.onLangChange(() => { renderFilters(); render(); });
+    search.addEventListener('input', M.debounce(e => { query = e.target.value; render(); syncUrl(); }, 120));
+    spot?.addEventListener('click', e => {
+      if (!e.target.closest('[data-spot-next]')) return;
+      let next = randomInt(L.GLOSSARY.length - 1);
+      if (next >= spotIndex) next++;
+      spotIndex = next;
+      renderSpot();
+      $('[data-spot-next]', spot)?.focus();
+    });
+    M.onLangChange(() => { renderFilters(); renderSpot(); render(); });
+
+    // glossary.html?q=SIEM opens the page already filtered (shareable links)
+    let fromUrl = '';
+    try { fromUrl = new URLSearchParams(location.search).get('q') || ''; } catch { fromUrl = ''; }
+    if (fromUrl) { query = fromUrl.slice(0, 80); search.value = query; }
     renderFilters();
+    renderSpot();
     render();
 
     const api = {
@@ -1163,6 +1351,7 @@
         search.value = query;
         renderFilters();
         render();
+        syncUrl();
       }
     };
     M.registerAction('glossary', term => api.show(term));
@@ -1264,6 +1453,7 @@
   safe('ctf', initCTF);
   safe('quiz', initQuiz);
   safe('quiz hub', initQuizHub);
+  safe('home progress', initResume);
   const glossary = safe('glossary', initGlossary) || { show() {} };
   const privacy = safe('privacy', initPrivacy) || { open() {} };
   safe('search entries', () => registerSearch(tabs, glossary, privacy));

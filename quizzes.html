@@ -7,13 +7,13 @@
   <!-- Privacy: never tell other sites which page a visitor came from -->
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cybersecurity quizzes for every course, with downloadable certificates of completion.">
+  <meta name="description" content="Cybersecurity quizzes in English and Arabic: 80 questions across eight courses, a final exam, a review of your mistakes and downloadable certificates of completion.">
   <meta name="theme-color" content="#06080b">
   <meta name="color-scheme" content="dark light">
   <meta property="og:site_name" content="CYBER SECURITY MHK">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Quizzes &amp; Certificates — CYBER SECURITY MHK">
-  <meta property="og:description" content="Cybersecurity quizzes for every course, with downloadable certificates of completion.">
+  <meta property="og:description" content="Cybersecurity quizzes in English and Arabic: 80 questions across eight courses, a final exam, a review of your mistakes and downloadable certificates of completion.">
   <title>Quizzes &amp; Certificates — CYBER SECURITY MHK</title>
 
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -83,7 +83,7 @@
               </a>
               <a href="glossary.html" class="nav-item">
                 <span class="nav-item-icon"><i class="bi bi-book" aria-hidden="true"></i></span>
-                <span class="nav-item-text"><strong data-i18n="nav.glossary">Glossary</strong><small data-i18n="navd.glossary">42 key terms in English and Arabic</small></span>
+                <span class="nav-item-text"><strong data-i18n="nav.glossary">Glossary</strong><small data-i18n="navd.glossary">Over 130 key terms in English and Arabic</small></span>
               </a>
             </div>
           </li>
@@ -158,7 +158,7 @@
           <div class="page-hero-text">
             <span class="section-kicker"><span data-i18n="nav.practice">Practice</span></span>
             <h1 class="section-title page-title" id="quizzes-title" data-i18n="qz.title">Quizzes &amp; Certificates</h1>
-            <p class="section-sub" data-i18n="qz.sub">One quiz per course. Score 80% or more to unlock a downloadable certificate.</p>
+            <p class="section-sub" data-i18n="qz.sub">Ten questions per course and a final exam. Score 80% or more to unlock a downloadable certificate.</p>
           </div>
         </div>
       </div>
@@ -167,10 +167,20 @@
     <!-- ===================== QUIZ HUB ===================== -->
     <section id="quizzes" class="section" aria-labelledby="quizzes-title">
       <div class="container">
-        <div class="quiz-hub-head reveal">
-          <p class="quiz-hub-summary" id="quiz-hub-summary" aria-live="polite"></p>
-          <div class="progress quiz-hub-progress" aria-hidden="true"><span id="quiz-hub-bar"></span></div>
-        </div>
+        <ol class="how-steps reveal">
+          <li><span class="how-num">1</span><div><strong data-i18n="qzp.s1T">Study the course</strong><p data-i18n="qzp.s1">Read the course lessons in the academy first. Each quiz covers its own course.</p></div></li>
+          <li><span class="how-num">2</span><div><strong data-i18n="qzp.s2T">Answer and learn</strong><p data-i18n="qzp.s2">Every answer is explained, and at the end you can review the questions you missed.</p></div></li>
+          <li><span class="how-num">3</span><div><strong data-i18n="qzp.s3T">Download your certificate</strong><p data-i18n="qzp.s3">Score 80% or more to download a certificate with your name, your score and a unique ID.</p></div></li>
+        </ol>
+
+        <ul class="quiz-stats reveal" id="quiz-stats" aria-live="polite"></ul>
+        <div class="quiz-final reveal" id="quiz-final"></div>
+
+        <header class="section-head quiz-list-head reveal">
+          <span class="section-kicker" data-i18n="qz.listKicker">Course quizzes</span>
+          <h2 class="section-title" data-i18n="qz.listTitle">One quiz for every course</h2>
+          <p class="section-sub" data-i18n="qz.listSub">Ten questions each, with an explanation after every answer.</p>
+        </header>
         <div class="quiz-hub" id="quiz-hub"></div>
         <p class="academy-note reveal"><i class="bi bi-award" aria-hidden="true"></i> <span data-i18n="quiz.note">Every course has a short quiz. Score 80% or more to download a certificate of completion.</span></p>
       </div>

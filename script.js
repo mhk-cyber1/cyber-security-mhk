@@ -1654,7 +1654,7 @@
         </div>
         <h3 class="card-title">${escapeHTML(tx(p.title))}</h3>
         <p class="card-text">${escapeHTML(tx(p.desc))}</p>
-        <ol class="path-steps">${list.map(c => `
+        <ol class="path-list">${list.map(c => `
           <li data-step="${c.id}"><span class="path-dot" aria-hidden="true"></span><button type="button" class="path-name" data-course="${c.id}">${escapeHTML(tx(c.title))}</button><span class="path-pct" dir="ltr"></span></li>`).join('')}</ol>
         <div class="course-meta">
           <span><i class="bi bi-collection" aria-hidden="true"></i> ${list.length} ${escapeHTML(t('paths.courses'))}</span>
