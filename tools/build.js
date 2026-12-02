@@ -2,7 +2,9 @@
 /* =========================================================
    CYBER SECURITY MHK — static page builder (zero dependencies)
    ---------------------------------------------------------
-     node tools/build.js
+     node tools/build.js           build the pages
+     node tools/build.js --check   only check that the built files match their sources
+                                   (writes nothing; used by npm test)
 
    Every page shares the same <head>, header (mega menu),
    footer and dialogs. Those live here ONCE; each page only
@@ -21,6 +23,17 @@ const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'src', 'pages');
+
+// --check: build everything in memory and list the files on disk that differ, instead of writing them
+const CHECK = process.argv.includes('--check');
+const outdated = [];
+function writeOut(file, content) {
+  const full = path.join(ROOT, file);
+  if (!CHECK) { fs.writeFileSync(full, content); return; }
+  let current = null;
+  try { current = fs.readFileSync(full, 'utf8'); } catch { /* missing */ }
+  if (current !== content) outdated.push(file);
+}
 
 /* ---------- English strings (default text inside the HTML; JS swaps to Arabic) ---------- */
 const sandbox = { window: {} };
@@ -518,7 +531,7 @@ function build() {
   const written = [];
   for (const lang of LANGS) {
   LANG = lang;
-  fs.mkdirSync(path.join(ROOT, PREFIX[lang] || '.'), { recursive: true });
+  if (!CHECK) fs.mkdirSync(path.join(ROOT, PREFIX[lang] || '.'), { recursive: true });
   for (const id of Object.keys(PAGES)) {
     const p = PAGES[id];
     const m = PAGE_META[id];
@@ -556,15 +569,23 @@ ${DIALOGS}
     if (/<script(?![^>]*\b(?:src=|type="application\/ld\+json"))[^>]*>/i.test(final) || /\son[a-z]+\s*=/i.test(final.replace(/<!--[\s\S]*?-->/g, ''))) {
       throw new Error(`${out}: inline script or on* handler found — not allowed by the CSP`);
     }
-    fs.writeFileSync(path.join(ROOT, out), final);
+    writeOut(out, final);
     written.push(out);
   }
   }
   LANG = 'en';
-  console.log(`Built ${written.length} pages: ${written.join(', ')}`);
+  if (!CHECK) console.log(`Built ${written.length} pages: ${written.join(', ')}`);
   checkIcons();
   writeDiscovery();
   writeServiceWorker();
+  if (CHECK) {
+    if (outdated.length) {
+      console.error(`These built files do not match their sources: ${outdated.join(', ')}\nRun: node tools/build.js`);
+      process.exitCode = 1;
+    } else {
+      console.log(`All ${written.length} pages, sitemap.xml, robots.txt, manifest.webmanifest and sw.js are up to date.`);
+    }
+  }
 }
 
 /* ---------- sitemap.xml, robots.txt and the app manifest ---------- */
@@ -607,10 +628,10 @@ Sitemap: ${SITE_URL}sitemap.xml
     ],
     shortcuts: ['academy', 'quizzes', 'glossary', 'ctf'].map(id => ({ name: tr(PAGES[id].key), url: PAGES[id].file }))
   };
-  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
-  fs.writeFileSync(path.join(ROOT, 'robots.txt'), robots);
-  fs.writeFileSync(path.join(ROOT, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
-  console.log(`Wrote sitemap.xml (${ids.length * LANGS.length} pages), robots.txt, manifest.webmanifest`);
+  writeOut('sitemap.xml', sitemap);
+  writeOut('robots.txt', robots);
+  writeOut('manifest.webmanifest', JSON.stringify(manifest, null, 2) + '\n');
+  if (!CHECK) console.log(`Wrote sitemap.xml (${ids.length * LANGS.length} pages), robots.txt, manifest.webmanifest`);
 }
 
 /* ---------- sw.js (offline support) from src/sw.js ---------- */
@@ -634,8 +655,8 @@ function writeServiceWorker() {
   const list = '[\n' + urls.map(f => `  '${f}'`).join(',\n') + '\n]';
   const sw = template.replace("'__VERSION__'", `'${version}'`).replace('__PRECACHE__', list);
   if (sw.includes('__VERSION__') || sw.includes('__PRECACHE__')) throw new Error('sw.js: template placeholders not filled');
-  fs.writeFileSync(path.join(ROOT, 'sw.js'), sw);
-  console.log(`Wrote sw.js (version ${version}, ${urls.length} files saved for offline use)`);
+  writeOut('sw.js', sw);
+  if (!CHECK) console.log(`Wrote sw.js (version ${version}, ${urls.length} files saved for offline use)`);
 }
 
 build();

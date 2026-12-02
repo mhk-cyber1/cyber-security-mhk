@@ -47,6 +47,17 @@ node tools/build.js
 
 لإضافة موضوع جديد: انسخ `src/pages/fundamentals.html` كقالب، وأضف الصفحة إلى `PAGES` و `GROUPS` و `PAGE_META` في `tools/build.js`، ثم شغّل أمر البناء.
 
+### الاختبارات التلقائية
+الأمر التالي يفحص الموقع كله بحوالي دقيقة، **وما يحتاج تنصيب أي مكتبة**:
+```bash
+npm test
+```
+- **`tests/build.test.js`:** الصفحات المبنية مطابقة لمصدرها، وكل صفحة (عربي وإنجليزي) آمنة وكاملة: سياسة CSP، بدون سكربت داخلي، روابط وملفات موجودة، اللغة والاتجاه، رابط النسخة الثانية، والترجمة كاملة.
+- **`tests/server.test.js`:** الخادم: رؤوس الحماية، منع الملفات الخاصة، حماية CSRF، الحسابات والجلسات، تنظيف بيانات التقدم، وتحديد المحاولات.
+- **`tests/browser.test.js`:** يفتح الموقع بمتصفح Chrome مخفي: كل الصفحات بدون أخطاء، تبديل اللغة، شاشة البداية، المخططات، تحديات CTF، النسخ الاحتياطي، والعمل بدون إنترنت. يحتاج Chrome أو Edge؛ إذا ما موجود يتخطّى هذا الجزء (أو حدّد مكانه بالمتغير `CHROME_PATH`).
+
+كل تشغيل يستخدم خادماً خاصاً بيه وقاعدة بيانات فارغة بمجلد مؤقت، فما يلمس `server/data`. للفحص السريع بدون متصفح: `npm run test:quick`. وللتأكد إن الصفحات مبنية بعد آخر تعديل: `npm run check`.
+
 ### طريقة الفتح (بدون أي شيء إضافي)
 افتح ملف `index.html` بالضغط عليه مرتين. كل الملفات موجودة داخل المجلد (الخطوط، الأيقونات، المكتبات)، لذلك يشتغل **بدون إنترنت**.
 
@@ -138,6 +149,14 @@ Old one-page links such as `/#academy` still work: they redirect to the new page
 
 Every page is built twice: English in the root (`ctf.html`) and Arabic in `ar/` (`ar/ctf.html`), with the text already in the HTML so search engines index both. Each page links its other version with `hreflang`, and `sitemap.xml` lists both. The language button is a link to the other version and saves the choice; a visitor with an Arabic browser who never chose opens the Arabic pages. `404.html` is a single page translated in the browser, and it uses the site's absolute path (`/cyber-security-mhk/…`, from `SITE_URL`) so it works at any depth; the Node server serves it with `/` instead.
 
+### Tests
+`npm test` checks the whole site in about a minute, with no npm packages (Node's own test runner):
+- `tests/build.test.js`: the built pages match their sources, and every page in both languages is safe and complete (strict CSP, no inline scripts, links and files exist, lang/dir, language alternates, full translations).
+- `tests/server.test.js`: the server's security headers, private files, CSRF checks, accounts and sessions, progress cleaning and rate limits.
+- `tests/browser.test.js`: the site in headless Chrome: every page without errors, language switching, the boot screen, charts, CTF flags, progress backups and offline mode. It needs Chrome, Edge or Chromium (or `CHROME_PATH`); without one these tests are skipped.
+
+Each run starts its own server with an empty database in the temp folder, so `server/data` is never touched. `npm run test:quick` skips the browser; `npm run check` only checks that the pages were rebuilt.
+
 ### Project structure
 ```
 *.html (root)                        built pages: index, fundamentals, ethical-hacking, academy, glossary,
@@ -146,7 +165,8 @@ ar/*.html                            the same pages in Arabic (built; no 404)
 sw.js, manifest.webmanifest         offline support and the installable app (generated; source: src/sw.js)
 sitemap.xml, robots.txt             search engine files (generated)
 src/pages/                           page content (edit these, then rebuild)
-tools/build.js                       zero-dependency static page builder
+tools/build.js                       zero-dependency static page builder (--check: are the pages up to date?)
+tests/                               automated tests (npm test): build, server and headless browser
 style.css, script.js                 core styles and scripts (menu, search, sections)
 assets/pages.css, pages-data.js      multi-page layout, mega menu, topic template, page strings
 assets/topic.js                      topic pages: table of contents, reading progress, self-check questions

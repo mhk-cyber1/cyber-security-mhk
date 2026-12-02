@@ -9,7 +9,10 @@
   },
   "scripts": {
     "build": "node tools/build.js",
+    "check": "node tools/build.js --check",
     "start": "node server/server.js",
-    "messages": "node server/list-messages.js"
+    "messages": "node server/list-messages.js",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.js\"",
+    "test:quick": "node --test --test-concurrency=1 tests/build.test.js tests/server.test.js"
   }
 }
