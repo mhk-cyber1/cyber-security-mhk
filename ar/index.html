@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-page="home" data-title-key="meta.title" data-alt="../index.html" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <!-- Security: only files that ship with the site may run or load (no inline scripts, no third-party hosts) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
+  <!-- Privacy: never tell other sites which page a visitor came from -->
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CYBER SECURITY MHK — منصة تعليمية للأمن السيبراني بالعربي والإنجليزي: سبعة أدلة معمّقة، وثماني دورات فيها 54 درساً، ومختبر أمان، وتحديات CTF، ومحاكي SOC، واختبارات وشهادات.">
+  <meta name="theme-color" content="#06080b">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://mhk-cyber1.github.io/cyber-security-mhk/ar/">
+  <link rel="alternate" hreflang="en" href="https://mhk-cyber1.github.io/cyber-security-mhk/">
+  <link rel="alternate" hreflang="ar" href="https://mhk-cyber1.github.io/cyber-security-mhk/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://mhk-cyber1.github.io/cyber-security-mhk/">
+
+  <!-- Share card (WhatsApp, Telegram, X, Facebook, LinkedIn …) -->
+  <meta property="og:site_name" content="CYBER SECURITY MHK">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CYBER SECURITY MHK — أمّن العالم الرقمي">
+  <meta property="og:description" content="CYBER SECURITY MHK — منصة تعليمية للأمن السيبراني بالعربي والإنجليزي: سبعة أدلة معمّقة، وثماني دورات فيها 54 درساً، ومختبر أمان، وتحديات CTF، ومحاكي SOC، واختبارات وشهادات.">
+  <meta property="og:url" content="https://mhk-cyber1.github.io/cyber-security-mhk/ar/">
+  <meta property="og:image" content="https://mhk-cyber1.github.io/cyber-security-mhk/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CYBER SECURITY MHK — أمّن العالم الرقمي. منصة مجانية لتعلّم الأمن السيبراني بالعربي والإنجليزي.">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>CYBER SECURITY MHK — أمّن العالم الرقمي</title>
+
+  <!-- Icons + installable app (manifest.webmanifest and sw.js are written by this script) -->
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="CYBER MHK">
+
+  <!-- Applies the saved theme and language before the first paint (no flash) -->
+  <script src="../assets/theme-init.js"></script>
+
+  <!-- Fonts + icons (self-hosted: the site makes no external requests) -->
+  <link rel="stylesheet" href="../assets/vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../assets/labs.css">
+  <link rel="stylesheet" href="../assets/pages.css">
+
+  <!-- Scripts (deferred, executed in order) -->
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/labs-data.js" defer></script>
+  <script src="../assets/pages-data.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../assets/labs.js" defer></script>
+  <script src="../assets/server-sync.js" defer></script>
+
+  <noscript><style>.loader{display:none !important}html.i18n-wait body{visibility:visible !important}</style></noscript>
+</head>
+
+<body class="is-loading">
+  <a href="#main" class="skip-link" data-i18n="ui.skip">انتقل إلى المحتوى الرئيسي</a>
+
+  <!-- ===================== LOADING SCREEN (home page only) ===================== -->
+  <div id="loader" class="loader" role="status" aria-live="polite" data-i18n-aria="loader.status" aria-label="جارٍ تحميل CYBER SECURITY MHK">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="loader-ring" aria-hidden="true"></span>
+        <img src="../assets/logo.svg" alt="" width="72" height="72">
+      </div>
+      <p class="loader-title glitch" data-text="CYBER SECURITY MHK">CYBER SECURITY MHK</p>
+      <p class="loader-tag">SECURE THE DIGITAL WORLD.</p>
+      <div class="loader-terminal" id="loader-terminal" dir="ltr" aria-hidden="true"></div>
+      <div class="loader-bar" aria-hidden="true"><span id="loader-progress"></span></div>
+      <div class="loader-meta" aria-hidden="true">
+        <span id="loader-percent">0%</span>
+        <span data-i18n="loader.skip">انقر للتخطي</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background layers -->
+  <div id="warp" class="warp" aria-hidden="true"></div>
+  <div class="bg-layer bg-grid" aria-hidden="true"></div>
+  <div class="bg-layer bg-glow" aria-hidden="true"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===================== NAVIGATION (generated by tools/build.js) ===================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="CYBER SECURITY MHK">
+        <img src="../assets/logo.svg" alt="" width="38" height="38" class="brand-logo">
+        <span class="brand-text"><span class="brand-name">CYBER SECURITY</span><span class="brand-accent">MHK</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" data-i18n-aria="nav.label" aria-label="التنقل الرئيسي">
+        <div class="drawer-head">
+          <span class="brand-text small"><span class="brand-name">CYBER SECURITY</span><span class="brand-accent">MHK</span></span>
+          <button type="button" class="icon-btn" id="nav-close" data-i18n-aria="ui.close" aria-label="إغلاق"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link is-active" aria-current="page" data-i18n="nav.home">الرئيسية</a></li>
+          <li class="nav-group">
+            <button type="button" class="nav-link nav-trigger" id="trigger-learn" aria-expanded="false" aria-controls="menu-learn"><span data-i18n="nav.learn">تعلّم</span><i class="bi bi-chevron-down nav-caret" aria-hidden="true"></i></button>
+            <div class="nav-menu" id="menu-learn" aria-labelledby="trigger-learn">
+              <a href="fundamentals.html" class="nav-item">
+                <span class="nav-item-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+                <span class="nav-item-text"><strong data-i18n="nav.fundamentals">المبادئ الأساسية</strong><small data-i18n="navd.fundamentals">مثلث CIA، المخاطر، الضوابط والمبادئ الأساسية</small></span>
+              </a>
+              <a href="ethical-hacking.html" class="nav-item">
+                <span class="nav-item-icon"><i class="bi bi-incognito" aria-hidden="true"></i></span>
+                <span class="nav-item-text"><strong data-i18n="nav.hacking">الاختراق الأخلاقي</strong><small data-i18n="navd.hacking">كيف يختبر المحترفون الأمان بشكل قانوني</small></span>
+              </a>
+              <a href="academy.html" class="nav-item">
+                <span class="nav-item-icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+                <span class="nav-item-text"><strong data-i18n="nav.academy">الأكاديمية</strong><small data-i18n="navd.academy">ثمانية كورسات منظمة مع تتبع التقدم</small></span>
+              </a>
+              <a href="glossary.html" class="nav-item">
+                <span class="nav-item-icon"><i class="bi bi-book" aria-hidden="true"></i></span>
+                <span class="nav-item-text"><strong data-i18n="nav.glossary">القاموس</strong><small data-i18n="navd.glossary">أكثر من 130 مصطلحاً بالعربية والإنجليزية</small></span>
+              </a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-link nav-trigger" id="trigger-practice" aria-expanded="false" aria-controls="menu-practice"><span data-i18n="nav.practice">تدرّب</span><i class="bi bi-chevron-down nav-caret" aria-hidden="true"></i></button>
+            <div class="nav-menu" id="menu-practice" aria-labelledby="trigger-practice">
+              <a href="security-lab.html" class="nav-item">
+                <span class="nav-item-icon"><i class="bi bi-key" aria-hidden="true"></i></span>
+                <span class="nav-item-text"><strong data-i18n="nav.seclab">مختبر الأمان</strong><small data-i18n="navd.seclab">فاحص كلمات المرور، مختبر التشفير، لعبة التصيّد</small></span>
+              </a>
+              <a href="ctf.html" class="nav-item">
+                <span class="nav-item-icon"><i class="bi bi-flag" aria-hidden="true"></i></span>
+                <span class="nav-item-text"><strong data-i18n="nav.ctf">تحديات CTF</strong><small data-i18n="navd.ctf">ستة ألغاز لالتقاط العلم</small></span>
+              </a>
+              <a href="quizzes.html" class="nav-item">
+                <span class="nav-item-icon"><i class="bi bi-patch-check" aria-hidden="true"></i></span>
+                <span class="nav-item-text"><strong data-i18n="nav.quizzes">الاختبارات والشهادات</strong><small data-i18n="navd.quizzes">اختبر نفسك واحصل على الشهادات</small></span>
+              </a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-link nav-trigger" id="trigger-explore" aria-expanded="false" aria-controls="menu-explore"><span data-i18n="nav.explore">استكشف</span><i class="bi bi-chevron-down nav-caret" aria-hidden="true"></i></button>
+            <div class="nav-menu" id="menu-explore" aria-labelledby="trigger-explore">
+              <a href="tools.html" class="nav-item">
+                <span class="nav-item-icon"><i class="bi bi-tools" aria-hidden="true"></i></span>
+                <span class="nav-item-text"><strong data-i18n="nav.tools">الأدوات</strong><small data-i18n="navd.tools">شرح أدوات الأمن المعتمدة عالمياً</small></span>
+              </a>
+              <a href="network-lab.html" class="nav-item">
+                <span class="nav-item-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
+                <span class="nav-item-text"><strong data-i18n="nav.lab">مختبر الشبكات</strong><small data-i18n="navd.lab">مخطط شبكة تفاعلي وتحليل الحزم</small></span>
+              </a>
+              <a href="soc.html" class="nav-item">
+                <span class="nav-item-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+                <span class="nav-item-text"><strong data-i18n="nav.soc">مركز SOC</strong><small data-i18n="navd.soc">لوحة مراقبة تجريبية وطرفية تدريبية</small></span>
+              </a>
+            </div>
+          </li>
+          <li><a href="about.html" class="nav-link" data-i18n="nav.about">من نحن</a></li>
+          <li><a href="about.html#contact" class="nav-link" data-i18n="nav.contact">تواصل معنا</a></li>
+        </ul>
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <div class="drawer-foot">
+          <span class="drawer-clock"><i class="bi bi-clock" aria-hidden="true"></i> <time class="js-clock">--:--:--</time></span>
+          <button type="button" class="drawer-toggle js-theme-toggle" aria-pressed="false"><i class="bi bi-sun" aria-hidden="true"></i><span data-i18n="ui.themeLabel">الوضع الفاتح</span></button>
+          <button type="button" class="drawer-toggle js-sound-toggle" aria-pressed="false"><i class="bi bi-volume-mute" aria-hidden="true"></i><span data-i18n="ui.soundLabel">المؤثرات الصوتية</span></button>
+          <button type="button" class="drawer-toggle js-motion-toggle" aria-pressed="true"><i class="bi bi-magic" aria-hidden="true"></i><span data-i18n="ui.motionLabel">الحركات</span></button>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="nav-clock" data-i18n-title="ui.localTime" title="الوقت المحلي"><i class="bi bi-clock" aria-hidden="true"></i><time class="js-clock">--:--:--</time></span>
+        <button type="button" class="icon-btn" id="search-btn" data-i18n-aria="ui.search" aria-label="البحث في المنصة"><i class="bi bi-search" aria-hidden="true"></i><kbd>Ctrl K</kbd></button>
+        <a href="../index.html" class="icon-btn lang-btn" id="lang-btn" hreflang="en" data-i18n-aria="ui.langToggle" aria-label="تبديل اللغة إلى الإنجليزية"><i class="bi bi-translate" aria-hidden="true"></i><span id="lang-label" lang="en">EN</span></a>
+        <button type="button" class="icon-btn account-btn" id="account-btn" data-i18n-aria="acc.open" aria-label="الحساب" hidden><i class="bi bi-person-circle" aria-hidden="true"></i><span class="account-name" id="account-name"></span></button>
+        <button type="button" class="icon-btn js-theme-toggle hide-xs" data-i18n-aria="ui.theme" aria-label="التبديل بين الوضع الفاتح والداكن" aria-pressed="false"><i class="bi bi-sun" aria-hidden="true"></i></button>
+        <button type="button" class="icon-btn js-sound-toggle" data-i18n-aria="ui.sound" aria-label="تشغيل أو إيقاف المؤثرات الصوتية" aria-pressed="false"><i class="bi bi-volume-mute" aria-hidden="true"></i></button>
+        <button type="button" class="icon-btn js-motion-toggle hide-xs" data-i18n-aria="ui.motion" aria-label="تشغيل أو إيقاف الحركات" aria-pressed="true"><i class="bi bi-magic" aria-hidden="true"></i></button>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" data-i18n-aria="ui.menu" aria-label="فتح القائمة"><i class="bi bi-list" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===================== HERO ===================== -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <canvas id="matrix-canvas" class="hero-matrix" aria-hidden="true"></canvas>
+      <div class="hero-floor" aria-hidden="true"></div>
+      <div class="hero-scan" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-content" data-parallax="0.12">
+          <span class="hero-badge hero-anim" style="--d:0ms"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hero.badge">منصة تعليمية بمستوى مراكز العمليات الأمنية</span></span>
+          <p class="hero-brand hero-anim" style="--d:120ms">CYBER SECURITY MHK</p>
+          <h1 class="hero-title hero-anim" id="hero-title" style="--d:220ms">
+            <span class="line" data-i18n="hero.title1">أمّن</span>
+            <span class="line"><span class="glitch" data-text="العالم الرقمي." data-i18n="hero.title2">العالم الرقمي.</span></span>
+          </h1>
+          <p class="hero-desc hero-anim" style="--d:340ms" data-i18n="hero.desc">CYBER SECURITY MHK منصة تعليمية للأمن السيبراني. تعلّم الأمن الدفاعي، واستكشف الأدوات الاحترافية، وجرّب مختبر الشبكات التفاعلي، وتعرّف على طريقة تفكير مراكز العمليات الأمنية — كل ذلك في مكان واحد.</p>
+          <div class="hero-actions hero-anim" style="--d:460ms">
+            <a href="#explore" class="btn btn-primary"><i class="bi bi-compass" aria-hidden="true"></i><span data-i18n="hero.explore">استكشف المنصة</span></a>
+            <a href="fundamentals.html" class="btn btn-ghost"><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="hero.start">ابدأ التعلّم</span></a>
+          </div>
+          <ul class="hero-stats hero-anim" style="--d:580ms">
+            <li><span class="stat-num"><span data-count="7">0</span></span><span class="stat-label" data-i18n="hero.stat1">أدلة شاملة</span></li>
+            <li><span class="stat-num"><span data-count="8">0</span></span><span class="stat-label" data-i18n="hero.stat2">دورات</span></li>
+            <li><span class="stat-num"><span id="stat-lessons" data-count="54">0</span><span class="plus">+</span></span><span class="stat-label" data-i18n="hero.stat3">درساً</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual hero-anim" style="--d:300ms" data-parallax="-0.06">
+          <div class="hud">
+            <span class="hud-radar" aria-hidden="true"></span>
+            <span class="hud-corner tl" aria-hidden="true"></span><span class="hud-corner tr" aria-hidden="true"></span>
+            <span class="hud-corner bl" aria-hidden="true"></span><span class="hud-corner br" aria-hidden="true"></span>
+            <span class="hud-scan" aria-hidden="true"></span>
+
+            <div class="hud-top">
+              <div class="hud-chip"><span data-i18n="hud.status">حالة النظام</span><strong><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hud.secure">آمن</span></strong></div>
+              <div class="hud-chip"><span data-i18n="hud.threat">مستوى التهديد</span><strong class="ok" data-i18n="hud.low">منخفض</strong></div>
+              <div class="hud-chip"><span data-i18n="ui.localTime">الوقت المحلي</span><strong><time class="js-clock">--:--:--</time></strong></div>
+            </div>
+
+            <div class="terminal hero-terminal" dir="ltr">
+              <div class="term-bar">
+                <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="term-title">analyst@mhk-soc: ~</span>
+                <span class="term-badge" data-i18n="hud.demo">طرفية تجريبية</span>
+              </div>
+              <div class="term-body" id="hero-term-body" aria-hidden="true"></div>
+            </div>
+
+            <div class="hud-bottom">
+              <span><i class="bi bi-hdd-network" aria-hidden="true"></i> <span data-i18n="hud.uplink">الاتصال</span>: <b data-i18n="hud.encrypted">مشفّر · AES-256</b></span>
+              <span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#explore" class="scroll-cue" aria-label="Scroll to content">
+        <span class="mouse" aria-hidden="true"></span>
+        <span data-i18n="hero.scroll">مرّر</span>
+      </a>
+    </section>
+
+    <!-- ===================== YOUR PROGRESS ===================== -->
+    <section id="resume-section" class="section resume-section" aria-labelledby="resume-title">
+      <div class="container">
+        <div class="resume reveal" id="resume">
+          <div class="resume-main">
+            <span class="section-kicker" data-i18n="home.resumeKicker">تقدّمك</span>
+            <h2 class="resume-title" id="resume-title">Start your journey</h2>
+            <p class="resume-sub" id="resume-sub">Nothing to resume yet. Begin with the fundamentals, or choose a learning path in the academy.</p>
+            <div class="resume-actions" id="resume-actions">
+              <a href="fundamentals.html" class="btn btn-primary"><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="home.ctaBtn">ابدأ بالمبادئ الأساسية</span></a>
+              <a href="academy.html#paths" class="btn btn-ghost"><i class="bi bi-signpost-split" aria-hidden="true"></i><span data-i18n="home.pathBtn">اختر مسار تعلّم</span></a>
+            </div>
+          </div>
+          <div class="resume-side">
+            <div class="resume-overall">
+              <div class="score-ring resume-ring" id="resume-ring" style="--p:0"><strong dir="ltr">0%</strong></div>
+              <div>
+                <strong class="resume-overall-label" data-i18n="home.overall">التقدّم الكلي</strong>
+                <span class="resume-saved"><i class="bi bi-shield-lock" aria-hidden="true"></i> <span data-i18n="home.saved">محفوظ في هذا المتصفح فقط</span></span>
+                <button type="button" class="resume-backup" data-open-backup><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i><span data-i18n="bk.short">نسخ احتياطي أو استرجاع</span></button>
+              </div>
+            </div>
+            <ul class="resume-stats" id="resume-stats"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPLORE HUB ===================== -->
+    <section id="explore" class="section" aria-labelledby="explore-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-kicker" data-i18n="home.exKicker">01 // استكشف</span>
+          <h2 class="section-title" id="explore-title" data-i18n="home.exTitle">منصة واحدة، كل المهارات</h2>
+          <p class="section-sub" data-i18n="home.exSub">اختر موضوعاً لتفتح صفحته الخاصة، أو اتبع مسار التعلّم في الأسفل.</p>
+        </header>
+        <div class="hub">
+
+          <div class="hub-group reveal">
+            <h3 class="hub-title"><i class="bi bi-book" aria-hidden="true"></i><span data-i18n="nav.learn">تعلّم</span></h3>
+            <div class="hub-grid">
+              <a href="fundamentals.html" class="card interactive hub-card">
+                <span class="card-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+                <span class="hub-body"><strong data-i18n="nav.fundamentals">المبادئ الأساسية</strong><span data-i18n="navd.fundamentals">مثلث CIA، المخاطر، الضوابط والمبادئ الأساسية</span></span>
+                <i class="bi bi-arrow-right hub-arrow" aria-hidden="true"></i>
+              </a>
+              <a href="ethical-hacking.html" class="card interactive hub-card">
+                <span class="card-icon"><i class="bi bi-incognito" aria-hidden="true"></i></span>
+                <span class="hub-body"><strong data-i18n="nav.hacking">الاختراق الأخلاقي</strong><span data-i18n="navd.hacking">كيف يختبر المحترفون الأمان بشكل قانوني</span></span>
+                <i class="bi bi-arrow-right hub-arrow" aria-hidden="true"></i>
+              </a>
+              <a href="academy.html" class="card interactive hub-card">
+                <span class="card-icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+                <span class="hub-body"><strong data-i18n="nav.academy">الأكاديمية</strong><span data-i18n="navd.academy">ثمانية كورسات منظمة مع تتبع التقدم</span></span>
+                <i class="bi bi-arrow-right hub-arrow" aria-hidden="true"></i>
+              </a>
+              <a href="glossary.html" class="card interactive hub-card">
+                <span class="card-icon"><i class="bi bi-book" aria-hidden="true"></i></span>
+                <span class="hub-body"><strong data-i18n="nav.glossary">القاموس</strong><span data-i18n="navd.glossary">أكثر من 130 مصطلحاً بالعربية والإنجليزية</span></span>
+                <i class="bi bi-arrow-right hub-arrow" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="hub-group reveal">
+            <h3 class="hub-title"><i class="bi bi-joystick" aria-hidden="true"></i><span data-i18n="nav.practice">تدرّب</span></h3>
+            <div class="hub-grid">
+              <a href="security-lab.html" class="card interactive hub-card">
+                <span class="card-icon"><i class="bi bi-key" aria-hidden="true"></i></span>
+                <span class="hub-body"><strong data-i18n="nav.seclab">مختبر الأمان</strong><span data-i18n="navd.seclab">فاحص كلمات المرور، مختبر التشفير، لعبة التصيّد</span></span>
+                <i class="bi bi-arrow-right hub-arrow" aria-hidden="true"></i>
+              </a>
+              <a href="ctf.html" class="card interactive hub-card">
+                <span class="card-icon"><i class="bi bi-flag" aria-hidden="true"></i></span>
+                <span class="hub-body"><strong data-i18n="nav.ctf">تحديات CTF</strong><span data-i18n="navd.ctf">ستة ألغاز لالتقاط العلم</span></span>
+                <i class="bi bi-arrow-right hub-arrow" aria-hidden="true"></i>
+              </a>
+              <a href="quizzes.html" class="card interactive hub-card">
+                <span class="card-icon"><i class="bi bi-patch-check" aria-hidden="true"></i></span>
+                <span class="hub-body"><strong data-i18n="nav.quizzes">الاختبارات والشهادات</strong><span data-i18n="navd.quizzes">اختبر نفسك واحصل على الشهادات</span></span>
+                <i class="bi bi-arrow-right hub-arrow" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="hub-group reveal">
+            <h3 class="hub-title"><i class="bi bi-compass" aria-hidden="true"></i><span data-i18n="nav.explore">استكشف</span></h3>
+            <div class="hub-grid">
+              <a href="tools.html" class="card interactive hub-card">
+                <span class="card-icon"><i class="bi bi-tools" aria-hidden="true"></i></span>
+                <span class="hub-body"><strong data-i18n="nav.tools">الأدوات</strong><span data-i18n="navd.tools">شرح أدوات الأمن المعتمدة عالمياً</span></span>
+                <i class="bi bi-arrow-right hub-arrow" aria-hidden="true"></i>
+              </a>
+              <a href="network-lab.html" class="card interactive hub-card">
+                <span class="card-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
+                <span class="hub-body"><strong data-i18n="nav.lab">مختبر الشبكات</strong><span data-i18n="navd.lab">مخطط شبكة تفاعلي وتحليل الحزم</span></span>
+                <i class="bi bi-arrow-right hub-arrow" aria-hidden="true"></i>
+              </a>
+              <a href="soc.html" class="card interactive hub-card">
+                <span class="card-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+                <span class="hub-body"><strong data-i18n="nav.soc">مركز SOC</strong><span data-i18n="navd.soc">لوحة مراقبة تجريبية وطرفية تدريبية</span></span>
+                <i class="bi bi-arrow-right hub-arrow" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LEARNING PATH ===================== -->
+    <section id="path" class="section section-alt" aria-labelledby="path-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-kicker" data-i18n="home.pathKicker">02 // مسار التعلّم</span>
+          <h2 class="section-title" id="path-title" data-i18n="home.pathTitle">من الصفر إلى مدافع</h2>
+          <p class="section-sub" data-i18n="home.pathSub">ثماني خطوات مرتبة، كل خطوة تبني على التي قبلها.</p>
+        </header>
+        <ol class="path-steps">
+          <li class="reveal" style="--d:0ms"><a href="fundamentals.html" class="path-step"><span class="path-num">01</span><span class="path-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span><strong data-i18n="home.step1">تعلّم المبادئ الأساسية</strong><span data-i18n="home.step1d">مثلث CIA والمخاطر والضوابط والمبادئ التي يستخدمها كل مدافع.</span></a></li>
+          <li class="reveal" style="--d:90ms"><a href="ethical-hacking.html" class="path-step"><span class="path-num">02</span><span class="path-icon"><i class="bi bi-incognito" aria-hidden="true"></i></span><strong data-i18n="home.step2">فكّر مثل المهاجم</strong><span data-i18n="home.step2d">كيف يعمل المخترق الأخلاقي: القانون والنطاق والمراحل والتقرير.</span></a></li>
+          <li class="reveal" style="--d:180ms"><a href="network-lab.html" class="path-step"><span class="path-num">03</span><span class="path-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></span><strong data-i18n="home.step3">افهم الشبكات</strong><span data-i18n="home.step3d">نموذج OSI وعناوين IP والشبكات الفرعية والمنافذ وDNS وهجمات الشبكات.</span></a></li>
+          <li class="reveal" style="--d:270ms"><a href="security-lab.html" class="path-step"><span class="path-num">04</span><span class="path-icon"><i class="bi bi-key" aria-hidden="true"></i></span><strong data-i18n="home.step4">تدرّب في المختبر</strong><span data-i18n="home.step4d">كلمات المرور والمصادقة المتعددة والتشفير والتصيّد، مع أدوات عملية.</span></a></li>
+          <li class="reveal" style="--d:0ms"><a href="tools.html" class="path-step"><span class="path-num">05</span><span class="path-icon"><i class="bi bi-tools" aria-hidden="true"></i></span><strong data-i18n="home.step5">أتقن الأدوات</strong><span data-i18n="home.step5d">كالي وNmap وWireshark وBurp Suite وطريقة بناء مختبر تدريب آمن.</span></a></li>
+          <li class="reveal" style="--d:90ms"><a href="soc.html" class="path-step"><span class="path-num">06</span><span class="path-icon"><i class="bi bi-display" aria-hidden="true"></i></span><strong data-i18n="home.step6">دافع من مركز SOC</strong><span data-i18n="home.step6d">السجلات وSIEM وفرز التنبيهات والاستجابة للحوادث، مع محاكي مباشر.</span></a></li>
+          <li class="reveal" style="--d:180ms"><a href="ctf.html" class="path-step"><span class="path-num">07</span><span class="path-icon"><i class="bi bi-flag" aria-hidden="true"></i></span><strong data-i18n="home.step7">التقط الأعلام</strong><span data-i18n="home.step7d">طبّق مهاراتك على ستة تحديات عملية.</span></a></li>
+          <li class="reveal" style="--d:270ms"><a href="quizzes.html" class="path-step"><span class="path-num">08</span><span class="path-icon"><i class="bi bi-award" aria-hidden="true"></i></span><strong data-i18n="home.step8">احصل على شهاداتك</strong><span data-i18n="home.step8d">انجح في اختبارات الدورات بنسبة 80% أو أكثر، ثم خض الاختبار الشامل.</span></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== BUILT SECURE ===================== -->
+    <section id="built-secure" class="section" aria-labelledby="trust-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-kicker" data-i18n="home.trustKicker">03 // مبني بأمان</span>
+          <h2 class="section-title" id="trust-title" data-i18n="home.trustTitle">موقع أمني يطبّق ما يعلّمه</h2>
+          <p class="section-sub" data-i18n="home.trustSub">المنصة نفسها تتبع نفس القواعد التي تتعلمها هنا.</p>
+        </header>
+        <div class="trust-grid">
+          <article class="card trust-card reveal" style="--d:0ms"><span class="card-icon"><i class="bi bi-file-lock2" aria-hidden="true"></i></span><h3 class="card-title" data-i18n="home.t1T">سياسة أمان محتوى صارمة</h3><p class="card-text" data-i18n="home.t1">فقط الملفات الموجودة داخل الموقع يمكنها العمل، وأي سكربت محقون يُمنع.</p></article>
+          <article class="card trust-card reveal" style="--d:90ms"><span class="card-icon"><i class="bi bi-eye-slash" aria-hidden="true"></i></span><h3 class="card-title" data-i18n="home.t2T">بدون أي تتبع</h3><p class="card-text" data-i18n="home.t2">لا كوكيز ولا تحليلات ولا إعلانات، والخطوط والمكتبات مستضافة داخلياً.</p></article>
+          <article class="card trust-card reveal" style="--d:180ms"><span class="card-icon"><i class="bi bi-hash" aria-hidden="true"></i></span><h3 class="card-title" data-i18n="home.t3T">أسرار مشفّرة</h3><p class="card-text" data-i18n="home.t3">أعلام CTF محفوظة كبصمات SHA-256 وليس كنص واضح.</p></article>
+          <article class="card trust-card reveal" style="--d:270ms"><span class="card-icon"><i class="bi bi-server" aria-hidden="true"></i></span><h3 class="card-title" data-i18n="home.t4T">آمن من التصميم</h3><p class="card-text" data-i18n="home.t4">خادم اختياري بكلمات مرور scrypt وكوكيز HttpOnly وتحديد للمحاولات.</p></article>
+        </div>
+
+        <div class="cta-band reveal">
+          <div>
+            <h3 class="cta-title" data-i18n="home.ctaTitle">جاهز تبدأ؟</h3>
+            <p data-i18n="home.ctaText">ابدأ بالمبادئ الأساسية، تحتاج تقريباً 20 دقيقة.</p>
+          </div>
+          <a href="fundamentals.html" class="btn btn-primary"><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="home.ctaBtn">ابدأ بالمبادئ الأساسية</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER (generated by tools/build.js) ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" aria-label="CYBER SECURITY MHK">
+            <img src="../assets/logo.svg" alt="" width="42" height="42" class="brand-logo">
+            <span class="brand-text"><span class="brand-name">CYBER SECURITY</span><span class="brand-accent">MHK</span></span>
+          </a>
+          <p class="footer-tagline">SECURE THE DIGITAL WORLD.</p>
+          <p class="footer-desc" data-i18n="footer.desc">منصة تعليمية لتعلّم الأمن السيبراني بالطريقة الصحيحة — قانونياً وأخلاقياً وعملياً.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="f-learn">
+          <h3 id="f-learn" data-i18n="nav.learn">تعلّم</h3>
+          <ul>
+            <li><a href="fundamentals.html" data-i18n="nav.fundamentals">المبادئ الأساسية</a></li>
+            <li><a href="ethical-hacking.html" data-i18n="nav.hacking">الاختراق الأخلاقي</a></li>
+            <li><a href="academy.html" data-i18n="nav.academy">الأكاديمية</a></li>
+            <li><a href="glossary.html" data-i18n="nav.glossary">القاموس</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-practice">
+          <h3 id="f-practice" data-i18n="nav.practice">تدرّب</h3>
+          <ul>
+            <li><a href="security-lab.html" data-i18n="nav.seclab">مختبر الأمان</a></li>
+            <li><a href="ctf.html" data-i18n="nav.ctf">تحديات CTF</a></li>
+            <li><a href="quizzes.html" data-i18n="nav.quizzes">الاختبارات والشهادات</a></li>
+            <li><a href="tools.html" data-i18n="nav.tools">الأدوات</a></li>
+            <li><a href="network-lab.html" data-i18n="nav.lab">مختبر الشبكات</a></li>
+            <li><a href="soc.html" data-i18n="nav.soc">مركز SOC</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-platform">
+          <h3 id="f-platform" data-i18n="footer.platform">المنصة</h3>
+          <ul>
+            <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+            <li><a href="about.html" data-i18n="nav.about">من نحن</a></li>
+            <li><a href="about.html#contact" data-i18n="nav.contact">تواصل معنا</a></li>
+            <li><a href="soc.html#terminal" data-i18n="footer.terminal">محاكي الطرفية</a></li>
+            <li><button type="button" class="link-btn" data-open-privacy data-i18n="privacy.link">سياسة الخصوصية</button></li>
+            <li><button type="button" class="link-btn" data-open-backup data-i18n="bk.link">نسخة احتياطية لتقدّمك</button></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-res">
+          <h3 id="f-res" data-i18n="footer.resources">مصادر موثوقة</h3>
+          <ul>
+            <li><a href="https://owasp.org/" target="_blank" rel="noopener noreferrer">OWASP <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer">NIST CSF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.cisa.gov/" target="_blank" rel="noopener noreferrer">CISA <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> CYBER SECURITY MHK. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span></p>
+        <p data-i18n="footer.note">محتوى تعليمي فقط · بيانات لوحة التحكم محاكاة.</p>
+        <p class="footer-privacy"><i class="bi bi-shield-lock" aria-hidden="true"></i> <span data-i18n="footer.privacy">بدون كوكيز، بدون تتبع، بدون أي اتصال خارجي.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top with scroll progress ring -->
+  <button type="button" class="back-top" id="back-top" data-i18n-aria="ui.backTop" aria-label="العودة إلى الأعلى">
+    <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+      <circle class="track" cx="26" cy="26" r="23"></circle>
+      <circle class="bar" id="back-top-bar" cx="26" cy="26" r="23"></circle>
+    </svg>
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Generic detail modal -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <header class="modal-head">
+        <span class="modal-icon"><i id="modal-icon" class="bi bi-shield-lock" aria-hidden="true"></i></span>
+        <div class="modal-heading">
+          <span class="modal-kicker" id="modal-kicker"></span>
+          <h2 class="modal-title" id="modal-title"></h2>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="modal-close" data-i18n-aria="ui.close" aria-label="إغلاق"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Global search (searches every page) -->
+  <dialog class="search-dialog" id="search-dialog" data-i18n-aria="ui.search" aria-label="البحث في المنصة">
+    <div class="search-input-row">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input type="search" id="search-input" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" data-i18n-placeholder="ui.searchPlaceholder" placeholder="ابحث عن المواضيع والأدوات والدورات والدروس…" data-i18n-aria="ui.search" aria-label="البحث في المنصة">
+      <button type="button" class="icon-btn" id="search-close" data-i18n-aria="ui.close" aria-label="إغلاق"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-foot" data-i18n="ui.searchHint">Esc للإغلاق · ↑ ↓ للتنقل · Enter للفتح</p>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

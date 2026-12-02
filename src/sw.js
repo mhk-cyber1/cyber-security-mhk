@@ -20,7 +20,6 @@ const VERSION = '__VERSION__';
 const SHELL = 'mhk-shell-' + VERSION;        // the files every page needs (replaced on each update)
 const PAGES = 'mhk-pages';                    // everything else that has been opened (kept across updates)
 const PRECACHE = __PRECACHE__;
-const OFFLINE_PAGE = 'offline.html';
 const SLOW_MS = 5000;                         // on a slow network, show the saved copy after this long
 const SCOPE = self.registration.scope;
 
@@ -77,7 +76,8 @@ function networkFirst(event) {
     }
     return network.catch(async error => {
       if (request.mode === 'navigate') {
-        const offline = await caches.match(new URL(OFFLINE_PAGE, SCOPE).href);
+        const arabic = request.url.startsWith(SCOPE + 'ar/');
+        const offline = await caches.match(new URL(arabic ? 'ar/offline.html' : 'offline.html', SCOPE).href);
         if (offline) return offline;
       }
       throw error;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-page="about" data-title-key="nav.about">
+<html lang="en" dir="ltr" data-page="about" data-title-key="nav.about" data-alt="ar/about.html">
 <head>
   <meta charset="UTF-8">
   <!-- Security: only files that ship with the site may run or load (no inline scripts, no third-party hosts) -->
@@ -11,6 +11,9 @@
   <meta name="theme-color" content="#06080b">
   <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://mhk-cyber1.github.io/cyber-security-mhk/about.html">
+  <link rel="alternate" hreflang="en" href="https://mhk-cyber1.github.io/cyber-security-mhk/about.html">
+  <link rel="alternate" hreflang="ar" href="https://mhk-cyber1.github.io/cyber-security-mhk/ar/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://mhk-cyber1.github.io/cyber-security-mhk/about.html">
 
   <!-- Share card (WhatsApp, Telegram, X, Facebook, LinkedIn …) -->
   <meta property="og:site_name" content="CYBER SECURITY MHK">
@@ -150,9 +153,9 @@
       <div class="nav-actions">
         <span class="nav-clock" data-i18n-title="ui.localTime" title="Local time"><i class="bi bi-clock" aria-hidden="true"></i><time class="js-clock">--:--:--</time></span>
         <button type="button" class="icon-btn" id="search-btn" data-i18n-aria="ui.search" aria-label="Search the platform"><i class="bi bi-search" aria-hidden="true"></i><kbd>Ctrl K</kbd></button>
-        <button type="button" class="icon-btn lang-btn" id="lang-btn" data-i18n-aria="ui.langToggle" aria-label="Switch language to Arabic"><i class="bi bi-translate" aria-hidden="true"></i><span id="lang-label" lang="ar">عربي</span></button>
+        <a href="ar/about.html" class="icon-btn lang-btn" id="lang-btn" hreflang="ar" data-i18n-aria="ui.langToggle" aria-label="Switch language to Arabic"><i class="bi bi-translate" aria-hidden="true"></i><span id="lang-label" lang="ar">عربي</span></a>
         <button type="button" class="icon-btn account-btn" id="account-btn" data-i18n-aria="acc.open" aria-label="Account" hidden><i class="bi bi-person-circle" aria-hidden="true"></i><span class="account-name" id="account-name"></span></button>
-        <button type="button" class="icon-btn js-theme-toggle hide-xs" data-i18n-aria="ui.theme" aria-label="Switch to light mode" aria-pressed="false"><i class="bi bi-sun" aria-hidden="true"></i></button>
+        <button type="button" class="icon-btn js-theme-toggle hide-xs" data-i18n-aria="ui.theme" aria-label="Toggle light / dark mode" aria-pressed="false"><i class="bi bi-sun" aria-hidden="true"></i></button>
         <button type="button" class="icon-btn js-sound-toggle" data-i18n-aria="ui.sound" aria-label="Toggle sound effects" aria-pressed="false"><i class="bi bi-volume-mute" aria-hidden="true"></i></button>
         <button type="button" class="icon-btn js-motion-toggle hide-xs" data-i18n-aria="ui.motion" aria-label="Toggle animations" aria-pressed="true"><i class="bi bi-magic" aria-hidden="true"></i></button>
         <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" data-i18n-aria="ui.menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
@@ -191,7 +194,7 @@
                 <p class="about-tag">SECURE THE DIGITAL WORLD.</p>
               </div>
             </div>
-            <p class="lead" data-i18n="about.lead">CYBER SECURITY MHK is an independent educational platform.</p>
+            <p class="lead" data-i18n="about.lead">CYBER SECURITY MHK is an independent educational platform built to make cybersecurity approachable. We combine clear explanations, interactive labs and realistic — but simulated — SOC experiences so learners can build real skills safely and ethically.</p>
             <ul class="about-stats">
               <li><strong><span data-count="7">0</span></strong><span data-i18n="about.stat1">Topic guides</span></li>
               <li><strong><span data-count="8">0</span></strong><span data-i18n="about.stat2">Courses</span></li>
@@ -203,24 +206,24 @@
           <div class="about-cards">
             <article class="card interactive tilt mini-card reveal" style="--d:0ms">
               <span class="card-icon"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i></span>
-              <div><h3 class="card-title" data-i18n="about.missionT">Our Mission</h3><p class="card-text" data-i18n="about.mission">Make cybersecurity education accessible.</p></div>
+              <div><h3 class="card-title" data-i18n="about.missionT">Our Mission</h3><p class="card-text" data-i18n="about.mission">Make high-quality cybersecurity education accessible to everyone, in both Arabic and English.</p></div>
             </article>
             <article class="card interactive tilt mini-card reveal" style="--d:100ms">
               <span class="card-icon"><i class="bi bi-eye" aria-hidden="true"></i></span>
-              <div><h3 class="card-title" data-i18n="about.visionT">Our Vision</h3><p class="card-text" data-i18n="about.vision">A generation of defenders.</p></div>
+              <div><h3 class="card-title" data-i18n="about.visionT">Our Vision</h3><p class="card-text" data-i18n="about.vision">A generation of defenders who protect the digital world with knowledge, skill and integrity.</p></div>
             </article>
             <article class="card interactive tilt mini-card reveal" style="--d:200ms">
               <span class="card-icon"><i class="bi bi-gem" aria-hidden="true"></i></span>
-              <div><h3 class="card-title" data-i18n="about.valuesT">Our Values</h3><p class="card-text" data-i18n="about.values">Ethics first.</p></div>
+              <div><h3 class="card-title" data-i18n="about.valuesT">Our Values</h3><p class="card-text" data-i18n="about.values">Ethics first, hands-on learning, clarity over complexity and continuous improvement.</p></div>
             </article>
           </div>
         </div>
 
         <div class="pillars">
-          <div class="pillar reveal" style="--d:0ms"><i class="bi bi-book" aria-hidden="true"></i><h3 data-i18n="about.p1T">Learn</h3><p data-i18n="about.p1">Structured paths.</p></div>
-          <div class="pillar reveal" style="--d:90ms"><i class="bi bi-terminal" aria-hidden="true"></i><h3 data-i18n="about.p2T">Practice</h3><p data-i18n="about.p2">Safe simulators.</p></div>
-          <div class="pillar reveal" style="--d:180ms"><i class="bi bi-shield-check" aria-hidden="true"></i><h3 data-i18n="about.p3T">Defend</h3><p data-i18n="about.p3">A defensive mindset.</p></div>
-          <div class="pillar reveal" style="--d:270ms"><i class="bi bi-patch-check" aria-hidden="true"></i><h3 data-i18n="about.p4T">Act Ethically</h3><p data-i18n="about.p4">Legal and responsible.</p></div>
+          <div class="pillar reveal" style="--d:0ms"><i class="bi bi-book" aria-hidden="true"></i><h3 data-i18n="about.p1T">Learn</h3><p data-i18n="about.p1">Structured paths from zero to SOC-ready.</p></div>
+          <div class="pillar reveal" style="--d:90ms"><i class="bi bi-terminal" aria-hidden="true"></i><h3 data-i18n="about.p2T">Practice</h3><p data-i18n="about.p2">Safe simulators and interactive labs.</p></div>
+          <div class="pillar reveal" style="--d:180ms"><i class="bi bi-shield-check" aria-hidden="true"></i><h3 data-i18n="about.p3T">Defend</h3><p data-i18n="about.p3">A defensive mindset in every lesson.</p></div>
+          <div class="pillar reveal" style="--d:270ms"><i class="bi bi-patch-check" aria-hidden="true"></i><h3 data-i18n="about.p4T">Act Ethically</h3><p data-i18n="about.p4">Legal, authorized and responsible — always.</p></div>
         </div>
       </div>
     </section>
@@ -285,7 +288,7 @@
         <header class="section-head reveal">
           <span class="section-kicker" data-i18n="contact.kicker">Get in touch</span>
           <h2 class="section-title" id="contact-title" data-i18n="contact.title">Contact</h2>
-          <p class="section-sub" data-i18n="contact.sub">Questions, suggestions or collaboration ideas?</p>
+          <p class="section-sub" data-i18n="contact.sub">Questions, suggestions or collaboration ideas? Send us a message.</p>
         </header>
 
         <div class="contact-grid">
@@ -296,9 +299,9 @@
             </div>
             <h3 class="block-title center"><span data-i18n="contact.infoT">Secure Channel</span></h3>
             <ul class="info-list">
-              <li><i class="bi bi-mortarboard" aria-hidden="true"></i><div><strong data-i18n="contact.info1T">Learning support</strong><p data-i18n="contact.info1">Questions about courses.</p></div></li>
-              <li><i class="bi bi-lightbulb" aria-hidden="true"></i><div><strong data-i18n="contact.info2T">Content suggestions</strong><p data-i18n="contact.info2">Ideas for new topics.</p></div></li>
-              <li><i class="bi bi-incognito" aria-hidden="true"></i><div><strong data-i18n="contact.info3T">Privacy first</strong><p data-i18n="contact.info3">This demo form stores nothing.</p></div></li>
+              <li><i class="bi bi-mortarboard" aria-hidden="true"></i><div><strong data-i18n="contact.info1T">Learning support</strong><p data-i18n="contact.info1">Questions about courses, labs and learning paths.</p></div></li>
+              <li><i class="bi bi-lightbulb" aria-hidden="true"></i><div><strong data-i18n="contact.info2T">Content suggestions</strong><p data-i18n="contact.info2">Ideas for new topics, tools or lessons.</p></div></li>
+              <li><i class="bi bi-incognito" aria-hidden="true"></i><div><strong data-i18n="contact.info3T">Privacy first</strong><p data-i18n="contact.info3">This demo form validates input in your browser only and stores nothing.</p></div></li>
             </ul>
           </aside>
 

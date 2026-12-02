@@ -59,9 +59,14 @@
      2. STATE
      ======================================================= */
   const osReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Each page is built in one language (root = English, ar/ = Arabic). Only 404.html picks its language at runtime.
+  const RUNTIME_LANG = document.documentElement.dataset.langMode === 'runtime';
+  const SITE_ROOT = document.documentElement.dataset.root || '';   // "../" on ar/ pages
   const storedMotion = store.get('reducedMotion', null);
   const state = {
-    lang: store.get('lang', (navigator.language || 'en').toLowerCase().startsWith('ar') ? 'ar' : 'en'),
+    lang: RUNTIME_LANG
+      ? store.get('lang', (navigator.language || 'en').toLowerCase().startsWith('ar') ? 'ar' : 'en')
+      : (document.documentElement.lang === 'ar' ? 'ar' : 'en'),
     sound: store.get('sound', false),
     reducedMotion: storedMotion === null ? osReduce.matches : storedMotion,
     topicFilter: 'all',
@@ -111,8 +116,14 @@
 
   function setLanguage(lang) {
     if (!I18N[lang] || lang === state.lang) return;
-    state.lang = lang;
     store.set('lang', lang);
+    // Normal pages: open the same page in the other language (topic anchors are prefixed en-/ar-)
+    const alt = document.documentElement.dataset.alt;
+    if (!RUNTIME_LANG && alt) {
+      location.href = alt + location.search + location.hash.replace(/^#(en|ar)-/, `#${lang}-`);
+      return;
+    }
+    state.lang = lang;
     document.body.classList.remove('lang-switch');
     void document.body.offsetWidth; // restart the fade animation
     document.body.classList.add('lang-switch');
@@ -215,7 +226,7 @@
       Sound.success();
       toast(t(state.sound ? 'toast.soundOn' : 'toast.soundOff'), state.sound ? 'bi-volume-up' : 'bi-volume-mute');
     }));
-    $('#lang-btn')?.addEventListener('click', () => setLanguage(state.lang === 'ar' ? 'en' : 'ar'));
+    $('#lang-btn')?.addEventListener('click', e => { e.preventDefault(); setLanguage(state.lang === 'ar' ? 'en' : 'ar'); });
 
     // Follow the OS setting live unless the visitor chose explicitly.
     const onOsChange = e => {
@@ -2492,7 +2503,7 @@
   function initOffline() {
     document.addEventListener('click', e => { if (e.target.closest('[data-reload]')) location.reload(); });
     if (!('serviceWorker' in navigator) || !window.isSecureContext || !/^https?:$/.test(location.protocol)) return;
-    const register = () => navigator.serviceWorker.register('sw.js').catch(() => { /* blocked (private mode, settings): the site still works online */ });
+    const register = () => navigator.serviceWorker.register(SITE_ROOT + 'sw.js').catch(() => { /* blocked (private mode, settings): the site still works online */ });
     if (document.readyState === 'complete') register();
     else window.addEventListener('load', register, { once: true });
   }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-page="offline" data-title-key="off.title">
+<html lang="en" dir="ltr" data-page="offline" data-title-key="off.title" data-alt="ar/offline.html">
 <head>
   <meta charset="UTF-8">
   <!-- Security: only files that ship with the site may run or load (no inline scripts, no third-party hosts) -->
@@ -149,9 +149,9 @@
       <div class="nav-actions">
         <span class="nav-clock" data-i18n-title="ui.localTime" title="Local time"><i class="bi bi-clock" aria-hidden="true"></i><time class="js-clock">--:--:--</time></span>
         <button type="button" class="icon-btn" id="search-btn" data-i18n-aria="ui.search" aria-label="Search the platform"><i class="bi bi-search" aria-hidden="true"></i><kbd>Ctrl K</kbd></button>
-        <button type="button" class="icon-btn lang-btn" id="lang-btn" data-i18n-aria="ui.langToggle" aria-label="Switch language to Arabic"><i class="bi bi-translate" aria-hidden="true"></i><span id="lang-label" lang="ar">عربي</span></button>
+        <a href="ar/offline.html" class="icon-btn lang-btn" id="lang-btn" hreflang="ar" data-i18n-aria="ui.langToggle" aria-label="Switch language to Arabic"><i class="bi bi-translate" aria-hidden="true"></i><span id="lang-label" lang="ar">عربي</span></a>
         <button type="button" class="icon-btn account-btn" id="account-btn" data-i18n-aria="acc.open" aria-label="Account" hidden><i class="bi bi-person-circle" aria-hidden="true"></i><span class="account-name" id="account-name"></span></button>
-        <button type="button" class="icon-btn js-theme-toggle hide-xs" data-i18n-aria="ui.theme" aria-label="Switch to light mode" aria-pressed="false"><i class="bi bi-sun" aria-hidden="true"></i></button>
+        <button type="button" class="icon-btn js-theme-toggle hide-xs" data-i18n-aria="ui.theme" aria-label="Toggle light / dark mode" aria-pressed="false"><i class="bi bi-sun" aria-hidden="true"></i></button>
         <button type="button" class="icon-btn js-sound-toggle" data-i18n-aria="ui.sound" aria-label="Toggle sound effects" aria-pressed="false"><i class="bi bi-volume-mute" aria-hidden="true"></i></button>
         <button type="button" class="icon-btn js-motion-toggle hide-xs" data-i18n-aria="ui.motion" aria-label="Toggle animations" aria-pressed="true"><i class="bi bi-magic" aria-hidden="true"></i></button>
         <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" data-i18n-aria="ui.menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>

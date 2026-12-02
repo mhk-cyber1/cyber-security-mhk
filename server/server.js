@@ -369,7 +369,7 @@ const MIME = {
   '.webmanifest': 'application/manifest+json; charset=utf-8', '.xml': 'application/xml; charset=utf-8'
 };
 const PUBLIC_FILES = new Set(['/style.css', '/script.js', '/sw.js', '/manifest.webmanifest', '/sitemap.xml', '/robots.txt']);
-const PAGE_RE = /^\/[a-z0-9-]+\.html$/;          // the built pages in the project root (index.html, ctf.html …)
+const PAGE_RE = /^\/(?:ar\/)?[a-z0-9-]+\.html$/;  // the built pages: English in the root, Arabic in ar/ (index.html, ar/ctf.html …)
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.svg', '.md', '.txt', '.webmanifest', '.xml']);
 const fileCache = new Map();
 
@@ -377,9 +377,10 @@ function resolveStatic(pathname) {
   let rel;
   try { rel = decodeURIComponent(pathname); } catch { return null; }
   if (rel === '/') rel = '/index.html';
+  if (rel === '/ar/') rel = '/ar/index.html';
   if (rel.includes('\0') || rel.includes('\\')) return null;
   rel = path.posix.normalize(rel);
-  if (/^\/[a-z0-9-]+$/.test(rel)) rel += '.html';      // pretty URLs: /ctf → /ctf.html
+  if (/^\/(?:ar\/)?[a-z0-9-]+$/.test(rel)) rel += '.html';   // pretty URLs: /ctf → /ctf.html, /ar/ctf → /ar/ctf.html
   // Only the site itself: root pages, style.css, script.js, sw.js, the manifest, sitemap, robots.txt and the assets folder.
   // Never server/, src/, tools/, data or dotfiles.
   if (!PUBLIC_FILES.has(rel) && !PAGE_RE.test(rel) && !rel.startsWith('/assets/')) return null;
@@ -396,7 +397,13 @@ function loadEntry(full, stat) {
     let raw = fs.readFileSync(full);
     // Mark every page as served by this server, so the browser only calls /api/* here
     // (on static hosting like GitHub Pages there is no API and no request is made).
-    if (ext === '.html') raw = Buffer.from(raw.toString('utf8').replace('<html ', '<html data-mhk-server="1" '));
+    if (ext === '.html') {
+      let html = raw.toString('utf8').replace('<html ', '<html data-mhk-server="1" ');
+      // 404.html links to the GitHub Pages path (/cyber-security-mhk/…); here the site lives at "/".
+      const root = (html.match(/<html[^>]*\sdata-root="(\/[^"]*\/)"/) || [])[1];
+      if (root && root !== '/') html = html.split(`="${root}`).join('="/');
+      raw = Buffer.from(html);
+    }
     entry = { mtime: stat.mtimeMs, raw, gz: COMPRESSIBLE.has(ext) ? zlib.gzipSync(raw, { level: 9 }) : null, etag: `"${sha256(raw).slice(0, 27)}"` };
     fileCache.set(full, entry);
   }
@@ -422,6 +429,12 @@ function sendNotFound(req, res) {
 
 function serveStatic(req, res, pathname) {
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.setHeader('Allow', 'GET, HEAD'); return fail(res, 405, 'method'); }
+  // Like GitHub Pages: /ar → /ar/, otherwise the Arabic pages' relative links would point at the English ones.
+  if (pathname === '/ar') {
+    const q = req.url.indexOf('?');
+    res.writeHead(301, { Location: '/ar/' + (q >= 0 ? req.url.slice(q) : ''), 'Cache-Control': 'no-cache' });
+    return res.end();
+  }
   const full = resolveStatic(pathname);
   let stat;
   try { stat = full && fs.statSync(full); } catch { stat = null; }

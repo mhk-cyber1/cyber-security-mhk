@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-page="ctf" data-title-key="nav.ctf">
+<html lang="en" dir="ltr" data-page="ctf" data-title-key="nav.ctf" data-alt="ar/ctf.html">
 <head>
   <meta charset="UTF-8">
   <!-- Security: only files that ship with the site may run or load (no inline scripts, no third-party hosts) -->
@@ -11,6 +11,9 @@
   <meta name="theme-color" content="#06080b">
   <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://mhk-cyber1.github.io/cyber-security-mhk/ctf.html">
+  <link rel="alternate" hreflang="en" href="https://mhk-cyber1.github.io/cyber-security-mhk/ctf.html">
+  <link rel="alternate" hreflang="ar" href="https://mhk-cyber1.github.io/cyber-security-mhk/ar/ctf.html">
+  <link rel="alternate" hreflang="x-default" href="https://mhk-cyber1.github.io/cyber-security-mhk/ctf.html">
 
   <!-- Share card (WhatsApp, Telegram, X, Facebook, LinkedIn …) -->
   <meta property="og:site_name" content="CYBER SECURITY MHK">
@@ -151,9 +154,9 @@
       <div class="nav-actions">
         <span class="nav-clock" data-i18n-title="ui.localTime" title="Local time"><i class="bi bi-clock" aria-hidden="true"></i><time class="js-clock">--:--:--</time></span>
         <button type="button" class="icon-btn" id="search-btn" data-i18n-aria="ui.search" aria-label="Search the platform"><i class="bi bi-search" aria-hidden="true"></i><kbd>Ctrl K</kbd></button>
-        <button type="button" class="icon-btn lang-btn" id="lang-btn" data-i18n-aria="ui.langToggle" aria-label="Switch language to Arabic"><i class="bi bi-translate" aria-hidden="true"></i><span id="lang-label" lang="ar">عربي</span></button>
+        <a href="ar/ctf.html" class="icon-btn lang-btn" id="lang-btn" hreflang="ar" data-i18n-aria="ui.langToggle" aria-label="Switch language to Arabic"><i class="bi bi-translate" aria-hidden="true"></i><span id="lang-label" lang="ar">عربي</span></a>
         <button type="button" class="icon-btn account-btn" id="account-btn" data-i18n-aria="acc.open" aria-label="Account" hidden><i class="bi bi-person-circle" aria-hidden="true"></i><span class="account-name" id="account-name"></span></button>
-        <button type="button" class="icon-btn js-theme-toggle hide-xs" data-i18n-aria="ui.theme" aria-label="Switch to light mode" aria-pressed="false"><i class="bi bi-sun" aria-hidden="true"></i></button>
+        <button type="button" class="icon-btn js-theme-toggle hide-xs" data-i18n-aria="ui.theme" aria-label="Toggle light / dark mode" aria-pressed="false"><i class="bi bi-sun" aria-hidden="true"></i></button>
         <button type="button" class="icon-btn js-sound-toggle" data-i18n-aria="ui.sound" aria-label="Toggle sound effects" aria-pressed="false"><i class="bi bi-volume-mute" aria-hidden="true"></i></button>
         <button type="button" class="icon-btn js-motion-toggle hide-xs" data-i18n-aria="ui.motion" aria-label="Toggle animations" aria-pressed="true"><i class="bi bi-magic" aria-hidden="true"></i></button>
         <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" data-i18n-aria="ui.menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
@@ -532,343 +535,14 @@ holiday.jpg: <span class="t-pre-warn">Zip archive data</span>, at least v2.0 to 
           </div>
 
           <!-- ============================== العربية ============================== -->
-          <div class="lang-block" data-lang="ar" lang="ar" dir="rtl">
-            <p class="t-lead">مسابقات التقاط العلم <bdi class="t-en">(Capture the Flag)</bdi> تحوّل مهارات الأمن إلى ألغاز. كل تحدٍّ يخفي نصاً سرياً اسمه <em>العلم</em>، وتثبت أنك حللته بإرسال هذا النص. هذه المسابقات قانونية، ومصممة لتُهاجَم، وهي من أسرع طرق التعلم. يشرح هذا الموضوع كيف تعمل، والمهارات التي يدرّبها كل نوع من التحديات، وطريقة لحل تحديات لم ترَ مثلها من قبل.</p>
 
-            <div class="t-goals">
-              <h3><i class="bi bi-bullseye" aria-hidden="true"></i> بعد هذا الموضوع ستكون قادراً على</h3>
-              <ul>
-                <li>شرح الأنواع الرئيسية لمسابقات CTF وفئات التحديات.</li>
-                <li>اتباع طريقة ثابتة عندما تعلق.</li>
-                <li>التعرّف على الترميزات الشائعة وأنواع الملفات وقيم التجزئة من النظرة الأولى.</li>
-                <li>بدء تحديات الويب والتحليل الجنائي والتشفير بالأدوات المناسبة.</li>
-                <li>الالتزام بالقواعد وكتابة شرح لما تعلّمته.</li>
-                <li>حل التحديات الستة في أسفل هذه الصفحة.</li>
-              </ul>
-            </div>
-
-            <section class="t-sec">
-              <h2 id="ar-what"><span class="t-num">01</span>ما هي مسابقات CTF؟</h2>
-              <p>مسابقة CTF هي مسابقة أمنية يحتوي كل تحدٍّ فيها على علم: نص بصيغة معروفة مثل <code class="t-code" dir="ltr">MHK{...}</code> أو <code class="t-code" dir="ltr">picoCTF{...}</code>. وقد يعني الوصول إليه فك رسالة مرمّزة، أو استغلال صفحة ويب، أو استخراج ملف من التقاط شبكة، أو تحليل برنامج عكسياً. وإرسال العلم يمنحك النقاط. وأشهر مسابقة، DEF CON CTF، تُقام منذ عام 1996.</p>
-              <div class="t-cards cols-3">
-                <article class="t-card tone-green">
-                  <span class="t-card-letter" aria-hidden="true"><i class="bi bi-joystick"></i></span>
-                  <h3>تعلّم بالممارسة</h3>
-                  <p>كل تحدٍّ يعلّمك مفهوماً واحداً بشكل عملي، والعلم يخبرك بوضوح متى أصبت.</p>
-                </article>
-                <article class="t-card tone-blue">
-                  <span class="t-card-letter" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
-                  <h3>ساحة تدريب قانونية</h3>
-                  <p>الأهداف مبنية لتُهاجَم، فتستطيع التدرب على أساليب الهجوم دون أن تؤذي أحداً.</p>
-                </article>
-                <article class="t-card tone-amber">
-                  <span class="t-card-letter" aria-hidden="true"><i class="bi bi-briefcase"></i></span>
-                  <h3>إشارة مهنية</h3>
-                  <p>كثير من فرق الأمن توظّف من لاعبي CTF، والشروحات المنشورة ملف أعمال قوي.</p>
-                </article>
-              </div>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-formats"><span class="t-num">02</span>أنواع مسابقات CTF</h2>
-              <div class="t-table-wrap">
-                <table class="t-table">
-                  <thead><tr><th scope="col">النوع</th><th scope="col">كيف يعمل</th><th scope="col">الأنسب لـ</th></tr></thead>
-                  <tbody>
-                    <tr><td><strong>جيوباردي <bdi class="t-en">(Jeopardy)</bdi></strong></td><td>لوحة تحديات مستقلة مجمّعة حسب الفئة، لكل منها نقاط، والتحديات الأصعب تستحق نقاطاً أكثر.</td><td>المبتدئين ومعظم المسابقات عبر الإنترنت</td></tr>
-                    <tr><td><strong>هجوم ودفاع <bdi class="t-en">(Attack-Defence)</bdi></strong></td><td>كل فريق يشغّل نفس الخدمات الضعيفة. تُصلح خدماتك وتستغل خدمات الفرق الأخرى لسرقة أعلامها.</td><td>الفرق المتمرسة، ونهائي DEF CON CTF</td></tr>
-                    <tr><td><strong>ملك التل <bdi class="t-en">(King of the Hill)</bdi></strong></td><td>تتنافس الفرق للسيطرة على جهاز مشترك والاحتفاظ به أطول مدة ممكنة.</td><td>التدرب على الهجوم والدفاع معاً</td></tr>
-                    <tr><td><strong>من الإقلاع إلى الجذر <bdi class="t-en">(Boot-to-root)</bdi></strong></td><td>جهاز واحد فيه علمان: واحد لمستخدم عادي وآخر لصلاحيات المدير الكاملة (root).</td><td>منصات التدريب مثل Hack The Box و TryHackMe</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p>التحديات في هذه الصفحة من نوع جيوباردي: ستة ألغاز مستقلة، قيمة كل منها بين 50 و150 نقطة.</p>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-categories"><span class="t-num">03</span>فئات التحديات</h2>
-              <div class="t-cards cols-4 even">
-                <article class="t-card mini"><i class="bi bi-globe2" aria-hidden="true"></i><h4>الويب</h4><p>إيجاد ثغرات في المواقع: صفحات مخفية، وتسجيل دخول ضعيف، وحقن، وملفات تعريف ارتباط يمكنك تغييرها.</p></article>
-                <article class="t-card mini"><i class="bi bi-key" aria-hidden="true"></i><h4>التشفير</h4><p>كسر التشفير الضعيف أو المستخدم بشكل خاطئ، من إزاحة قيصر إلى مفاتيح RSA المختارة بشكل سيئ.</p></article>
-                <article class="t-card mini"><i class="bi bi-search" aria-hidden="true"></i><h4>التحليل الجنائي</h4><p>استخراج الأدلة من الملفات وصور الأقراص ونسخ الذاكرة والتقاطات الشبكة.</p></article>
-                <article class="t-card mini"><i class="bi bi-cpu" aria-hidden="true"></i><h4>الهندسة العكسية</h4><p>فهم ما يفعله برنامج مترجَم، غالباً لإيجاد كلمة المرور التي يتحقق منها.</p></article>
-                <article class="t-card mini"><i class="bi bi-bug" aria-hidden="true"></i><h4>استغلال البرامج <bdi class="t-en">(Pwn)</bdi></h4><p>استغلال أخطاء الذاكرة لجعل البرنامج ينفّذ أوامرك.</p></article>
-                <article class="t-card mini"><i class="bi bi-binoculars" aria-hidden="true"></i><h4>الاستخبارات المفتوحة <bdi class="t-en">(OSINT)</bdi></h4><p>الإجابة عن الأسئلة بالمعلومات العامة فقط: الصور والخرائط والسجلات ووسائل التواصل.</p></article>
-                <article class="t-card mini"><i class="bi bi-image" aria-hidden="true"></i><h4>إخفاء المعلومات <bdi class="t-en">(Stego)</bdi></h4><p>إيجاد بيانات مخفية داخل صور أو ملفات صوتية أو ملفات تبدو بريئة.</p></article>
-                <article class="t-card mini"><i class="bi bi-puzzle" aria-hidden="true"></i><h4>متنوعة <bdi class="t-en">(Misc)</bdi></h4><p>كل ما تبقى: ألغاز برمجية، وترميزات غريبة، وألعاب، وأسئلة معلومات.</p></article>
-              </div>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-method"><span class="t-num">04</span>طريقة لحل أي تحدٍّ</h2>
-              <p>اللاعبون الأقوياء ليسوا من يعرفون كل حيلة، بل من يحافظون على طريقة هادئة وثابتة عندما لا ينجح شيء.</p>
-              <ol class="t-flow">
-                <li><span class="t-flow-n">1</span><div><strong>اقرأ كل شيء</strong><p>العنوان والفئة والنقاط والوصف كلها تلميحات. فتحدٍّ اسمه "سر غير سري" يخبرك بشيء.</p></div></li>
-                <li><span class="t-flow-n">2</span><div><strong>حدّد ما بين يديك</strong><p>هل هو نص، أم ملف، أم موقع، أم خدمة تعمل؟ وما الترميز أو نوع الملف أو التقنية المستخدمة؟</p></div></li>
-                <li><span class="t-flow-n">3</span><div><strong>ضع فرضية واختبرها</strong><p>جرّب أبسط فكرة أولاً، وغيّر شيئاً واحداً في كل مرة حتى تعرف ما الذي صنع الفرق.</p></div></li>
-                <li><span class="t-flow-n">4</span><div><strong>دوّن ملاحظاتك</strong><p>سجّل الأوامر والنتائج والطرق المسدودة. فالملاحظات تمنعك من تكرار العمل، وتصبح شرحك لاحقاً.</p></div></li>
-                <li><span class="t-flow-n">5</span><div><strong>تراجع خطوة عندما تعلق</strong><p>أعد قراءة المهمة، وابحث عن اسم التقنية مع كلمة "CTF"، أو خذ استراحة، أو افتح التلميح. فالتعثر جزء من التعلم.</p></div></li>
-                <li><span class="t-flow-n">6</span><div><strong>اكتب الشرح</strong><p>بعد انتهاء المسابقة، اشرح كيف حللت التحدي، بما في ذلك الطرق المسدودة. فتعليم الشيء هو ما يثبّته فعلاً.</p></div></li>
-              </ol>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-encodings"><span class="t-num">05</span>تعرّف على الترميزات من النظرة الأولى</h2>
-              <p>كثير من تحديات المبتدئين تخفي الأعلام خلف ترميزات. والترميز <strong>ليس</strong> تشفيراً: لا يوجد مفتاح، فأي شخص يعرف الصيغة يستطيع عكسها. كل مثال في الأسفل يرمّز الكلمة <code class="t-code" dir="ltr">Hello</code> أو <code class="t-code" dir="ltr">Hi</code>.</p>
-              <div class="t-table-wrap">
-                <table class="t-table">
-                  <thead><tr><th scope="col">إذا كان يبدو هكذا</th><th scope="col">فهو على الأرجح</th><th scope="col">مثال</th></tr></thead>
-                  <tbody>
-                    <tr><td>حروف وأرقام و <code class="t-code">+</code> و <code class="t-code">/</code>، وينتهي غالباً بـ <code class="t-code">=</code></td><td><strong>Base64</strong></td><td><code class="t-code" dir="ltr">SGVsbG8=</code></td></tr>
-                    <tr><td>حروف كبيرة وأرقام من 2 إلى 7، وينتهي غالباً بعدة علامات <code class="t-code">=</code></td><td><strong>Base32</strong></td><td><code class="t-code" dir="ltr">JBUQ====</code></td></tr>
-                    <tr><td>فقط 0–9 و a–f، على شكل أزواج</td><td><strong>النظام الست عشري <bdi class="t-en">(Hex)</bdi></strong></td><td><code class="t-code" dir="ltr">48 65 6c 6c 6f</code></td></tr>
-                    <tr><td>مجموعات من ثمانية أصفار وآحاد</td><td><strong>النظام الثنائي</strong></td><td><code class="t-code" dir="ltr">01001000 01101001</code></td></tr>
-                    <tr><td>أرقام بين 32 و126</td><td><strong>رموز ASCII العشرية</strong></td><td><code class="t-code" dir="ltr">72 105</code></td></tr>
-                    <tr><td>كلمات شكلها طبيعي لكن قراءتها بلا معنى، وعلامات الترقيم لم تتغير</td><td><strong>إزاحة حروف مثل ROT13 أو قيصر</strong></td><td><code class="t-code" dir="ltr">Uryyb</code></td></tr>
-                    <tr><td>علامة % يتبعها رقمان ست عشريان</td><td><strong>ترميز الروابط <bdi class="t-en">(URL encoding)</bdi></strong></td><td><code class="t-code" dir="ltr">a%20b%26c</code> = <code class="t-code" dir="ltr">a b&amp;c</code></td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="t-callout tip">
-                <i class="bi bi-layers" aria-hidden="true"></i>
-                <div><strong>قشّر الطبقات</strong><p>كثيراً ما تكدّس التحديات الترميزات فوق بعضها، مثل Hex داخل Base64. فكّ طبقة واحدة، وانظر إلى النتيجة من جديد، وكرّر حتى يظهر شيء مقروء. ويستطيع <a class="text-link" href="security-lab.html?tab=crypto">مختبر التشفير</a> في هذا الموقع وعملية "Magic" في CyberChef أن يقوما بالكثير من ذلك عنك.</p></div>
-              </div>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-web"><span class="t-num">06</span>تحديات الويب: ابدأ من المتصفح</h2>
-              <p>كل ما يرسله الموقع إلى متصفحك يمكن قراءته، والكثير منه يمكن تغييره. فقبل أن تلجأ إلى أي أداة، انظر إلى ما هو أمامك أصلاً.</p>
-              <div class="t-table-wrap">
-                <table class="t-table">
-                  <thead><tr><th scope="col">افحص</th><th scope="col">كيف</th><th scope="col">ما قد تجده</th></tr></thead>
-                  <tbody>
-                    <tr><td><strong>كود الصفحة</strong></td><td><kbd>Ctrl</kbd> + <kbd>U</kbd></td><td>تعليقات HTML، وحقول نماذج مخفية، وروابط لصفحات منسية</td></tr>
-                    <tr><td><strong>أدوات المطوّر</strong></td><td><kbd>F12</kbd> ← <bdi dir="ltr">Elements, Console, Network</bdi></td><td>سكربتات تتحقق من كلمة المرور داخل المتصفح، واتصالات API، وعناصر مخفية</td></tr>
-                    <tr><td><strong>التخزين</strong></td><td><kbd>F12</kbd> ← <bdi dir="ltr">Application</bdi> (أو Storage في Firefox)</td><td>ملفات تعريف ارتباط أو قيم تخزين محلي مثل <code class="t-code" dir="ltr">admin=false</code></td></tr>
-                    <tr><td><strong><bdi dir="ltr">robots.txt</bdi></strong></td><td>أضف <code class="t-code" dir="ltr">/robots.txt</code> إلى عنوان الموقع</td><td>مسارات طلب المالك من محركات البحث ألا تفهرسها</td></tr>
-                    <tr><td><strong>الطلبات</strong></td><td>وكيل اعتراض مثل Burp Suite أو ZAP</td><td>معاملات يمكنك تغييرها قبل وصولها إلى الخادم</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="t-callout info">
-                <i class="bi bi-lightbulb" aria-hidden="true"></i>
-                <div><strong>الدرس من وراء ذلك</strong><p>أي شيء يُتحقق منه داخل المتصفح فقط يمكن تجاوزه، لأن المستخدم يتحكم بمتصفحه. فالتطبيقات الحقيقية يجب أن تتحقق من كلمات المرور والأسعار والصلاحيات على الخادم. والمزيد عن هذا في موضوع <a class="text-link" href="tools.html">الأدوات</a>.</p></div>
-              </div>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-forensics"><span class="t-num">07</span>التحليل الجنائي: الملفات ليست كما تقول أسماؤها</h2>
-              <p>امتداد الملف مجرد جزء من اسمه. أما نوعه الحقيقي فتحدده بايتاته الأولى، وتسمى <strong>البايتات السحرية</strong> <bdi class="t-en">(Magic bytes)</bdi> أو توقيع الملف.</p>
-              <div class="t-table-wrap">
-                <table class="t-table">
-                  <thead><tr><th scope="col">البايتات الأولى (Hex)</th><th scope="col">كنص</th><th scope="col">نوع الملف</th></tr></thead>
-                  <tbody>
-                    <tr><td><code class="t-code" dir="ltr">89 50 4E 47</code></td><td dir="ltr">.PNG</td><td>صورة PNG</td></tr>
-                    <tr><td><code class="t-code" dir="ltr">FF D8 FF</code></td><td>—</td><td>صورة JPEG</td></tr>
-                    <tr><td><code class="t-code" dir="ltr">25 50 44 46</code></td><td dir="ltr">%PDF</td><td>مستند PDF</td></tr>
-                    <tr><td><code class="t-code" dir="ltr">50 4B 03 04</code></td><td dir="ltr">PK</td><td>أرشيف ZIP (وكذلك ملفات <bdi dir="ltr">.docx</bdi> و <bdi dir="ltr">.xlsx</bdi> و <bdi dir="ltr">.apk</bdi> و <bdi dir="ltr">.jar</bdi>)</td></tr>
-                    <tr><td><code class="t-code" dir="ltr">7F 45 4C 46</code></td><td dir="ltr">.ELF</td><td>برنامج لينكس</td></tr>
-                    <tr><td><code class="t-code" dir="ltr">4D 5A</code></td><td dir="ltr">MZ</td><td>برنامج ويندوز (<bdi dir="ltr">.exe</bdi> و <bdi dir="ltr">.dll</bdi>)</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <pre class="t-pre" dir="ltr" aria-label="أول الأوامر لفحص ملف في تحدي تحليل جنائي"><code><span class="t-pre-c"># What is this file really?</span>
-<span class="t-pre-p">$</span> file holiday.jpg
-holiday.jpg: <span class="t-pre-warn">Zip archive data</span>, at least v2.0 to extract
-
-<span class="t-pre-c"># Readable text inside any file, searched for the flag format</span>
-<span class="t-pre-p">$</span> strings -n 6 holiday.jpg | grep -i "mhk{"
-
-<span class="t-pre-c"># Metadata (author, camera, GPS) and files hidden inside other files</span>
-<span class="t-pre-p">$</span> exiftool photo.jpg
-<span class="t-pre-p">$</span> binwalk -e firmware.bin</code></pre>
-              <p class="t-caption">الأمر الأول يكشف أن "الصورة" هي في الحقيقة أرشيف ZIP، والثاني يبحث عن صيغة العلم في النصوص المقروءة داخل الملف، والأخيران يعرضان البيانات الوصفية ويستخرجان الملفات المخفية داخل ملفات أخرى. وفي Wireshark تستعيد ميزتا "Follow TCP Stream" و "File ← Export Objects" المحادثات والملفات من الالتقاط.</p>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-crypto"><span class="t-num">08</span>تحديات التشفير</h2>
-              <h3>الشيفرات الكلاسيكية</h3>
-              <p>شيفرة <strong>قيصر</strong> تزيح كل حرف بالمقدار نفسه، فلا يوجد سوى 25 مفتاحاً ممكناً، وتستطيع ببساطة تجربتها كلها. وإذا كنت تعرف جزءاً من النص الأصلي، مثل صيغة العلم، فقارنه بالنص المشفّر: المسافة بين الحروف هي المفتاح. أما شيفرات الاستبدال التي تبعثر الأبجدية فتُكسر <strong>بتحليل التكرار</strong>، لأن الحروف E و T و A و O هي الأكثر تكراراً في الإنكليزية.</p>
-              <h3>عملية XOR</h3>
-              <p>تدمج XOR قيمتين بتاً ببت، وتلغي نفسها: <code class="t-code" dir="ltr">data ⊕ key ⊕ key = data</code>. فمثلاً الحرف <code class="t-code" dir="ltr">A</code> (<bdi dir="ltr">0x41</bdi>) مع XOR بالقيمة <bdi dir="ltr">0x20</bdi> يعطي <code class="t-code" dir="ltr">a</code> (<bdi dir="ltr">0x61</bdi>)، وتطبيق XOR بالقيمة <bdi dir="ltr">0x20</bdi> مرة ثانية يعيد <code class="t-code" dir="ltr">A</code>. وإذا عرفت جزءاً من النص الأصلي، فطبّق عليه XOR مع النص المشفّر لتكشف المفتاح.</p>
-              <h3>قيم التجزئة</h3>
-              <p>قيمة التجزئة لا يمكن فك تشفيرها، بل مطابقتها فقط: تجزّئ كلمات مرشحة حتى تعطي إحداها القيمة نفسها. وطول قيمة التجزئة الست عشرية يدل على الخوارزمية.</p>
-              <div class="t-table-wrap">
-                <table class="t-table">
-                  <thead><tr><th scope="col">عدد الرموز الست عشرية</th><th scope="col">على الأرجح</th></tr></thead>
-                  <tbody>
-                    <tr><td dir="ltr">32</td><td>MD5</td></tr>
-                    <tr><td dir="ltr">40</td><td>SHA-1</td></tr>
-                    <tr><td dir="ltr">64</td><td>SHA-256</td></tr>
-                    <tr><td>تبدأ بـ <code class="t-code" dir="ltr">$2b$</code></td><td>bcrypt</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p>والأعلام في هذه الصفحة تُفحص بالطريقة نفسها: تُجزَّأ إجابتك بخوارزمية SHA-256 داخل متصفحك وتُقارن بقيمة مخزّنة، فلا تظهر الإجابات أبداً في كود الموقع.</p>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-advanced"><span class="t-num">09</span>الهندسة العكسية والاستغلال والاستخبارات المفتوحة</h2>
-              <dl class="t-terms">
-                <div><dt><i class="bi bi-cpu" aria-hidden="true"></i> الهندسة العكسية</dt><dd>ابدأ بالأمر <code class="t-code" dir="ltr">strings</code> لتلاحظ الرسائل وكلمات المرور، ثم افتح البرنامج في أداة فك ترجمة مثل Ghidra لتقرأ منطقه. ومصحح الأخطاء مثل gdb يتيح لك إيقافه وفحص القيم أثناء تشغيله.</dd></div>
-                <div><dt><i class="bi bi-bug" aria-hidden="true"></i> استغلال البرامج <bdi class="t-en">(Pwn)</bdi></dt><dd>عادةً تتصل بخدمة عبر <code class="t-code" dir="ltr">nc host port</code> وترسل مدخلات تتجاوز حجم ذاكرة مؤقتة أو تسيء استخدام نص تنسيق. تعلّم أولاً كيف يعمل المكدس، ثم الحمايات التي تصد الهجمات: ASLR و NX و stack canaries. ومكتبة pwntools في بايثون تؤتمت هذا التفاعل.</dd></div>
-                <div><dt><i class="bi bi-binoculars" aria-hidden="true"></i> الاستخبارات المفتوحة</dt><dd>البحث العكسي عن الصور، والتجوّل في الخرائط، والبيانات الوصفية للملفات، والنسخ المؤرشفة من صفحات الويب تجيب عن معظم الأسئلة. وابحث فقط في الأهداف الوهمية التي يعطيك إياها المنظمون، ولا تتقصَّ أبداً عن أشخاص حقيقيين.</dd></div>
-              </dl>
-              <p>هذه الفئات هي الأصعب في التعلم، فتمكّن أولاً من الترميزات والويب والتحليل الجنائي.</p>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-rules"><span class="t-num">10</span>القواعد والأخلاقيات</h2>
-              <div class="t-callout danger">
-                <i class="bi bi-exclamation-octagon" aria-hidden="true"></i>
-                <div><strong>المسابقة إذن لأهدافها فقط</strong><p>مهارات CTF تعمل على الأنظمة الحقيقية، لكن الإذن لا ينتقل معها. فمهاجمة أي شيء خارج المسابقة تبقى جريمة.</p></div>
-              </div>
-              <ul class="t-list">
-                <li><strong>التزم بالنطاق.</strong> هاجم فقط التحديات والأجهزة التي يوفرها المنظمون.</li>
-                <li><strong>اترك المنصة بحالها.</strong> خوادم لوحة النتائج وتسجيل الدخول ممنوعة ما لم يقل التحدي غير ذلك.</li>
-                <li><strong>لا مشاركة للأعلام</strong> بين الفرق، ولا تخمين عشوائي لنموذج إرسال الأعلام.</li>
-                <li><strong>لا هجمات حجب خدمة</strong> على البنية التحتية أو على الفرق الأخرى.</li>
-                <li><strong>انشر الشروحات بعد انتهاء المسابقة فقط</strong>، والتزم بأي قواعد يضعها المنظمون عن المشاركة.</li>
-              </ul>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-practice"><span class="t-num">11</span>أين تتدرب</h2>
-              <div class="t-table-wrap">
-                <table class="t-table">
-                  <thead><tr><th scope="col">المنصة</th><th scope="col">ماذا تقدّم</th></tr></thead>
-                  <tbody>
-                    <tr><td><strong>picoCTF</strong></td><td>مسابقة مجانية للمبتدئين من جامعة كارنيغي ميلون، مع منطقة تدريب طوال العام اسمها picoGym.</td></tr>
-                    <tr><td><strong>OverTheWire</strong></td><td>"ألعاب حرب" مجانية، ولعبة Bandit تعلّمك سطر أوامر لينكس مستوى بعد مستوى عبر SSH.</td></tr>
-                    <tr><td><strong>TryHackMe</strong></td><td>غرف موجّهة تشرح كل خطوة، إضافة إلى غرف CTF للمبتدئين.</td></tr>
-                    <tr><td><strong>Hack The Box</strong></td><td>أجهزة من نوع Boot-to-root وتحديات، من السهلة إلى الصعبة جداً.</td></tr>
-                    <tr><td><strong>PortSwigger Web Security Academy</strong></td><td>دروس مجانية في أمن الويب مع مختبر لكل ثغرة.</td></tr>
-                    <tr><td><strong>CTFtime</strong></td><td>تقويم لمسابقات CTF القادمة حول العالم، مع ترتيب الفرق وروابط للشروحات.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <ol class="t-timeline">
-                <li><span class="t-when">الأسبوعان 1–2</span><p>تعلّم سطر أوامر لينكس مع OverTheWire Bandit و<a class="text-link" href="soc.html#terminal">محاكي الطرفية</a> في هذا الموقع.</p></li>
-                <li><span class="t-when">الأسابيع 3–6</span><p>حلّ تحديات picoGym للمبتدئين في كل الفئات، ودوّن ملاحظات لكل واحد منها.</p></li>
-                <li><span class="t-when">الشهر الثاني</span><p>انضم إلى فريق أو كوّن فريقاً، والعب أول مسابقة جيوباردي مباشرة من CTFtime. فحل تحدٍّ واحد فقط يُعد فوزاً.</p></li>
-                <li><span class="t-when">بعد كل مسابقة</span><p>اقرأ شروحات الفرق الأخرى للتحديات التي فاتتك، ثم انشر شروحاتك.</p></li>
-              </ol>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-case"><span class="t-num">12</span>دراسة حالة: عندما لعبت الآلات CTF عام 2016</h2>
-              <p>في 2016 نظّمت DARPA، وكالة الأبحاث التابعة لوزارة الدفاع الأمريكية، تحدي <bdi class="t-en">Cyber Grand Challenge</bdi>: أول مسابقة CTF لعبتها الحواسيب بالكامل، دون أي مساعدة بشرية أثناء اللعب.</p>
-              <ol class="t-timeline">
-                <li><span class="t-when">2014–2015</span><p>أكثر من 100 فريق يسجّلون لبناء أنظمة ذاتية تستطيع إيجاد الثغرات واستغلالها وإصلاحها وحدها، ويصل سبعة فرق إلى النهائي.</p></li>
-                <li><span class="t-when">4 أغسطس 2016</span><p>في لاس فيغاس، تلعب سبعة حواسيب عالية الأداء مسابقة هجوم ودفاع ضد بعضها، على برامج لم يرَها أي منها من قبل.</p></li>
-                <li><span class="t-when">الفائز</span><p>النظام Mayhem، الذي بنته شركة ForAllSecure المنبثقة من جامعة كارنيغي ميلون، يفوز بالجائزة الأولى البالغة مليوني دولار.</p></li>
-                <li><span class="t-when">في الأيام التالية</span><p>يلعب Mayhem في نهائي DEF CON CTF ضد أفضل الفرق البشرية في العالم، وينهي المسابقة في المركز الأخير.</p></li>
-              </ol>
-              <div class="t-callout info">
-                <i class="bi bi-lightbulb" aria-hidden="true"></i>
-                <div><strong>الدروس</strong><p>تستطيع الآلات إيجاد بعض الثغرات وإصلاحها بسرعة هائلة، ولهذا أصبح الاختبار المؤتمت أمراً طبيعياً في الصناعة. لكن التفكير البشري المبدع بقي متفوقاً في أصعب المسائل. وأطلقت DARPA مسابقة لاحقة هي <bdi class="t-en">AI Cyber Challenge</bdi>، وأُقيم نهائيها في DEF CON عام 2025، واستخدمت هذه المرة الذكاء الاصطناعي لتأمين البرمجيات مفتوحة المصدر.</p></div>
-              </div>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-flags"><span class="t-num">13</span>أعلامك الستة الأولى</h2>
-              <p>كل تحدٍّ في الأسفل يدرّبك على مهارة واحدة من هذه الصفحة. اقرأ القسم المرتبط به أولاً، ثم جرّبه دون تلميح.</p>
-              <div class="t-table-wrap">
-                <table class="t-table">
-                  <thead><tr><th scope="col">التحدي</th><th scope="col">النقاط</th><th scope="col">المهارة</th><th scope="col">تعلّمها في</th><th scope="col"><span class="sr-only">فتح</span></th></tr></thead>
-                  <tbody>
-                    <tr><td><strong>سر غير سري</strong></td><td dir="ltr">50</td><td>التعرّف على الترميز</td><td><a class="text-link" href="#ar-encodings">القسم 05</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="b64">افتح</button></td></tr>
-                    <tr><td><strong>تفريغ Hex</strong></td><td dir="ltr">75</td><td>قراءة البايتات</td><td><a class="text-link" href="#ar-encodings">القسم 05</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="hex">افتح</button></td></tr>
-                    <tr><td><strong>الباب الآمن</strong></td><td dir="ltr">75</td><td>المنافذ الشائعة</td><td><a class="text-link" href="network-lab.html">مختبر الشبكات</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="port">افتح</button></td></tr>
-                    <tr><td><strong>سر قيصر</strong></td><td dir="ltr">100</td><td>شيفرات الإزاحة والنص المعروف</td><td><a class="text-link" href="#ar-crypto">القسم 08</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="caesar">افتح</button></td></tr>
-                    <tr><td><strong>مخفي في الكود</strong></td><td dir="ltr">100</td><td>قراءة ما يستلمه المتصفح</td><td><a class="text-link" href="#ar-web">القسم 06</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="source">افتح</button></td></tr>
-                    <tr><td><strong>محقق السجلات</strong></td><td dir="ltr">150</td><td>قراءة سجلات تسجيل الدخول</td><td><a class="text-link" href="soc.html">مركز SOC</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="log">افتح</button></td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="t-caption">المجموع 550 نقطة، ونتيجتك تُحفظ في هذا المتصفح.</p>
-            </section>
-
-            <details class="t-deep">
-              <summary><i class="bi bi-layers-half" aria-hidden="true"></i> تعمّق أكثر: ملاحظات متقدمة <span class="t-deep-badge">اختياري</span></summary>
-              <div class="t-deep-body">
-                <h3>1. ابحث عن صيغة العلم</h3>
-                <p>عندما يكون لديك ملف كبير أو مخرجات طويلة، ابحث فيها عن صيغة العلم بدلاً من قراءة كل شيء: <code class="t-code" dir="ltr">grep -oE 'MHK\{[^}]+\}' output.txt</code>. وتذكّر أن العلم نفسه قد يكون مرمّزاً، فابحث أيضاً عن الشكل المرمّز لبدايته.</p>
-                <h3>2. استخدم لوحة النتائج كتلميح</h3>
-                <p>في المسابقات المباشرة، التحديات التي حلّها فرق كثيرة تكون غالباً أسهل. ابدأ بها، ولا تقضِ ساعات على مسألة واحدة بينما تنتظرك نقاط أسهل.</p>
-                <h3>3. اكتب سكربتات للأجزاء المتكررة</h3>
-                <p>عندما يحتاج التحدي مئات الطلبات أو الإجابات، اكتب سكربت بايثون قصيراً. فمكتبات مثل requests للويب و pwntools لخدمات الشبكة أدوات أساسية في CTF.</p>
-              </div>
-            </details>
-
-            <section class="t-sec">
-              <h2 id="ar-summary"><span class="t-num">14</span>الخلاصة</h2>
-              <ul class="t-takeaways">
-                <li>مسابقة CTF مسابقة أمنية قانونية تبحث فيها عن أعلام مثل <code class="t-code" dir="ltr">MHK{...}</code> لتجمع النقاط.</li>
-                <li>مسابقات جيوباردي ذات التحديات المستقلة هي أفضل مكان للبداية.</li>
-                <li>اتبع طريقة: اقرأ، وحدّد، واختبر فكرة واحدة في كل مرة، ودوّن ملاحظاتك، واكتب الشرح.</li>
-                <li>الترميز ليس تشفيراً. تعلّم التعرّف على Base64 و Hex والنظام الثنائي وإزاحة الحروف من النظرة الأولى.</li>
-                <li>ثق بالبايتات السحرية للملف، لا بامتداده.</li>
-                <li>إذن المسابقة يشمل المسابقة فقط، فالتزم بالنطاق.</li>
-              </ul>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-quiz"><span class="t-num">15</span>اختبر نفسك</h2>
-              <div class="t-quiz">
-                <div class="t-q" data-answer="2">
-                  <p class="t-q-text">1. في مسابقة CTF من نوع جيوباردي، عن ماذا تبحث؟</p>
-                  <div class="t-q-options"><button type="button">كلمة مرور المدير الخاصة بالمنظمين</button><button type="button">عنوان IP للوحة النتائج</button><button type="button">نص العلم، مثل MHK{...}، الذي يثبت أنك حللت التحدي</button><button type="button">طريقة لإيقاف الفرق الأخرى عن العمل</button></div>
-                  <p class="t-q-explain" hidden>كل تحدٍّ يخفي علماً بصيغة معروفة، وإرساله يمنحك نقاط التحدي.</p>
-                </div>
-                <div class="t-q" data-answer="0">
-                  <p class="t-q-text">2. نص يستخدم الحروف والأرقام و + و / وينتهي بعلامة "=". ما هو على الأرجح؟</p>
-                  <div class="t-q-options"><button type="button">Base64</button><button type="button">قيمة تجزئة MD5</button><button type="button">النظام الثنائي</button><button type="button">ROT13</button></div>
-                  <p class="t-q-explain" hidden>يستخدم Base64 أربعة وستين رمزاً (A–Z و a–z و 0–9 و + و /) ويكمل النهاية بعلامة "=".</p>
-                </div>
-                <div class="t-q" data-answer="1">
-                  <p class="t-q-text">3. ملف اسمه photo.jpg يبدأ بالبايتات 50 4B 03 04. ماذا تجرّب؟</p>
-                  <div class="t-q-options"><button type="button">أفتحه في برنامج تعديل الصور</button><button type="button">أتعامل معه كأرشيف ZIP وأستخرج محتواه</button><button type="button">أحذفه لأنه تالف</button><button type="button">أشغّله كبرنامج</button></div>
-                  <p class="t-q-explain" hidden>البايتات 50 4B 03 04 (أي "PK") هي توقيع أرشيف ZIP، والامتداد .jpg مجرد جزء من الاسم.</p>
-                </div>
-                <div class="t-q" data-answer="3">
-                  <p class="t-q-text">4. أيٌّ مما يلي مسموح أثناء مسابقة CTF؟</p>
-                  <div class="t-q-options"><button type="button">مهاجمة خادم لوحة النتائج لتغيير النقاط</button><button type="button">مشاركة الأعلام مع الفرق الأخرى</button><button type="button">إغراق خدمات الفرق الأخرى لإيقافها</button><button type="button">مهاجمة الأهداف التي وضعها المنظمون ضمن النطاق</button></div>
-                  <p class="t-q-explain" hidden>الإذن يشمل فقط التحديات والأجهزة ضمن النطاق. أما المنصة واللاعبون الآخرون وهجمات حجب الخدمة فممنوعة.</p>
-                </div>
-                <div class="t-q" data-answer="1">
-                  <p class="t-q-text">5. وجدت نصاً من 64 رمزاً ست عشرياً. ما هو على الأرجح؟</p>
-                  <div class="t-q-options"><button type="button">قيمة تجزئة MD5</button><button type="button">قيمة تجزئة SHA-256</button><button type="button">نص Base64</button><button type="button">شيفرة قيصر</button></div>
-                  <p class="t-q-explain" hidden>تُنتج SHA-256 قيمة من 256 بت، أي 64 رمزاً ست عشرياً، بينما تُنتج MD5 اثنين وثلاثين رمزاً.</p>
-                </div>
-                <p class="t-quiz-score" aria-live="polite"></p>
-              </div>
-            </section>
-
-            <section class="t-sec">
-              <h2 id="ar-refs"><span class="t-num">16</span>مصادر موثوقة</h2>
-              <ul class="t-refs" dir="ltr">
-                <li><a href="https://picoctf.org/" target="_blank" rel="noopener noreferrer">picoCTF (Carnegie Mellon University)</a></li>
-                <li><a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener noreferrer">OverTheWire: Bandit</a></li>
-                <li><a href="https://ctftime.org/" target="_blank" rel="noopener noreferrer">CTFtime: events, teams and write-ups</a></li>
-                <li><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a></li>
-                <li><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef</a></li>
-                <li><a href="https://exiftool.org/" target="_blank" rel="noopener noreferrer">ExifTool</a></li>
-                <li><a href="https://github.com/ReFirmLabs/binwalk" target="_blank" rel="noopener noreferrer">binwalk</a></li>
-                <li><a href="https://ghidra-sre.org/" target="_blank" rel="noopener noreferrer">Ghidra</a></li>
-                <li><a href="https://docs.pwntools.com/" target="_blank" rel="noopener noreferrer">pwntools documentation</a></li>
-                <li><a href="https://www.darpa.mil/research/programs/cyber-grand-challenge" target="_blank" rel="noopener noreferrer">DARPA: Cyber Grand Challenge</a></li>
-                <li><a href="https://aicyberchallenge.com/" target="_blank" rel="noopener noreferrer">DARPA AI Cyber Challenge (AIxCC)</a></li>
-              </ul>
-            </section>
-          </div>
 
           <!-- Shared footer of the topic (translated with data-i18n) -->
           <div class="t-actions">
             <a class="btn btn-primary" href="#ctf-challenges"><i class="bi bi-flag" aria-hidden="true"></i><span data-i18n="ctfp.startBtn">Start the challenges</span></a>
             <a class="btn btn-outline" href="security-lab.html?tab=crypto"><i class="bi bi-key" aria-hidden="true"></i><span data-i18n="ctfp.tipLink">Open the Crypto Lab</span></a>
           </div>
-          <nav class="t-pager" data-i18n-aria="topic.pager" aria-label="Topics">
+          <nav class="t-pager" data-i18n-aria="topic.pager" aria-label="Topic navigation">
             <a href="soc.html" class="t-pager-link prev"><span data-i18n="topic.prev">Previous</span><strong data-i18n="nav.soc">SOC Center</strong></a>
             <a href="quizzes.html" class="t-pager-link next"><span data-i18n="topic.nextStep">Next step</span><strong data-i18n="nav.quizzes">Quizzes &amp; Certificates</strong></a>
           </nav>

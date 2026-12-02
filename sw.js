@@ -16,13 +16,16 @@
    ========================================================= */
 'use strict';
 
-const VERSION = '2549e3a72874';
+const VERSION = '16740c1e2efe';
 const SHELL = 'mhk-shell-' + VERSION;        // the files every page needs (replaced on each update)
 const PAGES = 'mhk-pages';                    // everything else that has been opened (kept across updates)
 const PRECACHE = [
   './',
+  'ar/',
   'index.html',
   'offline.html',
+  'ar/index.html',
+  'ar/offline.html',
   'style.css',
   'script.js',
   'assets/theme-init.js',
@@ -50,7 +53,6 @@ const PRECACHE = [
   'assets/vendor/bootstrap-icons/bootstrap-icons.min.css',
   'assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2'
 ];
-const OFFLINE_PAGE = 'offline.html';
 const SLOW_MS = 5000;                         // on a slow network, show the saved copy after this long
 const SCOPE = self.registration.scope;
 
@@ -107,7 +109,8 @@ function networkFirst(event) {
     }
     return network.catch(async error => {
       if (request.mode === 'navigate') {
-        const offline = await caches.match(new URL(OFFLINE_PAGE, SCOPE).href);
+        const arabic = request.url.startsWith(SCOPE + 'ar/');
+        const offline = await caches.match(new URL(arabic ? 'ar/offline.html' : 'offline.html', SCOPE).href);
         if (offline) return offline;
       }
       throw error;
