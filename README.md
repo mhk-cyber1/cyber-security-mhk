@@ -58,6 +58,8 @@ npm test
 
 كل تشغيل يستخدم خادماً خاصاً بيه وقاعدة بيانات فارغة بمجلد مؤقت، فما يلمس `server/data`. للفحص السريع بدون متصفح: `npm run test:quick`. وللتأكد إن الصفحات مبنية بعد آخر تعديل: `npm run check`.
 
+نفس الاختبارات تشتغل تلقائياً على GitHub بعد كل رفعة (ملف `.github/workflows/publish.yml`)، والموقع ما ينشر إلا إذا نجحت كلها.
+
 ### طريقة الفتح (بدون أي شيء إضافي)
 افتح ملف `index.html` بالضغط عليه مرتين. كل الملفات موجودة داخل المجلد (الخطوط، الأيقونات، المكتبات)، لذلك يشتغل **بدون إنترنت**.
 
@@ -78,10 +80,11 @@ node server/server.js
 **GitHub Pages** (النسخة الثابتة، مجاناً):
 1. سوّ حساب على github.com.
 2. سوّ مستودع جديد عام (Public)، مثلاً `cyber-security-mhk`.
-3. ارفع كل ملفات `.html` الموجودة بالمجلد الرئيسي، و `style.css` و `script.js` و `sw.js` و `manifest.webmanifest` و `sitemap.xml` و `robots.txt` ومجلدي `assets` و `ar` (ومعها ملف `.nojekyll`). استخدم **Add file → Upload files**.
-4. افتح **Settings → Pages**. من **Source** اختر `Deploy from a branch`، ثم `main` و `/ (root)`، ثم **Save**.
-5. بعد دقيقة أو دقيقتين يصير الرابط: `https://اسم-حسابك.github.io/cyber-security-mhk/`
-6. (اختياري) حتى يظهر الموقع في Google أسرع: أضفه في **Google Search Console** وأرسل له رابط `sitemap.xml`. إذا غيّرت اسم الحساب أو المستودع، عدّل `SITE_URL` في `tools/build.js` وأعد البناء.
+3. افتح **Settings → Pages**. من **Source** اختر **GitHub Actions**.
+4. ارفع ملفات المشروع كلها (إلا مجلد `server/data`) من **Add file → Upload files**. أما ملف `.github/workflows/publish.yml` فسوّه من **Add file → Create new file**: اكتب المسار كامل بخانة الاسم والصق محتواه، لأن رفع المجلدات اللي يبدي اسمها بنقطة ما يضبط.
+5. بعد كل رفعة يشغّل GitHub كل الاختبارات (تبويب **Actions**، حوالي دقيقتين). **إذا نجحت ينشر الموقع، وإذا فشلت يبقى الموقع السابق شغّال** وتشوف بالتبويب أي اختبار وقع. ينشر بس ملفات الموقع، ومجلدات `server` و `src` و `tools` و `tests` تبقى بالمستودع.
+6. الرابط يصير: `https://اسم-حسابك.github.io/cyber-security-mhk/`
+7. (اختياري) حتى يظهر الموقع في Google أسرع: أضفه في **Google Search Console** وأرسل له رابط `sitemap.xml`. إذا غيّرت اسم الحساب أو المستودع، عدّل `SITE_URL` في `tools/build.js` وأعد البناء.
 
 **Netlify Drop** (أسرع طريقة): افتح app.netlify.com/drop واسحب المجلد كله إلى الصفحة.
 
@@ -132,7 +135,7 @@ node server/server.js
 State-changing requests must send `X-MHK: 1` and `Content-Type: application/json`, and must come from the same origin.
 
 ### Free hosting
-- **GitHub Pages:** upload every root `.html` page, `style.css`, `script.js`, `sw.js`, `manifest.webmanifest`, `sitemap.xml`, `robots.txt`, `assets/`, `ar/` and `.nojekyll` to a public repo, then open **Settings → Pages → Deploy from a branch → main / root**.
+- **GitHub Pages:** in a public repo, set **Settings → Pages → Source** to **GitHub Actions**, then upload the project (never `server/data`). Create `.github/workflows/publish.yml` with **Add file → Create new file**, since web uploads skip folders whose names start with a dot. On every upload the workflow runs `npm test` and publishes only if every test passes; a failed run keeps the last good version online, and the Actions tab shows which test failed. Only the public site is published: `server/`, `src/`, `tools/` and `tests/` stay in the repo.
 - **Search engines:** submit `sitemap.xml` in Google Search Console. Crawlers only read `robots.txt` at a domain root, so on a GitHub Pages project site the sitemap must be submitted there. If the address changes, update `SITE_URL` in `tools/build.js` and rebuild.
 - **Netlify Drop:** drag the folder onto app.netlify.com/drop.
 - **Server:** any Node.js host (for example Render or Railway). Use the start command `npm start` and set `TRUST_PROXY=1`.
@@ -156,6 +159,7 @@ Every page is built twice: English in the root (`ctf.html`) and Arabic in `ar/` 
 - `tests/browser.test.js`: the site in headless Chrome: every page without errors, language switching, the boot screen, charts, CTF flags, progress backups and offline mode. It needs Chrome, Edge or Chromium (or `CHROME_PATH`); without one these tests are skipped.
 
 Each run starts its own server with an empty database in the temp folder, so `server/data` is never touched. `npm run test:quick` skips the browser; `npm run check` only checks that the pages were rebuilt.
+GitHub runs the same suite on every upload (`.github/workflows/publish.yml`) and publishes the site only when it passes.
 
 ### Project structure
 ```
@@ -167,6 +171,7 @@ sitemap.xml, robots.txt             search engine files (generated)
 src/pages/                           page content (edit these, then rebuild)
 tools/build.js                       zero-dependency static page builder (--check: are the pages up to date?)
 tests/                               automated tests (npm test): build, server and headless browser
+.github/workflows/publish.yml        on GitHub: run the tests, then publish to Pages only if they pass
 style.css, script.js                 core styles and scripts (menu, search, sections)
 assets/pages.css, pages-data.js      multi-page layout, mega menu, topic template, page strings
 assets/topic.js                      topic pages: table of contents, reading progress, self-check questions
