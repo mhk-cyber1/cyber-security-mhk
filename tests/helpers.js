@@ -123,8 +123,12 @@ async function openBrowser({ width = 1280, height = 900, mobile = false, downloa
   const profile = tempDir('chrome');
   const chrome = spawn(CHROME, [
     '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
+    // an English browser everywhere (an Arabic one would open the Arabic pages); Linux reads LANGUAGE instead
+    '--lang=en-US',
+    // GitHub's Linux machines: Chrome's sandbox needs kernel features they may not allow (only our test site is opened)
+    ...(process.env.CI ? ['--no-sandbox'] : []),
     '--remote-debugging-port=0', '--user-data-dir=' + profile, `--window-size=${width},${height}`, 'about:blank'
-  ], { stdio: 'ignore' });
+  ], { stdio: 'ignore', env: { ...process.env, LANGUAGE: 'en_US' } });
 
   // Chrome writes the port it picked into the profile folder
   let port = null;

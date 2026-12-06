@@ -181,6 +181,26 @@ test('the small icon font has every icon the site uses', () => {
   assert.ok(!pages.some(p => html[p].includes('bootstrap-icons.min.css')), 'no page loads the full 130 KB icon font');
 });
 
+test('the site needs nothing from the folders that are not published (server, src, tools, tests)', () => {
+  const PRIVATE = /^(?:server|src|tools|tests|\.github)\/|^(?:README\.md|package\.json)$/;
+  const used = [];
+  for (const p of pages) {
+    for (const m of html[p].matchAll(/\s(?:src|href)="([^"#:?]+)/g)) used.push([p, resolve(p, m[1])]);
+  }
+  const sw = read('sw.js');
+  for (const f of JSON.parse(sw.match(/const PRECACHE = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'))) used.push(['sw.js', f]);
+  assert.deepEqual(used.filter(([, f]) => PRIVATE.test(f)).map(([p, f]) => `${p} → ${f}`), []);
+});
+
+test('the publish workflow runs the tests first and leaves the private folders out', () => {
+  const yml = read('.github/workflows/publish.yml');
+  assert.match(yml, /run: npm test/);
+  assert.match(yml, /needs: test/, 'publishing waits for the tests');
+  assert.ok(yml.indexOf('run: npm test') < yml.indexOf('upload-pages-artifact'), 'the site is packaged only after the tests');
+  for (const dir of ['server', 'src', 'tools', 'tests']) assert.match(yml, new RegExp(`--exclude '/${dir}'`), `${dir}/ is not published`);
+  assert.match(yml, /--exclude '\.git\*'/);
+});
+
 test('the scripts have no syntax errors', () => {
   for (const f of ['script.js', 'sw.js', 'assets/theme-init.js', 'assets/labs.js', 'assets/topic.js', 'assets/server-sync.js', 'server/server.js', 'tools/build.js']) {
     try { execFileSync(process.execPath, ['--check', path.join(ROOT, f)], { stdio: 'pipe' }); } catch (err) { assert.fail(`${f}: ${err.stderr}`); }
