@@ -8,6 +8,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="عن CYBER SECURITY MHK: الرسالة والقيم، وكيف نبني المحتوى، والأسئلة الشائعة، وطريقة التواصل معنا.">
+  <meta name="author" content="محمد حامد">
   <meta name="theme-color" content="#06080b">
   <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://mhk-cyber1.github.io/cyber-security-mhk/ar/about.html">
@@ -35,6 +36,7 @@
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="CYBER MHK">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","url":"https://mhk-cyber1.github.io/cyber-security-mhk/ar/about.html","name":"من نحن","inLanguage":"ar","description":"عن CYBER SECURITY MHK: الرسالة والقيم، وكيف نبني المحتوى، والأسئلة الشائعة، وطريقة التواصل معنا.","about":{"@id":"https://mhk-cyber1.github.io/cyber-security-mhk/#organization"}},{"@type":"Organization","@id":"https://mhk-cyber1.github.io/cyber-security-mhk/#organization","name":"CYBER SECURITY MHK","url":"https://mhk-cyber1.github.io/cyber-security-mhk/","logo":"https://mhk-cyber1.github.io/cyber-security-mhk/assets/icons/icon-512.png","founder":{"@id":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder"}},{"@type":"Person","@id":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder","name":"محمد حامد","alternateName":"Mohammed Hamed","url":"https://mhk-cyber1.github.io/cyber-security-mhk/ar/about.html#founder"}]}</script>
 
   <!-- Applies the saved theme and language before the first paint (no flash) -->
   <script src="../assets/theme-init.js"></script>
@@ -42,7 +44,7 @@
   <!-- Fonts + icons (self-hosted: the site makes no external requests) -->
   <link rel="stylesheet" href="../assets/vendor/fonts/fonts.css">
   <link rel="stylesheet" href="../assets/icon-font/icons.css">
-  <link rel="preload" href="../assets/icon-font/icons.woff2?v=26fefadb9c" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/icon-font/icons.woff2?v=8d21d1abf0" as="font" type="font/woff2" crossorigin>
 
   <!-- Styles -->
   <link rel="stylesheet" href="../style.css">
@@ -229,8 +231,39 @@
       </div>
     </section>
 
+    <!-- ===================== FOUNDER ===================== -->
+    <section id="founder" class="section" aria-labelledby="founder-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-kicker" data-i18n="author.kicker">التأسيس</span>
+          <h2 class="section-title" id="founder-title" data-i18n="author.title">من وراء المنصة</h2>
+          <p class="section-sub" data-i18n="author.sub">اسم معروف يتحمّل مسؤولية كل صفحة.</p>
+        </header>
+        <article class="card founder-card reveal">
+          <div class="founder-id">
+            <div class="founder-avatar" aria-hidden="true"><span>MH</span></div>
+            <p class="founder-cmd" dir="ltr" aria-hidden="true"><span>$</span> whoami</p>
+            <h3 class="founder-name" data-i18n="author.name">محمد حامد</h3>
+            <p class="founder-role" data-i18n="author.role">تأسيس المنصة وكتابة المحتوى</p>
+          </div>
+          <div class="founder-body">
+            <p class="founder-bio" data-i18n="author.bio">CYBER SECURITY MHK منصة مستقلة من تأسيس وإعداد محمد حامد. كل دليل ودورة ومختبر وتحدٍّ مكتوب بالعربية والإنجليزية بالعمق نفسه، حتى يجد المتعلّم العربي طريقاً مجانياً وموثّق المصادر وأخلاقياً إلى الأمن السيبراني، بلا إعلانات ولا تتبّع.</p>
+            <ul class="founder-facts">
+              <li><i class="bi bi-translate" aria-hidden="true"></i><span data-i18n="author.f1">كل دليل بالعربية والإنجليزية</span></li>
+              <li><i class="bi bi-journal-text" aria-hidden="true"></i><span data-i18n="author.f2">مصادر موثوقة في نهاية كل موضوع</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span data-i18n="author.f3">الأخطاء المُبلَّغ عنها تُصحَّح</span></li>
+            </ul>
+            <div class="founder-actions">
+              <a href="#contact" class="btn btn-primary btn-sm"><i class="bi bi-envelope" aria-hidden="true"></i><span data-i18n="author.contact">تواصل معنا</span></a>
+              <a href="security-policy.html" class="btn btn-ghost btn-sm"><i class="bi bi-bug" aria-hidden="true"></i><span data-i18n="author.report">أبلغ عن ثغرة</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- ===================== HOW WE BUILD THE CONTENT ===================== -->
-    <section id="how-we-work" class="section" aria-labelledby="how-title">
+    <section id="how-we-work" class="section section-alt" aria-labelledby="how-title">
       <div class="container">
         <header class="section-head reveal">
           <span class="section-kicker" data-i18n="about.howKicker">كيف نعمل</span>
@@ -247,7 +280,7 @@
     </section>
 
     <!-- ===================== FAQ ===================== -->
-    <section id="faq" class="section section-alt" aria-labelledby="faq-title">
+    <section id="faq" class="section" aria-labelledby="faq-title">
       <div class="container">
         <header class="section-head reveal">
           <span class="section-kicker" data-i18n="about.faqKicker">أسئلة</span>
@@ -284,12 +317,12 @@
     </section>
 
     <!-- ===================== CONTACT ===================== -->
-    <section id="contact" class="section" aria-labelledby="contact-title">
+    <section id="contact" class="section section-alt" aria-labelledby="contact-title">
       <div class="container">
         <header class="section-head reveal">
           <span class="section-kicker" data-i18n="contact.kicker">تواصل معنا</span>
           <h2 class="section-title" id="contact-title" data-i18n="contact.title">تواصل معنا</h2>
-          <p class="section-sub" data-i18n="contact.sub">لديك سؤال أو اقتراح أو فكرة للتعاون؟ أرسل لنا رسالة.</p>
+          <p class="section-sub" data-i18n="contact.sub">سؤال أو فكرة أو بلاغ أمني؟ اختر القناة المناسبة.</p>
         </header>
 
         <div class="contact-grid">
@@ -302,45 +335,80 @@
             <ul class="info-list">
               <li><i class="bi bi-mortarboard" aria-hidden="true"></i><div><strong data-i18n="contact.info1T">دعم التعلّم</strong><p data-i18n="contact.info1">أسئلة حول الدورات والمختبرات ومسارات التعلّم.</p></div></li>
               <li><i class="bi bi-lightbulb" aria-hidden="true"></i><div><strong data-i18n="contact.info2T">اقتراحات المحتوى</strong><p data-i18n="contact.info2">أفكار لموضوعات أو أدوات أو دروس جديدة.</p></div></li>
-              <li><i class="bi bi-incognito" aria-hidden="true"></i><div><strong data-i18n="contact.info3T">الخصوصية أولاً</strong><p data-i18n="contact.info3">يتحقق هذا النموذج التجريبي من المدخلات داخل متصفحك فقط ولا يخزّن أي شيء.</p></div></li>
+              <li><i class="bi bi-incognito" aria-hidden="true"></i><div><strong data-i18n="contact.info3T">الخصوصية أولاً</strong><p data-i18n="contact.info3">طلبات GitHub علنية، فلا تكتب فيها كلمات مرور أو بيانات شخصية. أما البلاغات الأمنية فتبقى خاصة.</p></div></li>
             </ul>
           </aside>
 
-          <div class="card contact-card reveal">
-            <form id="contact-form" class="contact-form" novalidate>
-              <div class="form-grid">
-                <div class="field">
-                  <label for="c-name" data-i18n="contact.name">الاسم الكامل</label>
-                  <input type="text" id="c-name" name="name" class="input" autocomplete="name" required aria-describedby="c-name-error" data-i18n-placeholder="contact.namePh" placeholder="اكتب اسمك">
-                  <p class="field-error" id="c-name-error" aria-live="polite"></p>
-                </div>
-                <div class="field">
-                  <label for="c-email" data-i18n="contact.email">البريد الإلكتروني</label>
-                  <input type="email" id="c-email" name="email" class="input" autocomplete="email" required aria-describedby="c-email-error" data-i18n-placeholder="contact.emailPh" placeholder="you@example.com" dir="ltr">
-                  <p class="field-error" id="c-email-error" aria-live="polite"></p>
-                </div>
-                <div class="field full">
-                  <label for="c-subject" data-i18n="contact.subject">الموضوع</label>
-                  <input type="text" id="c-subject" name="subject" class="input" required aria-describedby="c-subject-error" data-i18n-placeholder="contact.subjectPh" placeholder="ما موضوع رسالتك؟">
-                  <p class="field-error" id="c-subject-error" aria-live="polite"></p>
-                </div>
-                <div class="field full">
-                  <label for="c-message" data-i18n="contact.message">الرسالة</label>
-                  <textarea id="c-message" name="message" class="input" rows="6" maxlength="1000" required aria-describedby="c-message-error c-count" data-i18n-placeholder="contact.messagePh" placeholder="اكتب رسالتك…"></textarea>
-                  <div class="field-foot">
-                    <p class="field-error" id="c-message-error" aria-live="polite"></p>
-                    <span class="char-count" id="c-count" dir="ltr">0 / 1000</span>
+          <div class="contact-main">
+            <div class="channel-list reveal">
+
+            <article class="card channel-card tone-blue">
+              <div class="channel-head">
+                <span class="card-icon"><i class="bi bi-github" aria-hidden="true"></i></span>
+                <span class="channel-badge is-public"><i class="bi bi-globe" aria-hidden="true"></i><span data-i18n="ch.public">علني</span></span>
+              </div>
+              <h3 class="card-title" data-i18n="ch.ghT">الأسئلة والاقتراحات</h3>
+              <p class="card-text" data-i18n="ch.gh">اسأل عن درس، أو اقترح موضوعاً، أو نبّه إلى خطأ. يفتح هذا طلباً علنياً (Issue) على GitHub ويحتاج حساباً مجانياً.</p>
+              <a href="https://github.com/mhk-cyber1/cyber-security-mhk/issues/new" class="btn btn-sm channel-btn" target="_blank" rel="noopener noreferrer"><span data-i18n="ch.ghBtn">افتح طلباً على GitHub</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+            </article>
+            <article class="card channel-card tone-green">
+              <div class="channel-head">
+                <span class="card-icon"><i class="bi bi-bug" aria-hidden="true"></i></span>
+                <span class="channel-badge is-private"><i class="bi bi-lock" aria-hidden="true"></i><span data-i18n="ch.private">خاص</span></span>
+              </div>
+              <h3 class="card-title" data-i18n="ch.secT">ثغرة أمنية</h3>
+              <p class="card-text" data-i18n="ch.sec">وجدت نقطة ضعف في هذا الموقع؟ أبلغ عنها بشكل خاص، وليس في طلب علني. السياسة تشرح الطريقة.</p>
+              <a href="security-policy.html" class="btn btn-sm channel-btn"><span data-i18n="ch.secBtn">اقرأ سياسة الإفصاح</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </article>
+            </div>
+
+            <div class="card contact-tips reveal">
+              <h3 class="block-title"><i class="bi bi-list-check" aria-hidden="true"></i><span data-i18n="ch.tipsT">قبل أن تكتب</span></h3>
+              <ol class="tips-list">
+                <li><span class="tips-n" aria-hidden="true">1</span><p><span data-i18n="ch.tip1">قد تجد الجواب في الأسئلة الشائعة أعلاه.</span> <a href="#faq" class="text-link" data-i18n="ch.tip1Link">اقرأ الأسئلة الشائعة</a></p></li>
+                <li><span class="tips-n" aria-hidden="true">2</span><p data-i18n="ch.tip2">اذكر الصفحة أو الدرس، وما الذي توقعته وما الذي حدث.</p></li>
+                <li><span class="tips-n" aria-hidden="true">3</span><p data-i18n="ch.tip3">لا تكتب أبداً كلمات مرور أو مفاتيح أو بيانات شخصية.</p></li>
+              </ol>
+            </div>
+
+            <!-- Only with server/server.js (assets/server-sync.js shows it): static hosting has nothing to receive a message -->
+            <div class="card contact-card" id="contact-form-card" hidden>
+              <h3 class="block-title"><i class="bi bi-send" aria-hidden="true"></i><span data-i18n="ch.formT">أو أرسل رسالة من هنا</span></h3>
+              <form id="contact-form" class="contact-form" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="c-name" data-i18n="contact.name">الاسم الكامل</label>
+                    <input type="text" id="c-name" name="name" class="input" autocomplete="name" required aria-describedby="c-name-error" data-i18n-placeholder="contact.namePh" placeholder="اكتب اسمك">
+                    <p class="field-error" id="c-name-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label for="c-email" data-i18n="contact.email">البريد الإلكتروني</label>
+                    <input type="email" id="c-email" name="email" class="input" autocomplete="email" required aria-describedby="c-email-error" data-i18n-placeholder="contact.emailPh" placeholder="you@example.com" dir="ltr">
+                    <p class="field-error" id="c-email-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field full">
+                    <label for="c-subject" data-i18n="contact.subject">الموضوع</label>
+                    <input type="text" id="c-subject" name="subject" class="input" required aria-describedby="c-subject-error" data-i18n-placeholder="contact.subjectPh" placeholder="ما موضوع رسالتك؟">
+                    <p class="field-error" id="c-subject-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field full">
+                    <label for="c-message" data-i18n="contact.message">الرسالة</label>
+                    <textarea id="c-message" name="message" class="input" rows="6" maxlength="1000" required aria-describedby="c-message-error c-count" data-i18n-placeholder="contact.messagePh" placeholder="اكتب رسالتك…"></textarea>
+                    <div class="field-foot">
+                      <p class="field-error" id="c-message-error" aria-live="polite"></p>
+                      <span class="char-count" id="c-count" dir="ltr">0 / 1000</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <button type="submit" class="btn btn-primary btn-wide" id="contact-submit"><i class="bi bi-send" aria-hidden="true"></i><span class="btn-label" data-i18n="contact.send">إرسال الرسالة</span></button>
-            </form>
+                <button type="submit" class="btn btn-primary btn-wide" id="contact-submit"><i class="bi bi-send" aria-hidden="true"></i><span class="btn-label" data-i18n="contact.send">إرسال الرسالة</span></button>
+              </form>
 
-            <div class="form-success" id="form-success" hidden>
-              <div class="success-icon"><i class="bi bi-check2" aria-hidden="true"></i></div>
-              <h3 class="card-title" id="success-title" tabindex="-1" data-i18n="contact.successT">تم التحقق من الرسالة</h3>
-              <p class="card-text" id="success-text">This is a demo form — no data was sent to any server.</p>
-              <button type="button" class="btn btn-ghost" id="form-another"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span data-i18n="contact.another">إرسال رسالة أخرى</span></button>
+              <div class="form-success" id="form-success" hidden>
+                <div class="success-icon"><i class="bi bi-check2" aria-hidden="true"></i></div>
+                <h3 class="card-title" id="success-title" tabindex="-1" data-i18n="contact.successT">تم التحقق من الرسالة</h3>
+                <p class="card-text" id="success-text">This is a demo form — no data was sent to any server.</p>
+                <button type="button" class="btn btn-ghost" id="form-another"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span data-i18n="contact.another">إرسال رسالة أخرى</span></button>
+              </div>
             </div>
           </div>
         </div>
@@ -387,7 +455,6 @@
             <li><a href="about.html" data-i18n="nav.about">من نحن</a></li>
             <li><a href="about.html#contact" data-i18n="nav.contact">تواصل معنا</a></li>
             <li><a href="soc.html#terminal" data-i18n="footer.terminal">محاكي الطرفية</a></li>
-            <li><button type="button" class="link-btn" data-open-privacy data-i18n="privacy.link">سياسة الخصوصية</button></li>
             <li><button type="button" class="link-btn" data-open-backup data-i18n="bk.link">نسخة احتياطية لتقدّمك</button></li>
           </ul>
         </nav>
@@ -402,7 +469,12 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <p>© <span id="year">2026</span> CYBER SECURITY MHK. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span></p>
+        <p class="footer-copy">© <span id="year">2026</span> CYBER SECURITY MHK · <span data-i18n="footer.by">من إعداد</span> <a href="about.html#founder" class="footer-author" data-i18n="author.name">محمد حامد</a>. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span></p>
+        <nav class="footer-legal" data-i18n-aria="footer.legal" aria-label="قانوني">
+          <a href="terms.html" data-i18n="nav.terms">شروط الاستخدام</a>
+          <a href="security-policy.html" data-i18n="nav.secpolicy">سياسة الأمان</a>
+          <button type="button" class="link-btn" data-open-privacy data-i18n="privacy.link">سياسة الخصوصية</button>
+        </nav>
         <p data-i18n="footer.note">محتوى تعليمي فقط · بيانات لوحة التحكم محاكاة.</p>
         <p class="footer-privacy"><i class="bi bi-shield-lock" aria-hidden="true"></i> <span data-i18n="footer.privacy">بدون كوكيز، بدون تتبع، بدون أي اتصال خارجي.</span></p>
       </div>

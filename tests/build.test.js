@@ -21,6 +21,8 @@ const resolve = (from, href) => (href.startsWith(BASE_PATH) ? href.slice(BASE_PA
 const urlOf = p => SITE + p.replace(/(^|\/)index\.html$/, '$1');   // home pages use their folder address
 const fileOf = url => { const rel = url.slice(SITE.length); return rel === '' || rel.endsWith('/') ? rel + 'index.html' : rel; };
 const isRuntime = p => /<html[^>]*data-lang-mode="runtime"/.test(html[p]);
+const AUTHOR = { en: 'Mohammed Hamed', ar: 'محمد حامد' };   // as on the about page, bylines and structured data
+const TOPIC_PAGES = ['fundamentals.html', 'ethical-hacking.html', 'security-lab.html', 'ctf.html', 'tools.html', 'network-lab.html', 'soc.html'];
 
 test('the built pages match their sources (node tools/build.js --check)', () => {
   try {
@@ -30,9 +32,9 @@ test('the built pages match their sources (node tools/build.js --check)', () => 
   }
 });
 
-test('there are 14 English pages and 13 Arabic pages', () => {
-  assert.equal(pages.filter(p => !p.startsWith('ar/')).length, 14);
-  assert.equal(pages.filter(p => p.startsWith('ar/')).length, 13);
+test('there are 16 English pages and 15 Arabic pages', () => {
+  assert.equal(pages.filter(p => !p.startsWith('ar/')).length, 16);
+  assert.equal(pages.filter(p => p.startsWith('ar/')).length, 15);
   assert.ok(!exists('ar/404.html'), '404.html exists once, in the root');
 });
 
@@ -139,18 +141,83 @@ for (const p of pages) {
         assert.match(title + desc, /[؀-ۿ]/, 'Arabic title or description');
       }
     });
+
+    await t.test('names its author, and the footer credits them and links the legal pages', () => {
+      assert.match(h, new RegExp(`<meta name="author" content="${ar ? AUTHOR.ar : AUTHOR.en}">`));
+      const foot = h.slice(h.indexOf('<footer class="site-footer">'));
+      assert.match(foot, /<a href="[^"]*about\.html#founder" class="footer-author" data-i18n="author\.name">/, 'footer byline links the founder');
+      assert.match(foot, /<a href="[^"]*terms\.html" data-i18n="nav\.terms">/, 'footer links the terms of use');
+      assert.match(foot, /<a href="[^"]*security-policy\.html" data-i18n="nav\.secpolicy">/, 'footer links the security policy');
+      assert.match(foot, /data-open-privacy/, 'footer opens the privacy policy');
+    });
+
+    await t.test('structured data is valid and points at the author and publisher', () => {
+      const blocks = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+      const file = p.replace(/^ar\//, '');
+      const expected = { 'index.html': 'WebSite', 'about.html': 'AboutPage', 'terms.html': 'WebPage', 'security-policy.html': 'WebPage' }[file]
+        || (TOPIC_PAGES.includes(file) ? 'Article' : null);
+      if (!expected) { assert.equal(blocks.length, 0, 'no structured data on this page'); return; }
+      assert.equal(blocks.length, 1);
+      const byType = Object.fromEntries(blocks[0]['@graph'].map(n => [n['@type'], n]));
+      assert.ok(byType[expected], `${expected} node`);
+      assert.equal(byType.Person.name, ar ? AUTHOR.ar : AUTHOR.en);
+      assert.equal(byType.Organization.name, 'CYBER SECURITY MHK');
+      assert.equal(byType.Organization.founder['@id'], byType.Person['@id']);
+      const main = byType[expected];
+      assert.equal(main.inLanguage, ar ? 'ar' : 'en');
+      if (expected === 'Article' || expected === 'WebPage') {
+        assert.equal(main.author['@id'], byType.Person['@id']);
+        assert.equal(main.publisher['@id'], byType.Organization['@id']);
+        const updated = (h.match(/data-i18n="topic\.updated">[^<]*<\/span><strong dir="ltr">([^<]+)</) || [])[1];
+        assert.equal(main.dateModified, updated, 'dateModified matches the "Updated" date on the page');
+      }
+    });
   });
 }
+
+test('topic guides and policy pages show a byline that links the founder', () => {
+  const withByline = pages.filter(p => [...TOPIC_PAGES, 'terms.html', 'security-policy.html'].includes(p.replace(/^ar\//, '')));
+  assert.equal(withByline.length, 18);
+  for (const p of withByline) {
+    const name = p.startsWith('ar/') ? AUTHOR.ar : AUTHOR.en;
+    const byline = new RegExp(`<div class="topic-meta-author">.*<a href="about\\.html#founder" data-i18n="author\\.name">${name}</a></div>`);
+    assert.ok(byline.test(html[p]), `${p}: byline`);
+    if (!p.endsWith('terms.html')) assert.ok(html[p].includes('<ul class="t-refs"'), `${p}: has a list of trusted sources`);
+  }
+});
+
+test('about page: a founder section, real contact channels, and no contact form on static hosting', () => {
+  for (const p of ['about.html', 'ar/about.html']) {
+    const h = html[p];
+    const name = p.startsWith('ar/') ? AUTHOR.ar : AUTHOR.en;
+    assert.ok(h.includes('<section id="founder"'), `${p}: founder section`);
+    assert.ok(h.includes(`<h3 class="founder-name" data-i18n="author.name">${name}</h3>`), `${p}: founder name`);
+    assert.ok(h.includes('<a href="https://github.com/mhk-cyber1/cyber-security-mhk/issues/new" class="btn btn-sm channel-btn" target="_blank" rel="noopener noreferrer">'), `${p}: public questions go to GitHub issues`);
+    assert.ok(h.includes('<a href="security-policy.html" class="btn btn-sm channel-btn">'), `${p}: security reports go through the policy`);
+    // nothing could receive the form on GitHub Pages; assets/server-sync.js shows it when server/server.js runs
+    assert.ok(h.includes('<div class="card contact-card" id="contact-form-card" hidden>'), `${p}: the contact form is hidden`);
+    assert.ok(!/demo form|النموذج التجريبي/i.test(h.replace(/<div class="card contact-card"[\s\S]*$/, '')), `${p}: no "demo form" wording outside the hidden form`);
+  }
+  assert.match(read('assets/server-sync.js'), /\$\('#contact-form-card'\);\s*if \(formCard\) formCard\.hidden = false;/);
+});
+
+test('security policy: a private report link, and no build placeholder left anywhere', () => {
+  for (const p of ['security-policy.html', 'ar/security-policy.html']) {
+    assert.ok(html[p].includes('href="https://github.com/mhk-cyber1/cyber-security-mhk/security/advisories/new"'), `${p}: private report link`);
+  }
+  for (const p of pages) assert.ok(!/@@[A-Z_]+@@|<!-- @(?:hub|contact) -->/.test(html[p]), `${p}: a build placeholder was not filled`);
+  assert.ok(exists('assets/vendor/LICENSES.md'), 'the terms page links the third-party licences');
+});
 
 test('sitemap.xml lists both languages of every page, with alternates', () => {
   const xml = read('sitemap.xml');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.equal(locs.length, 24);
+  assert.equal(locs.length, 28);
   for (const loc of locs) {
     assert.ok(exists(fileOf(loc)), `sitemap page exists: ${loc}`);
   }
-  assert.equal((xml.match(/hreflang="ar"/g) || []).length, 24, 'every URL names its Arabic version');
-  assert.equal((xml.match(/hreflang="en"/g) || []).length, 24, 'every URL names its English version');
+  assert.equal((xml.match(/hreflang="ar"/g) || []).length, 28, 'every URL names its Arabic version');
+  assert.equal((xml.match(/hreflang="en"/g) || []).length, 28, 'every URL names its English version');
 });
 
 test('robots.txt and the app manifest are valid', () => {

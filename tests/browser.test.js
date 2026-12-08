@@ -271,6 +271,52 @@ browserTest('learning tools: CTF flags and the password checker', async (t, page
 });
 
 /* ---------------------------------------------------------- */
+browserTest('contact, founder and policy pages', async (t, page, B) => {
+  await page.go(B + 'about.html');
+  await page.eval(`${CLEAR_SITE}; localStorage.setItem('mhk:reducedMotion', 'true'); true`);
+
+  await t.test('with server/server.js the contact form appears next to the channels, and sends', async () => {
+    await page.go(B + 'about.html#contact');
+    // on GitHub Pages the form stays hidden (checked in build.test.js); the server turns it on
+    await page.waitFor(`!document.getElementById('contact-form-card').hidden`, { label: 'contact form shown by server-sync.js' });
+    assert.equal(await page.eval(`document.querySelectorAll('.channel-card').length`), 2);
+    await page.eval(`(() => {
+      const set = (id, v) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
+      set('c-name', 'Test Learner'); set('c-email', 'learner@example.com');
+      set('c-subject', 'A question'); set('c-message', 'Is there a lesson about DNS security?');
+      document.getElementById('contact-submit').click();
+      return true;
+    })()`);
+    await page.waitFor(`!document.getElementById('form-success').hidden`, { label: 'message sent' });
+    assert.equal(await page.eval(`document.getElementById('success-text').dataset.mode`), 'server');
+  });
+
+  await t.test('the founder section and the bylines link each other', async () => {
+    await page.go(B + 'ar/fundamentals.html');
+    assert.equal(await page.eval(`document.querySelector('.topic-meta-author a').textContent`), 'محمد حامد');
+    await page.eval(`document.querySelector('.topic-meta-author a').click(); true`);
+    await assertAt(page, '/ar/about.html#founder');
+    assert.equal(await page.eval(`document.querySelector('#founder .founder-name').textContent`), 'محمد حامد');
+  });
+
+  await t.test('the policy pages build their table of contents and are found by search', async () => {
+    await page.go(B + 'security-policy.html');
+    await page.waitFor(`document.querySelectorAll('#toc-list a').length === 8`, { label: '8 sections in the table of contents' });
+    await page.go(B + 'terms.html');
+    await page.waitFor(`document.querySelectorAll('#toc-list a').length === 9`, { label: '9 sections in the table of contents' });
+    // the privacy policy opens from inside the terms
+    await page.eval(`document.querySelector('.t-sec [data-open-privacy]').click(); true`);
+    await page.waitFor(`document.getElementById('modal').open`, { label: 'privacy policy open' });
+    await page.eval(`document.getElementById('modal-close').click(); true`);
+    await page.eval(`document.getElementById('search-btn').click(); true`);
+    await page.waitFor(`document.getElementById('search-dialog').open`);
+    await page.eval(`(() => { const i = document.getElementById('search-input'); i.value = 'disclosure'; i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+    await page.waitFor(`[...document.querySelectorAll('.search-result strong')].some(s => s.textContent.includes('Vulnerability Disclosure Policy'))`, { label: 'search finds the policy' });
+  });
+  assert.deepEqual(realErrors(page.errors), []);
+});
+
+/* ---------------------------------------------------------- */
 browserTest('progress backup: download, restore, merge and hostile files', async (t, page, B) => {
   const files = page.files;
   const write = (name, content) => { const p = path.join(files, name); fs.writeFileSync(p, content); return p; };

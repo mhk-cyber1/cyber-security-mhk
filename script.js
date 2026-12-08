@@ -387,7 +387,8 @@
     'ethical-hacking': 'ethical-hacking.html', tools: 'tools.html', 'network-lab': 'network-lab.html',
     academy: 'academy.html', glossary: 'glossary.html', 'security-lab': 'security-lab.html',
     ctf: 'ctf.html', quizzes: 'quizzes.html', dashboard: 'soc.html', terminal: 'soc.html#terminal',
-    about: 'about.html', contact: 'about.html#contact', home: 'index.html'
+    about: 'about.html', contact: 'about.html#contact', founder: 'about.html#founder', home: 'index.html',
+    terms: 'terms.html', 'security-policy': 'security-policy.html'
   };
   const actions = {};
   const PENDING = 'mhk:pending';
@@ -2387,7 +2388,8 @@
         items.push({ type: 'search.course', icon: c.icon, title: tx(c.title), sub: tx(c.desc), terms: both(c.title) + both(c.desc), go: section('academy', 'course', c.id) });
         c.lessons.en.forEach((l, i) => items.push({ type: 'search.lesson', icon: 'bi-journal-text', title: tx(c.lessons)[i], sub: tx(c.title), terms: l + ' ' + c.lessons.ar[i], go: section('academy', 'course', `${c.id}:${i}`) }));
       });
-      [['dashboard', 'nav.dashboard', 'bi-speedometer2'], ['terminal', 'term.title', 'bi-terminal'], ['about', 'about.title', 'bi-people'], ['contact', 'nav.contact', 'bi-envelope']]
+      [['dashboard', 'nav.dashboard', 'bi-speedometer2'], ['terminal', 'term.title', 'bi-terminal'], ['about', 'about.title', 'bi-people'], ['founder', 'author.name', 'bi-person-badge'], ['contact', 'nav.contact', 'bi-envelope'],
+        ['terms', 'terms.title', 'bi-file-earmark-text'], ['security-policy', 'sp.title', 'bi-shield-exclamation']]
         .forEach(([id, key, icon]) => items.push({ type: 'search.section', icon, title: t(key), sub: '#' + id, terms: enAr(key), go: section(id) }));
       // Every page of the menu is searchable by its name and description
       $$('#main-nav .nav-item').forEach(a => {

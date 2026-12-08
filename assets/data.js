@@ -243,7 +243,7 @@ window.MHK_DATA = (function () {
 
       'contact.kicker': 'Get in touch',
       'contact.title': 'Contact',
-      'contact.sub': 'Questions, suggestions or collaboration ideas? Send us a message.',
+      'contact.sub': 'A question, an idea or a security report? Choose the channel that fits.',
       'contact.name': 'Full name',
       'contact.email': 'Email address',
       'contact.subject': 'Subject',
@@ -267,7 +267,7 @@ window.MHK_DATA = (function () {
       'contact.info2T': 'Content suggestions',
       'contact.info2': 'Ideas for new topics, tools or lessons.',
       'contact.info3T': 'Privacy first',
-      'contact.info3': 'This demo form validates input in your browser only and stores nothing.',
+      'contact.info3': 'GitHub issues are public, so never post passwords or personal data in them. Security reports stay private.',
 
       'footer.desc': 'An educational platform for learning cybersecurity the right way — legally, ethically and hands-on.',
       'footer.platform': 'Platform',
@@ -520,7 +520,7 @@ window.MHK_DATA = (function () {
 
       'contact.kicker': 'تواصل معنا',
       'contact.title': 'تواصل معنا',
-      'contact.sub': 'لديك سؤال أو اقتراح أو فكرة للتعاون؟ أرسل لنا رسالة.',
+      'contact.sub': 'سؤال أو فكرة أو بلاغ أمني؟ اختر القناة المناسبة.',
       'contact.name': 'الاسم الكامل',
       'contact.email': 'البريد الإلكتروني',
       'contact.subject': 'الموضوع',
@@ -544,7 +544,7 @@ window.MHK_DATA = (function () {
       'contact.info2T': 'اقتراحات المحتوى',
       'contact.info2': 'أفكار لموضوعات أو أدوات أو دروس جديدة.',
       'contact.info3T': 'الخصوصية أولاً',
-      'contact.info3': 'يتحقق هذا النموذج التجريبي من المدخلات داخل متصفحك فقط ولا يخزّن أي شيء.',
+      'contact.info3': 'طلبات GitHub علنية، فلا تكتب فيها كلمات مرور أو بيانات شخصية. أما البلاغات الأمنية فتبقى خاصة.',
 
       'footer.desc': 'منصة تعليمية لتعلّم الأمن السيبراني بالطريقة الصحيحة — قانونياً وأخلاقياً وعملياً.',
       'footer.platform': 'المنصة',

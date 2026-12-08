@@ -227,6 +227,9 @@
       const res = await api('POST', '/contact', payload);
       return res.ok ? { ok: true, mode: 'server' } : { ok: false, message: errorText(res, CONTACT_ERRORS) };
     };
+    // The contact form stays hidden on static hosting (nothing could receive it); here the server does.
+    const formCard = $('#contact-form-card');
+    if (formCard) formCard.hidden = false;
     ext.progressListeners.push(() => { if (!syncing) pushState(); });
     if (LABS) LABS.onChange(() => { if (!syncing) pushState(); });
 

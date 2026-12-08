@@ -25,13 +25,17 @@ A bilingual (Arabic / English) cyber security learning platform in a SOC style.
 | الأدوات | `tools.html` | **موضوع كامل** عن عائلات الأدوات، المختبر الآمن، Nmap و Wireshark و Burp، الأدوات الدفاعية والتحقق من التنزيلات، مع مكتبة أدوات قابلة للبحث |
 | مختبر الشبكات | `network-lab.html` | **موضوع كامل** عن النماذج والعناوين والتقسيم والبروتوكولات والهجمات، مع مخطط شبكة تفاعلي وحاسبة الشبكات الفرعية |
 | مركز SOC | `soc.html` | **موضوع كامل** عن عمل مركز العمليات الأمنية والسجلات والفرز والاستجابة للحوادث، مع لوحة مراقبة حية وطرفية تعليمية |
-| من نحن | `about.html` | الرسالة، كيف نبني المحتوى، الأسئلة الشائعة، ونموذج التواصل |
+| من نحن | `about.html` | الرسالة، قسم المؤسس (محمد حامد)، كيف نبني المحتوى، الأسئلة الشائعة، وقنوات التواصل |
+| شروط الاستخدام | `terms.html` | الاستخدام الأخلاقي والقانوني، التقدّم والخصوصية، الشهادات، إخلاء الضمان، الملكية |
+| سياسة الإفصاح عن الثغرات | `security-policy.html` | النطاق، طريقة الإبلاغ الخاص عبر GitHub، ماذا يحدث بعد البلاغ، الحماية للبحث بحسن نية |
 | 404 | `404.html` | تظهر عند فتح رابط غير موجود |
 | بدون إنترنت | `offline.html` | تظهر عند فتح صفحة لم تُحفظ بعد والجهاز غير متصل |
 
 **الظهور في Google والمشاركة والتطبيق:** أمر البناء يكتب أيضاً `sitemap.xml` و `robots.txt` و `manifest.webmanifest` و `sw.js`. كل صفحة فيها رابط أساسي (canonical) وبطاقة مشاركة بصورة `assets/og-image.png`، والموقع يُثبَّت على الموبايل كتطبيق (أيقونات `assets/icons/`)، والصفحات التي فتحتها تشتغل بدون إنترنت. لا تعدّل `sw.js` مباشرة: مصدره `src/sw.js`.
 
 **الصفحات العربية:** كل صفحة إلها نسختين حقيقيتين: الإنجليزية بالمجلد الرئيسي (`ctf.html`) والعربية بمجلد `ar/` (`ar/ctf.html`)، والنص العربي مكتوب داخل الملف نفسه حتى يقرأه Google. زر اللغة رابط للنسخة الثانية ويحفظ اختيار الزائر، والمتصفح العربي يفتح النسخة العربية تلقائياً إذا الزائر ما اختار لغة. صفحة `404.html` وحدة للغتين.
+
+**الكاتب والتواصل:** اسم الكاتب (`AUTHOR`) وقنوات التواصل (`CONTACT`) بأعلى `tools/build.js`. الاسم يظهر بقسم المؤسس، وبسطر "إعداد" بكل موضوع، وبأسفل كل صفحة، وبالبيانات المنظّمة (JSON-LD) لمحركات البحث. التواصل يكون عبر طلبات GitHub العلنية، والبلاغات الأمنية بشكل خاص عبر سياسة الإفصاح. لإضافة بريد إلكتروني اكتبه في `CONTACT.email` وأعد البناء. **فعّل الإبلاغ الخاص بالمستودع:** Settings ← Code security ← Private vulnerability reporting ← Enable.
 
 **النسخة الاحتياطية للتقدّم:** التقدّم محفوظ في المتصفح فقط، لذلك يقدر المتعلّم ينزّل ملف نسخة احتياطية ويسترجعه على أي جهاز (رابط "نسخة احتياطية لتقدّمك" أسفل كل صفحة، وبطاقة التقدّم في الرئيسية). الاسترجاع يفحص الملف ويدمجه مع الموجود بدون ما يحذف شي.
 
@@ -88,7 +92,7 @@ node server/server.js
 
 **Netlify Drop** (أسرع طريقة): افتح app.netlify.com/drop واسحب المجلد كله إلى الصفحة.
 
-> على الاستضافة الثابتة يشتغل الموقع كاملاً، لكن نموذج التواصل يبقى تجريبياً ولا توجد حسابات. الخادم يحتاج استضافة تشغّل Node.js، مثل Render أو Railway (فيها خطط مجانية محدودة). هناك اضبط أمر التشغيل على `npm start` والمتغير `TRUST_PROXY=1`.
+> على الاستضافة الثابتة يشتغل الموقع كاملاً، لكن نموذج التواصل يختفي (تبقى قنوات GitHub) ولا توجد حسابات. الخادم يحتاج استضافة تشغّل Node.js، مثل Render أو Railway (فيها خطط مجانية محدودة). هناك اضبط أمر التشغيل على `npm start` والمتغير `TRUST_PROXY=1`.
 
 ### فحص الجودة (Lighthouse)
 1. افتح الموقع في Google Chrome.
@@ -150,13 +154,15 @@ After editing, rebuild the pages with `node tools/build.js` (or `npm run build`)
 Pages load `assets/icon-font/`, a copy of Bootstrap Icons with only the icons in use (17 KB instead of 130 KB). If a page or script uses a new icon, the build stops and says so: run `python tools/subset-icons.py` (needs `pip install fonttools brotli`), then build again.
 Old one-page links such as `/#academy` still work: they redirect to the new page.
 
+**Author and contact.** The author's name (`AUTHOR`) and the contact channels (`CONTACT`) are set once at the top of `tools/build.js`. The name appears in the founder section of `about.html`, in the byline of every topic and policy page, in the footer, in `<meta name="author">` and in the JSON-LD structured data (Organization, Person, Article). Public questions go to GitHub issues; security reports go privately through `security-policy.html` (enable **Settings → Code security → Private vulnerability reporting** on the repository). Set `CONTACT.email` to add an Email card. On static hosting the contact form is hidden, because nothing could receive it; `server/server.js` turns it on.
+
 Every page is built twice: English in the root (`ctf.html`) and Arabic in `ar/` (`ar/ctf.html`), with the text already in the HTML so search engines index both. Each page links its other version with `hreflang`, and `sitemap.xml` lists both. The language button is a link to the other version and saves the choice; a visitor with an Arabic browser who never chose opens the Arabic pages. `404.html` is a single page translated in the browser, and it uses the site's absolute path (`/cyber-security-mhk/…`, from `SITE_URL`) so it works at any depth; the Node server serves it with `/` instead.
 
 ### Tests
 `npm test` checks the whole site in about a minute, with no npm packages (Node's own test runner):
-- `tests/build.test.js`: the built pages match their sources, and every page in both languages is safe and complete (strict CSP, no inline scripts, links and files exist, lang/dir, language alternates, full translations).
+- `tests/build.test.js`: the built pages match their sources, and every page in both languages is safe and complete (strict CSP, no inline scripts, links and files exist, lang/dir, language alternates, full translations, author and structured data, legal links).
 - `tests/server.test.js`: the server's security headers, private files, CSRF checks, accounts and sessions, progress cleaning and rate limits.
-- `tests/browser.test.js`: the site in headless Chrome: every page without errors, language switching, the boot screen, charts, CTF flags, progress backups and offline mode. It needs Chrome, Edge or Chromium (or `CHROME_PATH`); without one these tests are skipped.
+- `tests/browser.test.js`: the site in headless Chrome: every page without errors, language switching, the boot screen, charts, CTF flags, the contact form with the server, the founder bylines, the policy pages, progress backups and offline mode. It needs Chrome, Edge or Chromium (or `CHROME_PATH`); without one these tests are skipped.
 
 Each run starts its own server with an empty database in the temp folder, so `server/data` is never touched. `npm run test:quick` skips the browser; `npm run check` only checks that the pages were rebuilt.
 GitHub runs the same suite on every upload (`.github/workflows/publish.yml`) and publishes the site only when it passes.
@@ -164,7 +170,8 @@ GitHub runs the same suite on every upload (`.github/workflows/publish.yml`) and
 ### Project structure
 ```
 *.html (root)                        built pages: index, fundamentals, ethical-hacking, academy, glossary,
-                                     security-lab, ctf, quizzes, tools, network-lab, soc, about, 404, offline
+                                     security-lab, ctf, quizzes, tools, network-lab, soc, about, terms,
+                                     security-policy, 404, offline
 ar/*.html                            the same pages in Arabic (built; no 404)
 sw.js, manifest.webmanifest         offline support and the installable app (generated; source: src/sw.js)
 sitemap.xml, robots.txt             search engine files (generated)

@@ -8,6 +8,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Networking for cybersecurity in English and Arabic: the OSI model, IP and MAC addresses, subnetting, TCP/UDP and ports, DNS and HTTPS, firewalls and segmentation, network attacks, Wireshark and Wi-Fi security, plus an interactive network lab.">
+  <meta name="author" content="Mohammed Hamed">
   <meta name="theme-color" content="#06080b">
   <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://mhk-cyber1.github.io/cyber-security-mhk/network-lab.html">
@@ -35,6 +36,7 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="CYBER MHK">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Network Lab","description":"Networking for cybersecurity in English and Arabic: the OSI model, IP and MAC addresses, subnetting, TCP/UDP and ports, DNS and HTTPS, firewalls and segmentation, network attacks, Wireshark and Wi-Fi security, plus an interactive network lab.","inLanguage":"en","url":"https://mhk-cyber1.github.io/cyber-security-mhk/network-lab.html","mainEntityOfPage":"https://mhk-cyber1.github.io/cyber-security-mhk/network-lab.html","image":"https://mhk-cyber1.github.io/cyber-security-mhk/assets/og-image.png","dateModified":"2026-12","author":{"@id":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder"},"publisher":{"@id":"https://mhk-cyber1.github.io/cyber-security-mhk/#organization"}},{"@type":"Organization","@id":"https://mhk-cyber1.github.io/cyber-security-mhk/#organization","name":"CYBER SECURITY MHK","url":"https://mhk-cyber1.github.io/cyber-security-mhk/","logo":"https://mhk-cyber1.github.io/cyber-security-mhk/assets/icons/icon-512.png","founder":{"@id":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder"}},{"@type":"Person","@id":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder","name":"Mohammed Hamed","alternateName":"محمد حامد","url":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder"}]}</script>
 
   <!-- Applies the saved theme and language before the first paint (no flash) -->
   <script src="assets/theme-init.js"></script>
@@ -42,7 +44,7 @@
   <!-- Fonts + icons (self-hosted: the site makes no external requests) -->
   <link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
   <link rel="stylesheet" href="assets/icon-font/icons.css">
-  <link rel="preload" href="assets/icon-font/icons.woff2?v=26fefadb9c" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/icon-font/icons.woff2?v=8d21d1abf0" as="font" type="font/woff2" crossorigin>
 
   <!-- Styles -->
   <link rel="stylesheet" href="style.css">
@@ -194,6 +196,7 @@
             <div><span class="topic-meta-label" data-i18n="topic.level">Level</span><strong data-i18n="topic.beginner">Beginner</strong></div>
             <div><span class="topic-meta-label"><i class="bi bi-clock" aria-hidden="true"></i></span><strong id="topic-read">—</strong></div>
             <div><span class="topic-meta-label" data-i18n="topic.updated">Updated</span><strong dir="ltr">2026-12</strong></div>
+            <div class="topic-meta-author"><span class="author-avatar" aria-hidden="true">MH</span><span class="topic-meta-label" data-i18n="author.label">Author</span><a href="about.html#founder" data-i18n="author.name">Mohammed Hamed</a></div>
           </div>
           <details class="toc" id="toc" open>
             <summary><i class="bi bi-list-nested" aria-hidden="true"></i> <span data-i18n="topic.onPage">On this page</span></summary>
@@ -786,7 +789,6 @@ Broadcast  192.168.10.127   <span class="t-pre-ok">11000000.10101000.00001010.01
             <li><a href="about.html" data-i18n="nav.about">About</a></li>
             <li><a href="about.html#contact" data-i18n="nav.contact">Contact</a></li>
             <li><a href="soc.html#terminal" data-i18n="footer.terminal">Terminal Simulator</a></li>
-            <li><button type="button" class="link-btn" data-open-privacy data-i18n="privacy.link">Privacy Policy</button></li>
             <li><button type="button" class="link-btn" data-open-backup data-i18n="bk.link">Back up your progress</button></li>
           </ul>
         </nav>
@@ -801,7 +803,12 @@ Broadcast  192.168.10.127   <span class="t-pre-ok">11000000.10101000.00001010.01
         </nav>
       </div>
       <div class="footer-bottom">
-        <p>© <span id="year">2026</span> CYBER SECURITY MHK. <span data-i18n="footer.rights">All rights reserved.</span></p>
+        <p class="footer-copy">© <span id="year">2026</span> CYBER SECURITY MHK · <span data-i18n="footer.by">Created by</span> <a href="about.html#founder" class="footer-author" data-i18n="author.name">Mohammed Hamed</a>. <span data-i18n="footer.rights">All rights reserved.</span></p>
+        <nav class="footer-legal" data-i18n-aria="footer.legal" aria-label="Legal">
+          <a href="terms.html" data-i18n="nav.terms">Terms of Use</a>
+          <a href="security-policy.html" data-i18n="nav.secpolicy">Security Policy</a>
+          <button type="button" class="link-btn" data-open-privacy data-i18n="privacy.link">Privacy Policy</button>
+        </nav>
         <p data-i18n="footer.note">Educational content only · Dashboard data is simulated.</p>
         <p class="footer-privacy"><i class="bi bi-shield-lock" aria-hidden="true"></i> <span data-i18n="footer.privacy">No cookies, no tracking, no external requests.</span></p>
       </div>

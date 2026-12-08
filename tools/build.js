@@ -64,6 +64,8 @@ const PAGES = {
   lab: { file: 'network-lab.html', key: 'nav.lab', desc: 'navd.lab', icon: 'bi-diagram-3' },
   soc: { file: 'soc.html', key: 'nav.soc', desc: 'navd.soc', icon: 'bi-speedometer2' },
   about: { file: 'about.html', key: 'nav.about', icon: 'bi-people' },
+  terms: { file: 'terms.html', key: 'nav.terms', icon: 'bi-file-earmark-text' },
+  secpolicy: { file: 'security-policy.html', key: 'nav.secpolicy', icon: 'bi-shield-exclamation' },
   notfound: { file: '404.html', key: 'nf.title', icon: 'bi-signpost-split' },
   offline: { file: 'offline.html', key: 'off.title', icon: 'bi-wifi-off' }
 };
@@ -89,7 +91,9 @@ const PAGE_META = {
   tools: { title: 'tools.title', sub: 'tools.sub', h1: 'tools-title', topic: true, desc: 'Security tools explained in English and Arabic: tool families, building a safe practice lab, Kali Linux, Nmap, tcpdump and Wireshark, Burp Suite and ZAP, scanners, Hashcat, defensive tools, verifying downloads and the XZ Utils backdoor, plus a searchable tool library.', descAr: 'أدوات الأمن السيبراني بالعربي: عائلات الأدوات، وبناء مختبر تدريب آمن، وKali Linux وNmap وtcpdump وWireshark وBurp Suite وZAP، والماسحات وHashcat والأدوات الدفاعية، والتحقق من التنزيلات، مع مكتبة أدوات قابلة للبحث.' },
   lab: { title: 'lab.title', sub: 'lab.sub', h1: 'lab-title', topic: true, desc: 'Networking for cybersecurity in English and Arabic: the OSI model, IP and MAC addresses, subnetting, TCP/UDP and ports, DNS and HTTPS, firewalls and segmentation, network attacks, Wireshark and Wi-Fi security, plus an interactive network lab.', descAr: 'الشبكات للأمن السيبراني بالعربي: نموذج OSI، وعناوين IP وMAC، وتقسيم الشبكات، وTCP وUDP والمنافذ، وDNS وHTTPS، والجدران النارية، وهجمات الشبكات، وWireshark وأمن الواي فاي، مع مختبر شبكات تفاعلي.' },
   soc: { title: 'soc.title', sub: 'soc.sub', h1: 'dash-title', topic: true, desc: 'Security operations explained in English and Arabic: SOC roles, log sources and Windows event IDs, SIEM, EDR and SOAR, detection rules and Sigma, alert triage, incident response, a log investigation and the Target case, plus a simulated SOC dashboard.', descAr: 'العمليات الأمنية بالعربي: أدوار مركز SOC، ومصادر السجلات وأحداث ويندوز، وSIEM وEDR وSOAR، وقواعد الكشف وSigma، وفرز التنبيهات، والاستجابة للحوادث، مع لوحة SOC محاكاة.' },
-  about: { title: 'about.title', sub: 'footer.desc', h1: 'about-title', desc: 'About CYBER SECURITY MHK: mission and values, how the content is built, frequently asked questions and how to get in touch.', descAr: 'عن CYBER SECURITY MHK: الرسالة والقيم، وكيف نبني المحتوى، والأسئلة الشائعة، وطريقة التواصل معنا.' },
+  about: { title: 'about.title', sub: 'footer.desc', h1: 'about-title', aboutPage: true, desc: 'About CYBER SECURITY MHK: mission and values, how the content is built, frequently asked questions and how to get in touch.', descAr: 'عن CYBER SECURITY MHK: الرسالة والقيم، وكيف نبني المحتوى، والأسئلة الشائعة، وطريقة التواصل معنا.' },
+  terms: { title: 'terms.title', sub: 'terms.sub', h1: 'terms-title', topic: true, legal: true, kicker: 'footer.legal', desc: 'Terms of use for CYBER SECURITY MHK: educational purpose, ethical and legal use of what you learn, accounts and progress, certificates, content ownership, external links and changes.', descAr: 'شروط استخدام CYBER SECURITY MHK: الغرض التعليمي، والاستخدام الأخلاقي والقانوني لما تتعلّمه، والحسابات والتقدّم، والشهادات، وملكية المحتوى، والروابط الخارجية، والتعديلات.' },
+  secpolicy: { title: 'sp.title', sub: 'sp.sub', h1: 'sp-title', topic: true, legal: true, kicker: 'footer.legal', desc: 'How to report a security vulnerability in CYBER SECURITY MHK privately: scope, what to include, what happens next, safe harbour for good-faith research and public disclosure.', descAr: 'كيف تُبلغ بشكل خاص عن ثغرة أمنية في CYBER SECURITY MHK: النطاق، وما يجب أن يتضمّنه البلاغ، وما يحدث بعده، والحماية للبحث بحسن نية، والإفصاح العلني.' },
   notfound: { notFound: true, noindex: true, runtimeLang: true, desc: 'Page not found.', descAr: 'الصفحة غير موجودة.' },
   offline: { notFound: true, noindex: true, desc: 'You are offline. Pages you have already opened still work without a connection.', descAr: 'أنت غير متصل بالإنترنت. الصفحات التي فتحتها سابقاً تعمل بدون اتصال.' }
 };
@@ -109,6 +113,18 @@ const SHARE_ALT = {
   en: 'CYBER SECURITY MHK — Secure the Digital World. A free bilingual cybersecurity academy.',
   ar: 'CYBER SECURITY MHK — أمّن العالم الرقمي. منصة مجانية لتعلّم الأمن السيبراني بالعربي والإنجليزي.'
 };
+/* The person who writes and answers for the content (about page, bylines, footer, structured data). */
+const AUTHOR = { en: 'Mohammed Hamed', ar: 'محمد حامد' };
+const AUTHOR_MONOGRAM = 'MH';
+/* Public contact channels, shown on about.html#contact. Empty values are left out.
+   On static hosting there is no form (nothing could receive it); server/server.js turns the form on. */
+const REPO_URL = 'https://github.com/mhk-cyber1/cyber-security-mhk';
+const CONTACT = {
+  issues: REPO_URL + '/issues/new',                         // public questions and suggestions
+  securityReport: REPO_URL + '/security/advisories/new',    // private vulnerability report (GitHub)
+  email: ''                                                 // e.g. 'name@example.com': adds an Email card
+};
+
 /* English pages live in the root, Arabic pages in ar/ (same file names). */
 const LANGS = ['en', 'ar'];
 const PREFIX = { en: '', ar: 'ar/' };
@@ -119,17 +135,29 @@ const bothLangs = id => !PAGE_META[id].runtimeLang;            // 404.html exist
 /* Link from this page to the same page in the other language (relative, so it works on any host). */
 const altHref = id => (LANG === 'ar' ? '../' : 'ar/') + PAGES[id].file;
 
-/* Structured data for search engines (home page only). A data block, not a script: the CSP does not apply to it. */
-const WEBSITE_LD = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: APP_NAME,
-  url: SITE_URL,
-  inLanguage: ['en', 'ar'],
-  description: PAGE_META.home.desc
-};
+/* Structured data for search engines (schema.org JSON-LD): who publishes the site and who writes it.
+   A data block, not a script: the CSP does not apply to it. */
+const ORG_ID = SITE_URL + '#organization';
+const PERSON_ID = SITE_URL + 'about.html#founder';
+function structuredData(id, updated) {
+  const m = PAGE_META[id];
+  const url = pageUrl(id);
+  const desc = LANG === 'ar' ? m.descAr : m.desc;
+  let main = null;
+  const by = { author: { '@id': PERSON_ID }, publisher: { '@id': ORG_ID } };
+  if (m.home) main = { '@type': 'WebSite', '@id': url + '#website', name: APP_NAME, url, inLanguage: LANG, description: desc, publisher: { '@id': ORG_ID } };
+  else if (m.aboutPage) main = { '@type': 'AboutPage', url, name: tr(m.title), inLanguage: LANG, description: desc, about: { '@id': ORG_ID } };
+  else if (m.legal) main = { '@type': 'WebPage', url, name: tr(m.title), inLanguage: LANG, description: desc, dateModified: updated, ...by };
+  else if (m.topic) main = { '@type': 'Article', headline: tr(m.title), description: desc, inLanguage: LANG, url, mainEntityOfPage: url, image: SITE_URL + SHARE_IMAGE, dateModified: updated, ...by };
+  if (!main) return '';
+  if ((m.topic || m.legal) && !updated) throw new Error(`${PAGES[id].file}: no "Updated" date in its topic-meta`);
+  const org = { '@type': 'Organization', '@id': ORG_ID, name: APP_NAME, url: SITE_URL, logo: SITE_URL + 'assets/icons/icon-512.png', founder: { '@id': PERSON_ID } };
+  const person = { '@type': 'Person', '@id': PERSON_ID, name: AUTHOR[LANG], alternateName: AUTHOR[OTHER()], url: SITE_URL + PREFIX[LANG] + 'about.html#founder' };
+  const data = { '@context': 'https://schema.org', '@graph': [main, org, person] };
+  return `  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
+}
 
-function head(id) {
+function head(id, updated) {
   const p = PAGES[id];
   const m = PAGE_META[id];
   const title = m.home ? tr('meta.title') : `${tr(p.key)} — CYBER SECURITY MHK`;
@@ -158,6 +186,7 @@ function head(id) {
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${esc(desc)}">
+  <meta name="author" content="${esc(AUTHOR[LANG])}">
   <meta name="theme-color" content="#06080b">
   <meta name="color-scheme" content="dark light">
 ${indexed(id) ? `  <link rel="canonical" href="${pageUrl(id)}">` : '  <meta name="robots" content="noindex">'}
@@ -181,7 +210,7 @@ ${indexed(id) ? `  <meta property="og:url" content="${pageUrl(id)}">\n` : ''}  <
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="${APP_SHORT}">
-${m.home && LANG === 'en' ? `  <script type="application/ld+json">${JSON.stringify(WEBSITE_LD).replace(/</g, '\\u003c')}</script>\n` : ''}
+${structuredData(id, updated)}
   <!-- Applies the saved theme and language before the first paint (no flash) -->
   <script src="assets/theme-init.js"></script>
 
@@ -318,7 +347,7 @@ function pageHero(id) {
         <div class="page-hero-main">
           <span class="page-hero-icon" aria-hidden="true"><i class="bi ${p.icon}"></i></span>
           <div class="page-hero-text">
-            <span class="section-kicker">${g ? i18n(g.key) : i18n('nav.about')}</span>
+            <span class="section-kicker">${i18n(g ? g.key : m.kicker || 'nav.about')}</span>
             <h1 class="section-title page-title" id="${m.h1}" data-i18n="${m.title}">${esc(tr(m.title))}</h1>
             <p class="section-sub" data-i18n="${m.sub}">${esc(tr(m.sub))}</p>
           </div>
@@ -363,7 +392,6 @@ function footer() {
             ${a('about')}
             <li><a href="about.html#contact" data-i18n="nav.contact">${esc(tr('nav.contact'))}</a></li>
             <li><a href="soc.html#terminal" data-i18n="footer.terminal">${esc(tr('footer.terminal'))}</a></li>
-            <li><button type="button" class="link-btn" data-open-privacy data-i18n="privacy.link">${esc(tr('privacy.link'))}</button></li>
             <li><button type="button" class="link-btn" data-open-backup data-i18n="bk.link">${esc(tr('bk.link'))}</button></li>
           </ul>
         </nav>
@@ -378,7 +406,12 @@ function footer() {
         </nav>
       </div>
       <div class="footer-bottom">
-        <p>© <span id="year">2026</span> CYBER SECURITY MHK. <span data-i18n="footer.rights">${esc(tr('footer.rights'))}</span></p>
+        <p class="footer-copy">© <span id="year">2026</span> CYBER SECURITY MHK · <span data-i18n="footer.by">${esc(tr('footer.by'))}</span> <a href="about.html#founder" class="footer-author" data-i18n="author.name">${esc(tr('author.name'))}</a>. <span data-i18n="footer.rights">${esc(tr('footer.rights'))}</span></p>
+        <nav class="footer-legal" data-i18n-aria="footer.legal" aria-label="${esc(tr('footer.legal'))}">
+          <a href="${PAGES.terms.file}" data-i18n="nav.terms">${esc(tr('nav.terms'))}</a>
+          <a href="${PAGES.secpolicy.file}" data-i18n="nav.secpolicy">${esc(tr('nav.secpolicy'))}</a>
+          <button type="button" class="link-btn" data-open-privacy data-i18n="privacy.link">${esc(tr('privacy.link'))}</button>
+        </nav>
         <p data-i18n="footer.note">${esc(tr('footer.note'))}</p>
         <p class="footer-privacy"><i class="bi bi-shield-lock" aria-hidden="true"></i> <span data-i18n="footer.privacy">${esc(tr('footer.privacy'))}</span></p>
       </div>
@@ -440,6 +473,37 @@ function hub() {
               }).join('\n              ')}
             </div>
           </div>`).join('\n');
+}
+
+/* ---------- about.html#contact: the real ways to reach the author (from CONTACT) ---------- */
+function contactChannels() {
+  const out = (href, label) => `<a href="${href}" class="btn btn-sm channel-btn" target="_blank" rel="noopener noreferrer">${label}<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>`;
+  const card = (tone, icon, badge, title, text, action) => `
+            <article class="card channel-card tone-${tone}">
+              <div class="channel-head">
+                <span class="card-icon"><i class="bi ${icon}" aria-hidden="true"></i></span>
+                <span class="channel-badge is-${badge}"><i class="bi ${badge === 'private' ? 'bi-lock' : 'bi-globe'}" aria-hidden="true"></i>${i18n('ch.' + badge)}</span>
+              </div>
+              ${i18n(title, 'h3', 'class="card-title"')}
+              ${i18n(text, 'p', 'class="card-text"')}
+              ${action}
+            </article>`;
+  const cards = [
+    card('blue', 'bi-github', 'public', 'ch.ghT', 'ch.gh', out(CONTACT.issues, i18n('ch.ghBtn'))),
+    card('green', 'bi-bug', 'private', 'ch.secT', 'ch.sec', `<a href="${PAGES.secpolicy.file}" class="btn btn-sm channel-btn">${i18n('ch.secBtn')}<i class="bi bi-arrow-right" aria-hidden="true"></i></a>`)
+  ];
+  if (CONTACT.email) {
+    cards.push(card('amber', 'bi-envelope', 'private', 'ch.mailT', 'ch.mail', `<a href="mailto:${esc(CONTACT.email)}" class="btn btn-sm channel-btn" dir="ltr">${esc(CONTACT.email)}</a>`));
+  }
+  return cards.join('');
+}
+
+/* Topic and policy pages: a byline under Level / reading time / Updated, linking to the founder section. */
+function addByline(html, file) {
+  const updated = /(<div><span class="topic-meta-label" data-i18n="topic\.updated">[^<]*<\/span><strong dir="ltr">[^<]+<\/strong><\/div>)/;
+  if (!updated.test(html)) throw new Error(`${file}: topic-meta has no "Updated" cell`);
+  return html.replace(updated, `$1
+            <div class="topic-meta-author"><span class="author-avatar" aria-hidden="true">${AUTHOR_MONOGRAM}</span><span class="topic-meta-label" data-i18n="author.label">${esc(tr('author.label'))}</span><a href="about.html#founder" data-i18n="author.name">${esc(tr('author.name'))}</a></div>`);
 }
 
 /* ---------- language helpers for the finished HTML ---------- */
@@ -539,9 +603,13 @@ function build() {
     const out = PREFIX[lang] + p.file;
     const srcName = id === 'home' ? 'index.html' : p.file;
     let content = fs.readFileSync(path.join(SRC, srcName), 'utf8');
-    content = keepLanguage(content.replace('<!-- @hub -->', hub()), lang, srcName).trimEnd();
+    content = content.replace('<!-- @hub -->', hub()).replace('<!-- @contact -->', contactChannels())
+      .replaceAll('@@REPORT_URL@@', CONTACT.securityReport).replaceAll('@@ISSUES_URL@@', CONTACT.issues);
+    content = keepLanguage(content, lang, srcName).trimEnd();
+    if (m.topic) content = addByline(content, srcName);
+    const updated = (content.match(/data-i18n="topic\.updated">[^<]*<\/span><strong dir="ltr">([^<]+)</) || [])[1];
 
-    const html = `${head(id)}
+    const html = `${head(id, updated)}
 
 <body${m.home ? ' class="is-loading"' : ''}>
   <a href="#main" class="skip-link" data-i18n="ui.skip">${esc(tr('ui.skip'))}</a>

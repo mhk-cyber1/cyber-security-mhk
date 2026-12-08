@@ -1244,3 +1244,201 @@ html[data-theme='light'] .nf-term { color: var(--green); }
   .t-deep { border: 0; }
   .t-deep-body { display: block; }
 }
+
+/* =========================================================
+   AUTHOR, CONTACT CHANNELS AND POLICY PAGES
+   ========================================================= */
+
+/* ---------- about.html#founder ---------- */
+.founder-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) 2fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  max-width: 980px;
+  margin-inline: auto;
+  padding: clamp(26px, 4vw, 42px);
+  border-color: var(--border-strong);
+  background:
+    radial-gradient(520px circle at 0% 0%, rgba(0, 255, 156, 0.08), transparent 60%),
+    radial-gradient(420px circle at 100% 100%, rgba(0, 179, 255, 0.07), transparent 60%),
+    linear-gradient(165deg, rgba(16, 24, 31, 0.92), rgba(8, 12, 16, 0.92));
+}
+.founder-id { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.founder-avatar {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  margin-bottom: 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  isolation: isolate;
+}
+/* a rotating neon ring around the monogram */
+.founder-avatar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--green), var(--blue), transparent 55%, var(--green));
+  animation: spin 7s linear infinite;
+}
+.founder-avatar::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #10251c, #05080b 70%);
+}
+.founder-avatar span {
+  font-family: 'Orbitron', var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(135deg, var(--green), var(--blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 12px rgba(0, 255, 156, 0.35));
+}
+.founder-cmd { margin: 0; font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+.founder-cmd span { color: var(--green); }
+.founder-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--text), var(--green));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[dir='rtl'] .founder-name { font-family: 'Cairo', var(--font-body); font-size: clamp(1.6rem, 3vw, 2.05rem); letter-spacing: 0; }
+.founder-role { margin: 0; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
+[dir='rtl'] .founder-role { font-family: var(--font-body); font-size: 0.92rem; letter-spacing: 0; }
+.founder-bio { margin: 0 0 20px; font-size: 1.02rem; line-height: 1.85; color: var(--text-dim); }
+.founder-facts { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.founder-facts li { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--inset-bg); font-size: 0.86rem; color: var(--text-dim); }
+.founder-facts i { color: var(--green); font-size: 1.05rem; line-height: 1.4; }
+.founder-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 900px) {
+  .founder-card { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .founder-facts { grid-template-columns: minmax(0, 1fr); text-align: start; }
+  .founder-actions { justify-content: center; }
+}
+
+/* ---------- about.html#contact: channel cards ---------- */
+.contact-main { display: grid; gap: 20px; align-content: start; }
+.channel-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; }
+.channel-card { --tone: var(--green); display: flex; flex-direction: column; padding: 24px; border-top: 3px solid var(--tone); }
+.channel-card.tone-blue { --tone: var(--blue); }
+.channel-card.tone-amber { --tone: var(--amber); }
+.channel-card .card-icon { margin: 0; color: var(--tone); }
+.channel-card .card-title { margin: 16px 0 8px; }
+.channel-card .card-text { flex: 1; margin: 0 0 18px; font-size: 0.9rem; }
+.channel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.channel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[dir='rtl'] .channel-badge { font-family: var(--font-body); letter-spacing: 0; }
+.channel-badge.is-public { color: var(--blue); }
+.channel-badge.is-private { color: var(--green); }
+.channel-btn {
+  align-self: flex-start;
+  gap: 8px;
+  color: var(--tone);
+  border-color: color-mix(in srgb, var(--tone) 50%, transparent);
+  background: color-mix(in srgb, var(--tone) 8%, transparent);
+}
+.channel-btn:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--tone) 14%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--tone) 25%, transparent); }
+.channel-btn .bi-box-arrow-up-right { font-size: 0.75em; }
+[dir='rtl'] .channel-btn .bi-arrow-right { transform: scaleX(-1); }
+.contact-card .block-title { margin-bottom: 18px; }
+
+/* contact: tips under the channels */
+.contact-tips .block-title { margin-bottom: 16px; }
+.tips-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.tips-list li { display: flex; align-items: flex-start; gap: 12px; }
+.tips-list p { margin: 0; font-size: 0.9rem; color: var(--text-dim); }
+.tips-n {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--green);
+  background: rgba(0, 255, 156, 0.06);
+}
+
+/* ---------- byline in the topic meta box ---------- */
+.topic-meta > .topic-meta-author {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.author-avatar {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: 'Orbitron', var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #02130b;
+  background: linear-gradient(135deg, var(--green), var(--blue));
+}
+.topic-meta-author a { font-size: 0.86rem; font-weight: 700; color: var(--green); }
+.topic-meta-author a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- footer: byline + legal links ---------- */
+.footer-copy a.footer-author { color: var(--green); font-weight: 600; }
+.footer-copy a.footer-author:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.footer-legal a, .footer-legal .link-btn { font-size: 0.8rem; color: var(--text-dim); transition: color 0.25s; }
+.footer-legal a:hover, .footer-legal .link-btn:hover { color: var(--green); padding: 0; }
+
+/* ---------- policy pages ---------- */
+.report-cta .report-cta-actions { margin-top: 14px !important; }
+.report-cta .btn { gap: 8px; }
+.report-cta .btn .bi-box-arrow-up-right { font-size: 0.75em; }
+.scope-cards h3 { display: flex; align-items: center; gap: 8px; color: var(--tone); }
+.scope-cards .t-list { margin-top: 6px; }
+.t-sec .link-btn.text-link { font-size: inherit; padding: 0; vertical-align: baseline; }
+.t-sec .link-btn.text-link:hover { padding: 0; }
+
+html[data-theme='light'] .founder-avatar::after { background: radial-gradient(circle at 30% 25%, #ffffff, #e5ece9 75%); }
+html[data-theme='light'] .founder-avatar span { filter: none; }
+html[data-theme='light'] .founder-card {
+  background:
+    radial-gradient(520px circle at 0% 0%, rgba(0, 122, 77, 0.07), transparent 60%),
+    radial-gradient(420px circle at 100% 100%, rgba(0, 102, 173, 0.06), transparent 60%),
+    var(--card-bg);
+  box-shadow: var(--card-shadow);
+}
+html[data-theme='light'] :where(.founder-facts li) { background: var(--inset-bg); }
+html[data-theme='light'] .author-avatar { color: #ffffff; }
