@@ -1,0 +1,77 @@
+# =========================================================
+# CYBER SECURITY MHK — test, then publish
+# ---------------------------------------------------------
+# On every upload to main, GitHub runs all the tests (npm test:
+# built pages, the server, and the site in headless Chrome).
+# The site is published to GitHub Pages ONLY if every test
+# passes; otherwise the last good version stays online and the
+# failed run (Actions tab) shows which test broke.
+#
+# One-time setup: Settings → Pages → Build and deployment →
+# Source: "GitHub Actions".
+#
+# Only the public site is published: server/, src/, tools/,
+# tests/, README.md and package.json stay in the repository.
+# =========================================================
+name: Test and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+
+# One publish at a time; a newer upload waits for the current one
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Run the tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Run all tests (npm test)
+        run: npm test
+
+      - name: Collect the public site files
+        run: |
+          rsync -a ./ _site/ \
+            --exclude '.git*' --exclude '/_site' \
+            --exclude '/server' --exclude '/src' --exclude '/tools' --exclude '/tests' \
+            --exclude '/node_modules' --exclude '/README.md' --exclude '/package.json' --exclude '/*.zip'
+          echo "Publishing $(find _site -type f | wc -l) files"
+
+      - name: Package the site for GitHub Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site/
+
+  publish:
+    name: Publish to GitHub Pages
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5
