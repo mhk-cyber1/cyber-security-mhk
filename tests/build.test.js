@@ -6,6 +6,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { execFileSync } = require('node:child_process');
@@ -179,6 +180,17 @@ test('the small icon font has every icon the site uses', () => {
   assert.deepEqual([...used].filter(n => !have.has(n)), [], 'run: python tools/subset-icons.py');
   assert.match(css, /src:url\("icons\.woff2\?v=[0-9a-f]+"\)/);
   assert.ok(!pages.some(p => html[p].includes('bootstrap-icons.min.css')), 'no page loads the full 130 KB icon font');
+});
+
+test('nothing stray in the main folder (a file uploaded to the wrong folder)', () => {
+  const allowed = new Set([
+    'ar', 'assets', 'server', 'src', 'tools', 'tests', '.github', '.git', 'node_modules', '_site',
+    'style.css', 'script.js', 'sw.js', 'manifest.webmanifest', 'sitemap.xml', 'robots.txt',
+    'README.md', 'package.json', 'package-lock.json', '.nojekyll', '.gitignore',
+    'desktop.ini', 'Thumbs.db', '.DS_Store'                       // added by Windows / macOS on your own computer
+  ]);
+  const stray = fs.readdirSync(ROOT).filter(f => !allowed.has(f) && !f.endsWith('.html') && !f.endsWith('.zip'));
+  assert.deepEqual(stray, [], 'these files belong inside a folder (for example tests/): delete them from the main folder and upload them into the right one');
 });
 
 test('the site needs nothing from the folders that are not published (server, src, tools, tests)', () => {
