@@ -86,7 +86,7 @@ const PAGE_META = {
   academy: { title: 'academy.title', sub: 'academy.sub', h1: 'academy-title', academy: true, desc: 'Eight bilingual cybersecurity courses with 54 lessons and three learning paths (Foundations, Blue Team SOC analyst, Red Team penetration tester), with progress tracking, quizzes and certificates.', descAr: 'ثماني دورات في الأمن السيبراني بالعربي والإنجليزي فيها 54 درساً وثلاثة مسارات تعلّم (الأساسيات، ومحلل SOC في الفريق الأزرق، ومختبر الاختراق في الفريق الأحمر)، مع متابعة التقدّم والاختبارات والشهادات.' },
   glossary: { title: 'gl.title', sub: 'gl.sub', h1: 'glossary-title', desc: 'A bilingual cybersecurity glossary: 136 terms in English and Arabic across eight categories, explained simply and linked to the lessons that cover them.', descAr: 'قاموس الأمن السيبراني بالعربي والإنجليزي: 136 مصطلحاً في ثمانية تصنيفات، مشروحة ببساطة ومربوطة بالدروس التي تشرحها.' },
   seclab: { title: 'seclab.title', sub: 'seclab.sub', h1: 'seclab-title', topic: true, desc: 'Passwords, MFA, cryptography and phishing explained in English and Arabic, with hands-on tools: a password strength checker and generator, a crypto lab (Caesar, Base64, Hex, SHA-256) and a phishing detection game.', descAr: 'كلمات المرور والتحقق المتعدد العوامل والتشفير والتصيّد بالعربي، مع أدوات عملية: فاحص ومولّد كلمات مرور، ومختبر تشفير (قيصر، Base64، Hex، SHA-256)، ولعبة لكشف رسائل التصيّد.' },
-  ctf: { title: 'ctfp.title', sub: 'ctfp.sub', h1: 'ctf-page-title', topic: true, desc: 'Capture the Flag explained in English and Arabic: CTF formats and categories, a solving method, recognising encodings, file signatures and hashes, web, forensics and crypto basics, rules, where to practise and the DARPA Cyber Grand Challenge, plus six browser challenges.', descAr: 'تحديات التقاط العلم (CTF) بالعربي: أنواع المسابقات وأقسامها، وطريقة الحل، والتعرّف على الترميزات وتواقيع الملفات والبصمات، وأساسيات الويب والتحليل الجنائي والتشفير، وأين تتدرّب، مع ستة تحديات داخل المتصفح.' },
+  ctf: { title: 'ctfp.title', sub: 'ctfp.sub', h1: 'ctf-page-title', topic: true, desc: 'Capture the Flag explained in English and Arabic: CTF formats and categories, a solving method, recognising encodings, file signatures and hashes, web, forensics and crypto basics, rules, where to practise and the DARPA Cyber Grand Challenge, plus 18 browser challenges in three levels, each with a walkthrough.', descAr: 'تحديات التقاط العلم (CTF) بالعربي: أنواع المسابقات وأقسامها، وطريقة الحل، والتعرّف على الترميزات وتواقيع الملفات والبصمات، وأساسيات الويب والتحليل الجنائي والتشفير، وأين تتدرّب، مع 18 تحدياً داخل المتصفح بثلاثة مستويات، ولكل تحدٍّ طريقة حل.' },
   quizzes: { title: 'qz.title', sub: 'qz.sub', academy: true, h1: 'quizzes-title', desc: 'Cybersecurity quizzes in English and Arabic: 80 questions across eight courses, a final exam, a review of your mistakes and downloadable certificates of completion.', descAr: 'اختبارات الأمن السيبراني بالعربي والإنجليزي: 80 سؤالاً في ثماني دورات، واختبار شامل، ومراجعة لأخطائك، وشهادات إتمام قابلة للتنزيل.' },
   tools: { title: 'tools.title', sub: 'tools.sub', h1: 'tools-title', topic: true, desc: 'Security tools explained in English and Arabic: tool families, building a safe practice lab, Kali Linux, Nmap, tcpdump and Wireshark, Burp Suite and ZAP, scanners, Hashcat, defensive tools, verifying downloads and the XZ Utils backdoor, plus a searchable tool library.', descAr: 'أدوات الأمن السيبراني بالعربي: عائلات الأدوات، وبناء مختبر تدريب آمن، وKali Linux وNmap وtcpdump وWireshark وBurp Suite وZAP، والماسحات وHashcat والأدوات الدفاعية، والتحقق من التنزيلات، مع مكتبة أدوات قابلة للبحث.' },
   lab: { title: 'lab.title', sub: 'lab.sub', h1: 'lab-title', topic: true, desc: 'Networking for cybersecurity in English and Arabic: the OSI model, IP and MAC addresses, subnetting, TCP/UDP and ports, DNS and HTTPS, firewalls and segmentation, network attacks, Wireshark and Wi-Fi security, plus an interactive network lab.', descAr: 'الشبكات للأمن السيبراني بالعربي: نموذج OSI، وعناوين IP وMAC، وتقسيم الشبكات، وTCP وUDP والمنافذ، وDNS وHTTPS، والجدران النارية، وهجمات الشبكات، وWireshark وأمن الواي فاي، مع مختبر شبكات تفاعلي.' },
@@ -123,6 +123,79 @@ const CONTACT = {
   issues: REPO_URL + '/issues/new',                         // public questions and suggestions
   securityReport: REPO_URL + '/security/advisories/new',    // private vulnerability report (GitHub)
   email: ''                                                 // e.g. 'name@example.com': adds an Email card
+};
+
+/* "Where this topic fits": the exam domains and framework items each topic page covers.
+   Checked against the official lists in December 2026: CompTIA Security+ V8 (SY0-801, launched
+   2026-11-17), OWASP Top 10:2025, MITRE ATT&CK techniques and the NIST Cybersecurity Framework 2.0. */
+const FRAMEWORKS = {
+  secplus: {
+    name: 'CompTIA Security+ SY0-801', url: 'https://www.comptia.org/en-us/certifications/security/v8/',
+    items: {
+      concepts: { en: 'General Security Concepts', ar: 'مفاهيم الأمن العامة' },
+      threats: { en: 'Threats, Vulnerabilities, and Attacks', ar: 'التهديدات والثغرات والهجمات' },
+      architecture: { en: 'Security Architecture', ar: 'معمارية الأمن' },
+      operations: { en: 'Security Operations', ar: 'العمليات الأمنية' },
+      program: { en: 'Security Program Management and Oversight', ar: 'إدارة برنامج الأمن والإشراف عليه' }
+    }
+  },
+  owasp: {
+    name: 'OWASP Top 10:2025', url: 'https://top10.owasp.org/2025/',
+    link: code => `https://top10.owasp.org/2025/${OWASP_PATHS[code]}/`,
+    items: {
+      A03: { en: 'Software Supply Chain Failures', ar: 'إخفاقات سلسلة توريد البرمجيات' },
+      A04: { en: 'Cryptographic Failures', ar: 'إخفاقات التشفير' },
+      A05: { en: 'Injection', ar: 'الحقن' },
+      A07: { en: 'Authentication Failures', ar: 'إخفاقات المصادقة' },
+      A09: { en: 'Security Logging and Alerting Failures', ar: 'إخفاقات التسجيل والتنبيه الأمني' }
+    }
+  },
+  attack: {
+    name: 'MITRE ATT&CK', url: 'https://attack.mitre.org/',
+    link: code => `https://attack.mitre.org/techniques/${code.replace('.', '/')}/`,
+    items: {
+      T1036: { en: 'Masquerading', ar: 'التنكّر' },
+      T1040: { en: 'Network Sniffing', ar: 'التنصت على الشبكة' },
+      T1046: { en: 'Network Service Discovery', ar: 'اكتشاف خدمات الشبكة' },
+      T1078: { en: 'Valid Accounts', ar: 'الحسابات الصالحة' },
+      T1110: { en: 'Brute Force', ar: 'هجوم التخمين' },
+      T1140: { en: 'Deobfuscate/Decode Files or Information', ar: 'فك ترميز الملفات أو المعلومات' },
+      T1190: { en: 'Exploit Public-Facing Application', ar: 'استغلال تطبيق مكشوف على الإنترنت' },
+      'T1195.002': { en: 'Compromise Software Supply Chain', ar: 'اختراق سلسلة توريد البرمجيات' },
+      T1498: { en: 'Network Denial of Service', ar: 'حجب الخدمة عبر الشبكة' },
+      'T1557.002': { en: 'ARP Cache Poisoning', ar: 'تسميم ذاكرة ARP' },
+      T1566: { en: 'Phishing', ar: 'التصيّد الاحتيالي' },
+      T1593: { en: 'Search Open Websites/Domains', ar: 'البحث في المواقع والنطاقات العامة' },
+      T1595: { en: 'Active Scanning', ar: 'المسح النشط' }
+    }
+  },
+  csf: {
+    name: 'NIST CSF 2.0', url: 'https://www.nist.gov/cyberframework',
+    items: {
+      govern: { en: 'Govern', ar: 'الحوكمة' },
+      identify: { en: 'Identify', ar: 'التعرّف' },
+      protect: { en: 'Protect', ar: 'الحماية' },
+      detect: { en: 'Detect', ar: 'الكشف' },
+      respond: { en: 'Respond', ar: 'الاستجابة' },
+      recover: { en: 'Recover', ar: 'التعافي' }
+    }
+  }
+};
+const OWASP_PATHS = {
+  A03: 'A03_2025-Software_Supply_Chain_Failures', A04: 'A04_2025-Cryptographic_Failures', A05: 'A05_2025-Injection',
+  A07: 'A07_2025-Authentication_Failures', A09: 'A09_2025-Security_Logging_and_Alerting_Failures'
+};
+const TOPIC_MAP = {
+  'fundamentals.html': {
+    secplus: ['concepts', 'threats', 'program'], attack: ['T1566', 'T1190'],
+    csf: ['govern', 'identify', 'protect', 'detect', 'respond', 'recover']
+  },
+  'ethical-hacking.html': { secplus: ['threats', 'program'], owasp: ['A05'], attack: ['T1593', 'T1595', 'T1190'], csf: ['identify'] },
+  'security-lab.html': { secplus: ['concepts', 'operations', 'program'], owasp: ['A04', 'A07'], attack: ['T1110', 'T1566'], csf: ['protect'] },
+  'tools.html': { secplus: ['operations', 'threats'], owasp: ['A03'], attack: ['T1046', 'T1040', 'T1195.002'], csf: ['identify', 'detect'] },
+  'network-lab.html': { secplus: ['architecture', 'threats'], attack: ['T1557.002', 'T1498', 'T1040'], csf: ['protect', 'detect'] },
+  'soc.html': { secplus: ['operations', 'threats'], owasp: ['A09'], attack: ['T1110', 'T1566', 'T1078'], csf: ['detect', 'respond', 'recover'] },
+  'ctf.html': { secplus: ['concepts', 'threats'], attack: ['T1140', 'T1036'] }
 };
 
 /* English pages live in the root, Arabic pages in ar/ (same file names). */
@@ -506,6 +579,67 @@ function addByline(html, file) {
             <div class="topic-meta-author"><span class="author-avatar" aria-hidden="true">${AUTHOR_MONOGRAM}</span><span class="topic-meta-label" data-i18n="author.label">${esc(tr('author.label'))}</span><a href="about.html#founder" data-i18n="author.name">${esc(tr('author.name'))}</a></div>`);
 }
 
+/* Topic pages: a "Where this topic fits" box after the learning goals (from TOPIC_MAP). */
+function addFrameworks(html, file) {
+  const map = TOPIC_MAP[file];
+  if (!map) return html;
+  const ext = (href, inner, cls = '') => `<a href="${href}"${cls ? ` class="${cls}"` : ''} target="_blank" rel="noopener noreferrer">${inner}</a>`;
+  const rows = ['secplus', 'owasp', 'attack', 'csf'].filter(k => map[k]).map(k => {
+    const fw = FRAMEWORKS[k];
+    const chips = map[k].map(code => {
+      const item = fw.items[code];
+      if (!item) throw new Error(`${file}: unknown ${k} item ${code}`);
+      const label = esc(item[LANG]);
+      return fw.link
+        ? ext(fw.link(code), `<b dir="ltr">${code}</b> ${label}`, 't-chip')
+        : `<span class="t-chip">${label}</span>`;
+    }).join('');
+    return `
+                <div class="t-map-row"><dt>${ext(fw.url, esc(fw.name))}</dt><dd>${chips}</dd></div>`;
+  }).join('');
+  const box = `
+            <div class="t-map">
+              <h3><i class="bi bi-diagram-3" aria-hidden="true"></i> ${i18n('map.title')}</h3>
+              ${i18n('map.sub', 'p', 'class="t-map-sub"')}
+              <dl class="t-map-list">${rows}
+              </dl>
+            </div>`;
+  const goals = /<div class="t-goals">[\s\S]*?<\/div>/;
+  const m = html.match(goals);
+  if (!m || /<div/.test(m[0].slice(5))) throw new Error(`${file}: no simple t-goals box to put the framework map after`);
+  return html.replace(goals, `$&${box}`);
+}
+
+/* ctf.html: the challenge table, built from the CTF list in assets/labs-data.js */
+const CTF = sandbox.window.MHK_LABS_DATA.CTF;
+const sectionNumber = (file, id) => {
+  const m = fs.readFileSync(path.join(SRC, file), 'utf8').match(new RegExp(`id="${LANG}-${id}"><span class="t-num">(\\d+)<`));
+  if (!m) throw new Error(`CTF "learn" link points to a missing section: ${file}#${id}`);
+  return m[1];
+};
+function ctfTable() {
+  const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+  const rows = CTF.map(c => {
+    const [file, id] = c.learn.split('#');
+    const here = file === 'ctf.html';
+    const page = Object.values(PAGES).find(p => p.file === file);
+    if (!page) throw new Error(`CTF "learn" link points to an unknown page: ${c.learn}`);
+    const num = sectionNumber(file, id);
+    const label = here ? `${tr('ctfp.section')} ${num}` : `${tr(page.key)} · ${num}`;
+    return `
+                    <tr><td><strong>${esc(c.title[LANG])}</strong></td><td><span class="lv-tag lv-${c.level}">${esc(tr('ctf.lv' + c.level))}</span></td><td dir="ltr">${c.points}</td><td>${esc(c.skill[LANG])}</td><td><a class="text-link" href="${here ? '' : file}#${LANG}-${id}">${esc(label)}</a></td><td><button type="button" class="btn btn-ghost btn-sm" data-ctf-open="${c.id}">${esc(tr('ctfp.open'))}</button></td></tr>`;
+  }).join('');
+  const total = CTF.reduce((sum, c) => sum + c.points, 0);
+  return `<div class="t-table-wrap">
+                <table class="t-table">
+                  <thead><tr><th scope="col">${esc(tr('ctfp.thChallenge'))}</th><th scope="col">${esc(tr('ctfp.thLevel'))}</th><th scope="col">${esc(tr('ctfp.thPoints'))}</th><th scope="col">${esc(tr('ctfp.thSkill'))}</th><th scope="col">${esc(tr('ctfp.thLearn'))}</th><th scope="col"><span class="sr-only">${esc(tr('ctfp.open'))}</span></th></tr></thead>
+                  <tbody>${rows}
+                  </tbody>
+                </table>
+              </div>
+              <p class="t-caption">${esc(fill(tr('ctfp.tableCaption'), { n: CTF.length, p: total.toLocaleString('en-US') }))}</p>`;
+}
+
 /* ---------- language helpers for the finished HTML ---------- */
 
 /* Topic pages hold one article block per language; each built page keeps only its own. */
@@ -604,9 +738,10 @@ function build() {
     const srcName = id === 'home' ? 'index.html' : p.file;
     let content = fs.readFileSync(path.join(SRC, srcName), 'utf8');
     content = content.replace('<!-- @hub -->', hub()).replace('<!-- @contact -->', contactChannels())
-      .replaceAll('@@REPORT_URL@@', CONTACT.securityReport).replaceAll('@@ISSUES_URL@@', CONTACT.issues);
+      .replaceAll('@@REPORT_URL@@', CONTACT.securityReport).replaceAll('@@ISSUES_URL@@', CONTACT.issues)
+      .replaceAll('<!-- @ctf-table -->', () => ctfTable());
     content = keepLanguage(content, lang, srcName).trimEnd();
-    if (m.topic) content = addByline(content, srcName);
+    if (m.topic) content = addFrameworks(addByline(content, srcName), srcName);
     const updated = (content.match(/data-i18n="topic\.updated">[^<]*<\/span><strong dir="ltr">([^<]+)</) || [])[1];
 
     const html = `${head(id, updated)}

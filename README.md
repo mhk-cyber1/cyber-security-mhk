@@ -19,8 +19,8 @@ A bilingual (Arabic / English) cyber security learning platform in a SOC style.
 | الاختراق الأخلاقي | `ethical-hacking.html` | **موضوع كامل**: القانون والإذن، مراحل اختبار الاختراق، الاستطلاع والفحص، CVSS، التقرير، الإفصاح المسؤول، دراسة حالة Hack the Pentagon، ومراحل تفاعلية |
 | الأكاديمية | `academy.html` | ثمانية كورسات و54 درساً بالعربي والإنجليزي في مشغّل دروس (شرح، نقاط أساسية، رابط للموضوع الكامل)، وثلاثة مسارات تعلّم (الأساسيات، الفريق الأزرق، الفريق الأحمر) مع تتبع التقدم |
 | القاموس | `glossary.html` | 136 مصطلحاً في 8 تصنيفات، مصطلح اليوم، بحث ورابط قابل للمشاركة (`?q=`)، وروابط للدروس |
-| مختبر الأمان | `security-lab.html` | **موضوع كامل** عن المصادقة وكلمات المرور والتشفير والتصيّد، مع فاحص كلمات المرور، مختبر التشفير، ولعبة كشف التصيّد |
-| تحديات CTF | `ctf.html` | **موضوع كامل** عن مسابقات CTF (الأنواع، الترميزات، توقيعات الملفات، القواعد، أماكن التدريب) مع ستة ألغاز لالتقاط العلم |
+| مختبر الأمان | `security-lab.html` | **موضوع كامل** عن المصادقة وكلمات المرور والتشفير والتصيّد، مع فاحص كلمات المرور، مختبر التشفير، ولعبة كشف التصيّد (16 رسالة: بريد، ورسائل SMS، ومحادثات بأسلوب واتساب) |
+| تحديات CTF | `ctf.html` | **موضوع كامل** عن مسابقات CTF (الأنواع، الترميزات، توقيعات الملفات، القواعد، أماكن التدريب) مع 18 تحدياً بثلاثة مستويات (مبتدئ، متوسط، متقدم)، ولكل تحدٍّ طريقة حل تنفتح بعد التقاط العلم |
 | الاختبارات والشهادات | `quizzes.html` | 10 أسئلة لكل كورس (80 سؤالاً)، اختبار شامل من 20 سؤالاً، مراجعة الأخطاء، إحصائيات، وتحميل الشهادة |
 | الأدوات | `tools.html` | **موضوع كامل** عن عائلات الأدوات، المختبر الآمن، Nmap و Wireshark و Burp، الأدوات الدفاعية والتحقق من التنزيلات، مع مكتبة أدوات قابلة للبحث |
 | مختبر الشبكات | `network-lab.html` | **موضوع كامل** عن النماذج والعناوين والتقسيم والبروتوكولات والهجمات، مع مخطط شبكة تفاعلي وحاسبة الشبكات الفرعية |
@@ -56,9 +56,9 @@ node tools/build.js
 ```bash
 npm test
 ```
-- **`tests/build.test.js`:** الصفحات المبنية مطابقة لمصدرها، وكل صفحة (عربي وإنجليزي) آمنة وكاملة: سياسة CSP، بدون سكربت داخلي، روابط وملفات موجودة، اللغة والاتجاه، رابط النسخة الثانية، والترجمة كاملة.
+- **`tests/build.test.js`:** الصفحات المبنية مطابقة لمصدرها، وكل صفحة (عربي وإنجليزي) آمنة وكاملة: سياسة CSP، بدون سكربت داخلي، روابط وملفات موجودة، اللغة والاتجاه، رابط النسخة الثانية، والترجمة كاملة. ويحل كل تحديات CTF بنفسه ليتأكد أن كل علم يمكن الوصول إليه، وأن التلميحات وطرق الحل لا تكشف العلم.
 - **`tests/server.test.js`:** الخادم: رؤوس الحماية، منع الملفات الخاصة، حماية CSRF، الحسابات والجلسات، تنظيف بيانات التقدم، وتحديد المحاولات.
-- **`tests/browser.test.js`:** يفتح الموقع بمتصفح Chrome مخفي: كل الصفحات بدون أخطاء، تبديل اللغة، شاشة البداية، المخططات، تحديات CTF، النسخ الاحتياطي، والعمل بدون إنترنت. يحتاج Chrome أو Edge؛ إذا ما موجود يتخطّى هذا الجزء (أو حدّد مكانه بالمتغير `CHROME_PATH`).
+- **`tests/browser.test.js`:** يفتح الموقع بمتصفح Chrome مخفي: كل الصفحات بدون أخطاء، تبديل اللغة، شاشة البداية، المخططات، تحديات CTF ومستوياتها، رسائل التصيّد النصية، عرض صفحات المواضيع على شاشة هاتف بعرض 375 بكسل، النسخ الاحتياطي، والعمل بدون إنترنت. يحتاج Chrome أو Edge؛ إذا ما موجود يتخطّى هذا الجزء (أو حدّد مكانه بالمتغير `CHROME_PATH`).
 
 كل تشغيل يستخدم خادماً خاصاً بيه وقاعدة بيانات فارغة بمجلد مؤقت، فما يلمس `server/data`. للفحص السريع بدون متصفح: `npm run test:quick`. وللتأكد إن الصفحات مبنية بعد آخر تعديل: `npm run check`.
 
@@ -106,7 +106,8 @@ node server/server.js
 - **سياسة أمان المحتوى (CSP):** تمنع تشغيل أي سكربت من خارج الموقع، ولا يوجد أي سكربت مكتوب داخل HTML.
 - **بدون اتصالات خارجية:** الخطوط والأيقونات و Chart.js محفوظة محلياً، فلا يوجد تتبع.
 - **إدخال آمن:** كل النصوص تمر عبر `escapeHTML` قبل عرضها، للحماية من XSS.
-- **تحديات CTF:** الأعلام مخزنة كبصمات SHA-256 فقط.
+- **تحديات CTF:** الأعلام مخزنة كبصمات SHA-256 فقط. التحديات بملف `assets/labs-data.js` (`CTF`)، ولكل تحدٍّ مستوى (`level` من 1 إلى 3) ومهارة (`skill`) ورابط درس (`learn`) وطريقة حل (`solve`). وجدول التحديات بصفحة ctf.html ينبني تلقائياً من هذه القائمة.
+- **"أين يقع هذا الموضوع":** كل صفحة موضوع تبين شنو تغطي من امتحان CompTIA Security+ SY0-801 و OWASP Top 10:2025 و MITRE ATT&CK و NIST CSF 2.0. الربط بـ `TOPIC_MAP` بملف `tools/build.js`، وتمت مراجعته على القوائم الرسمية بديسمبر 2026.
 - **كلمات المرور المولّدة:** تُصنع بـ `crypto.getRandomValues`.
 - **الخادم:**
   - كلمات المرور تُخزن بـ scrypt مع ملح عشوائي.
@@ -160,9 +161,9 @@ Every page is built twice: English in the root (`ctf.html`) and Arabic in `ar/` 
 
 ### Tests
 `npm test` checks the whole site in about a minute, with no npm packages (Node's own test runner):
-- `tests/build.test.js`: the built pages match their sources, and every page in both languages is safe and complete (strict CSP, no inline scripts, links and files exist, lang/dir, language alternates, full translations, author and structured data, legal links).
+- `tests/build.test.js`: the built pages match their sources, and every page in both languages is safe and complete (strict CSP, no inline scripts, links and files exist, lang/dir, language alternates, full translations, author and structured data, legal links). It also solves every CTF challenge from its own data, so each flag is reachable and no hint or walkthrough gives one away.
 - `tests/server.test.js`: the server's security headers, private files, CSRF checks, accounts and sessions, progress cleaning and rate limits.
-- `tests/browser.test.js`: the site in headless Chrome: every page without errors, language switching, the boot screen, charts, CTF flags, the contact form with the server, the founder bylines, the policy pages, progress backups and offline mode. It needs Chrome, Edge or Chromium (or `CHROME_PATH`); without one these tests are skipped.
+- `tests/browser.test.js`: the site in headless Chrome: every page without errors, language switching, the boot screen, charts, CTF flags and levels, SMS and chat messages in the phishing game, topic pages on a 375px phone screen, the contact form with the server, the founder bylines, the policy pages, progress backups and offline mode. It needs Chrome, Edge or Chromium (or `CHROME_PATH`); without one these tests are skipped.
 
 Each run starts its own server with an empty database in the temp folder, so `server/data` is never touched. `npm run test:quick` skips the browser; `npm run check` only checks that the pages were rebuilt.
 GitHub runs the same suite on every upload (`.github/workflows/publish.yml`) and publishes the site only when it passes. There, each failed test is listed by name on the run page (`tests/github-reporter.mjs`), and every wait on the browser has a time limit, so a stuck test fails within minutes instead of holding up the run.
@@ -201,4 +202,4 @@ server/list-messages.js              admin script that prints contact messages
 
 Full texts are in `assets/vendor/`.
 
-All brands in the phishing game are fictional and use `.example` domains.
+All brands in the phishing game are fictional and use `.example` domains; phone numbers use the 555-01xx range kept for fiction. CTF challenges live in `CTF` in `assets/labs-data.js` (level 1–3, skill, lesson link, walkthrough); the challenge table on ctf.html is built from that list. Each topic page shows the Security+ SY0-801 domains, OWASP Top 10:2025 items, MITRE ATT&CK techniques and NIST CSF 2.0 functions it covers (`TOPIC_MAP` in `tools/build.js`).

@@ -722,18 +722,18 @@ window.MHK_DATA = (function () {
     {
       id: 'owasp', icon: 'bi-list-ol', accent: 'var(--green)',
       title: { en: 'OWASP Top 10', ar: 'قائمة OWASP Top 10' },
-      body: { en: 'The OWASP Top 10 is the industry-standard awareness document for the most critical web application security risks. The list below is the 2021 edition.', ar: 'قائمة OWASP Top 10 هي الوثيقة المرجعية في الصناعة للتوعية بأخطر مخاطر أمن تطبيقات الويب، والقائمة أدناه هي إصدار 2021.' },
+      body: { en: 'The OWASP Top 10 is the industry-standard awareness document for the most critical web application security risks. The list below is the 2025 edition, the latest one.', ar: 'قائمة OWASP Top 10 هي الوثيقة المرجعية في الصناعة للتوعية بأخطر مخاطر أمن تطبيقات الويب، والقائمة أدناه هي إصدار 2025، وهو الأحدث.' },
       owasp: [
         { code: 'A01', name: { en: 'Broken Access Control', ar: 'كسر التحكم في الوصول' } },
-        { code: 'A02', name: { en: 'Cryptographic Failures', ar: 'إخفاقات التشفير' } },
-        { code: 'A03', name: { en: 'Injection', ar: 'الحقن' } },
-        { code: 'A04', name: { en: 'Insecure Design', ar: 'التصميم غير الآمن' } },
-        { code: 'A05', name: { en: 'Security Misconfiguration', ar: 'سوء إعدادات الأمان' } },
-        { code: 'A06', name: { en: 'Vulnerable & Outdated Components', ar: 'المكوّنات الضعيفة والقديمة' } },
-        { code: 'A07', name: { en: 'Identification & Authentication Failures', ar: 'إخفاقات التعريف والمصادقة' } },
-        { code: 'A08', name: { en: 'Software & Data Integrity Failures', ar: 'إخفاقات سلامة البرمجيات والبيانات' } },
-        { code: 'A09', name: { en: 'Security Logging & Monitoring Failures', ar: 'إخفاقات التسجيل والمراقبة الأمنية' } },
-        { code: 'A10', name: { en: 'Server-Side Request Forgery (SSRF)', ar: 'تزوير الطلبات من جهة الخادم (SSRF)' } }
+        { code: 'A02', name: { en: 'Security Misconfiguration', ar: 'سوء إعدادات الأمان' } },
+        { code: 'A03', name: { en: 'Software Supply Chain Failures', ar: 'إخفاقات سلسلة توريد البرمجيات' } },
+        { code: 'A04', name: { en: 'Cryptographic Failures', ar: 'إخفاقات التشفير' } },
+        { code: 'A05', name: { en: 'Injection', ar: 'الحقن' } },
+        { code: 'A06', name: { en: 'Insecure Design', ar: 'التصميم غير الآمن' } },
+        { code: 'A07', name: { en: 'Authentication Failures', ar: 'إخفاقات المصادقة' } },
+        { code: 'A08', name: { en: 'Software or Data Integrity Failures', ar: 'إخفاقات سلامة البرمجيات أو البيانات' } },
+        { code: 'A09', name: { en: 'Security Logging & Alerting Failures', ar: 'إخفاقات التسجيل والتنبيه الأمني' } },
+        { code: 'A10', name: { en: 'Mishandling of Exceptional Conditions', ar: 'سوء التعامل مع الحالات الاستثنائية' } }
       ]
     },
     {
@@ -1192,17 +1192,17 @@ window.MHK_DATA = (function () {
         '3389   TCP    RDP'
       ],
       'owasp.txt': [
-        'OWASP Top 10 (2021)',
+        'OWASP Top 10:2025',
         'A01 Broken Access Control',
-        'A02 Cryptographic Failures',
-        'A03 Injection',
-        'A04 Insecure Design',
-        'A05 Security Misconfiguration',
-        'A06 Vulnerable and Outdated Components',
-        'A07 Identification and Authentication Failures',
-        'A08 Software and Data Integrity Failures',
-        'A09 Security Logging and Monitoring Failures',
-        'A10 Server-Side Request Forgery (SSRF)'
+        'A02 Security Misconfiguration',
+        'A03 Software Supply Chain Failures',
+        'A04 Cryptographic Failures',
+        'A05 Injection',
+        'A06 Insecure Design',
+        'A07 Authentication Failures',
+        'A08 Software or Data Integrity Failures',
+        'A09 Security Logging and Alerting Failures',
+        'A10 Mishandling of Exceptional Conditions'
       ],
       'ethics.txt': [
         'Rule 1: Only test what you own or are authorized in writing to test.',

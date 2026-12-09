@@ -235,6 +235,46 @@ browserTest('learning tools: CTF flags and the password checker', async (t, page
   await page.go(B + 'about.html');
   await page.eval(`${CLEAR_SITE}; localStorage.setItem('mhk:reducedMotion', 'true'); true`);
 
+  await t.test('the challenges come in three levels with a lesson link each', async () => {
+    await page.go(B + 'ctf.html');
+    await page.waitFor(`!!document.querySelector('.ctf-card[data-id="b64"] .ctf-form')`);
+    const s = await page.eval(`({
+      levels: [...document.querySelectorAll('#ctf-grid .ctf-level')].map(l => l.querySelectorAll('.ctf-card').length),
+      cards: document.querySelectorAll('#ctf-grid .ctf-card').length,
+      data: MHK_LABS_DATA.CTF.length,
+      locked: document.querySelectorAll('.ctf-card .ctf-locked').length,
+      writeups: document.querySelectorAll('.ctf-card .ctf-writeup').length,
+      learnHere: document.querySelector('.ctf-card[data-id="b64"] .ctf-learn').getAttribute('href'),
+      learnThere: document.querySelector('.ctf-card[data-id="port"] .ctf-learn').getAttribute('href'),
+      count: document.querySelector('.ctf-level-count[data-level="1"]').textContent,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+    })`);
+    assert.equal(s.overflow, 0, 'long challenge data scrolls inside its card, the page does not get wider');
+    assert.equal(s.cards, s.data);
+    assert.ok(s.cards >= 18, `${s.cards} challenges`);
+    assert.equal(s.levels.length, 3);
+    assert.equal(s.levels.reduce((a, b) => a + b, 0), s.cards);
+    assert.equal(s.locked, s.cards, 'every walkthrough is locked before solving');
+    assert.equal(s.writeups, 0);
+    assert.equal(s.learnHere, '#en-encodings');
+    assert.equal(s.learnThere, 'network-lab.html#en-transport');
+    assert.match(s.count, /^0 \/ \d+ solved$/);
+  });
+  await t.test('topic pages (tables, framework map, challenges) fit a phone screen', async () => {
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
+    try {
+      for (const file of ['ctf.html', 'fundamentals.html', 'ethical-hacking.html', 'security-lab.html', 'tools.html', 'network-lab.html', 'soc.html']) {
+        for (const p of [file, 'ar/' + file]) {
+          await page.go(B + p);
+          await page.waitFor(`!!document.querySelector('.t-map')`, { label: `${p}: framework map` });
+          const wider = await page.eval(`document.documentElement.scrollWidth - document.documentElement.clientWidth`);
+          assert.equal(wider, 0, `${p} is ${wider}px wider than a 375px phone screen`);
+        }
+      }
+    } finally {
+      await page.send('Emulation.clearDeviceMetricsOverride');
+    }
+  });
   await t.test('a wrong flag is refused, the right one is saved', async () => {
     await page.go(B + 'ctf.html');
     await page.waitFor(`!!document.querySelector('.ctf-card[data-id="b64"] .ctf-form')`);
@@ -252,8 +292,50 @@ browserTest('learning tools: CTF flags and the password checker', async (t, page
     await submit(flag);
     await page.waitFor(`!!document.querySelector('.ctf-card[data-id="b64"].is-solved')`, { label: 'challenge marked solved' });
     assert.deepEqual(await page.eval(`JSON.parse(localStorage.getItem('mhk:ctf'))`), ['b64']);
+    const after = await page.eval(`({
+      steps: document.querySelectorAll('.ctf-card[data-id="b64"] .ctf-writeup li').length,
+      locked: !!document.querySelector('.ctf-card[data-id="b64"] .ctf-locked'),
+      count: document.querySelector('.ctf-level-count[data-level="1"]').textContent
+    })`);
+    assert.ok(after.steps >= 3, 'the walkthrough opens after solving');
+    assert.equal(after.locked, false);
+    assert.match(after.count, /^1 \/ \d+ solved$/);
     await page.go(B + 'ar/ctf.html');
     assert.ok(await page.eval(`!!document.querySelector('.ctf-card[data-id="b64"].is-solved')`), 'still solved after a reload, in Arabic too');
+    const ar = await page.eval(`({
+      writeup: document.querySelector('.ctf-card[data-id="b64"] .ctf-writeup summary').textContent.trim(),
+      learn: document.querySelector('.ctf-card[data-id="port"] .ctf-learn').getAttribute('href'),
+      level: document.querySelector('.ctf-level-title').textContent
+    })`);
+    assert.equal(ar.writeup, 'طريقة الحل');
+    assert.equal(ar.learn, 'network-lab.html#ar-transport');
+    assert.match(ar.level, /مبتدئ/);
+  });
+  await t.test('the phishing game shows text and chat messages too', async () => {
+    await page.go(B + 'security-lab.html?tab=phish');
+    await page.waitFor(`!!document.querySelector('#ph-stage [data-answer]')`, { label: 'first message' });
+    const seen = { mail: 0, sms: 0, chat: 0 };
+    const total = await page.eval(`MHK_LABS_DATA.PHISHING.length`);
+    for (let i = 0; i < total; i++) {
+      const m = await page.eval(`(() => {
+        const card = document.querySelector('#ph-stage .mail');
+        return {
+          kind: card.classList.contains('msg-sms') ? 'sms' : card.classList.contains('msg-chat') ? 'chat' : 'mail',
+          bubbles: card.querySelectorAll('.msg-bubble').length,
+          subject: !!card.querySelector('.mail-subject')
+        };
+      })()`);
+      seen[m.kind]++;
+      if (m.kind !== 'mail') {
+        assert.ok(m.bubbles >= 1, 'a text message is shown as bubbles');
+        assert.equal(m.subject, false, 'a text message has no subject line');
+      }
+      await page.eval(`document.querySelector('#ph-stage [data-answer="phish"]').click(); true`);
+      await page.waitFor(`!!document.querySelector('#ph-stage [data-next]')`, { label: 'feedback' });
+      await page.eval(`document.querySelector('#ph-stage [data-next]').click(); true`);
+    }
+    assert.ok(seen.mail > 0 && seen.sms > 0 && seen.chat > 0, JSON.stringify(seen));
+    await page.waitFor(`!!document.getElementById('ph-result-title')`, { label: 'results screen' });
   });
   await t.test('the password checker rates weak and strong passwords', async () => {
     await page.go(B + 'security-lab.html');

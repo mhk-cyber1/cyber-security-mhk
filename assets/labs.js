@@ -381,7 +381,7 @@
   };
   const toHex = text => Array.from(utf8.encode(text), b => b.toString(16).padStart(2, '0')).join(' ');
   const fromHex = text => {
-    const clean = text.replace(/0x/gi, '').replace(/[\s:,-]+/g, '');
+    const clean = text.replace(/0x/gi, '').replace(/[\s:,%-]+/g, '');   // % too, so URL encoding (%4D%48) decodes
     if (!/^[0-9a-f]*$/i.test(clean) || clean.length % 2) throw new Error('hex');
     const bytes = new Uint8Array(clean.length / 2);
     for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(clean.substr(i * 2, 2), 16);
@@ -511,7 +511,24 @@
     const total = L.PHISHING.length;
     const ps = { order: shuffle(L.PHISHING.map((_, i) => i)), i: 0, score: 0, answer: null };
 
-    const mailHTML = (m, answered) => `
+    // Text messages and chat apps: a phone-style thread instead of an e-mail
+    const textHTML = (m, answered) => `
+      <article class="mail msg msg-${m.channel} ${answered ? (m.phish ? 'is-phish' : 'is-legit') : ''}">
+        <header class="mail-head">
+          <span class="mail-avatar" aria-hidden="true">${m.unknown ? '<i class="bi bi-person"></i>' : escapeHTML(m.fromName.charAt(0))}</span>
+          <div class="mail-from">
+            <span class="mail-label"><i class="bi ${m.channel === 'sms' ? 'bi-phone' : 'bi-send'}" aria-hidden="true"></i> ${escapeHTML(t(m.channel === 'sms' ? 'ph.sms' : 'ph.chat'))}</span>
+            <strong${/^\+?[\d\s]+$/.test(m.fromName) ? ' dir="ltr"' : ''}>${escapeHTML(m.fromName)}</strong>
+            ${m.fromAddr && m.fromAddr !== m.fromName ? `<span class="mail-addr" dir="ltr">${escapeHTML(m.fromAddr)}</span>` : ''}
+            ${m.unknown ? `<span class="msg-unknown"><i class="bi bi-person-exclamation" aria-hidden="true"></i> ${escapeHTML(t('ph.unknown'))}</span>` : ''}
+          </div>
+        </header>
+        ${m.context ? `<p class="msg-context"><i class="bi bi-info-circle" aria-hidden="true"></i> ${escapeHTML(tx(m.context))}</p>` : ''}
+        <div class="msg-thread">${tx(m.body).map(p => `<p class="msg-bubble">${escapeHTML(p)}</p>`).join('')}</div>
+        ${m.link ? `<p class="mail-link msg-link"><i class="bi bi-link-45deg" aria-hidden="true"></i> ${escapeHTML(t('ph.linkOpens'))} <code dir="ltr">${escapeHTML(m.link)}</code></p>` : ''}
+      </article>`;
+
+    const mailHTML = (m, answered) => m.channel ? textHTML(m, answered) : `
       <article class="mail ${answered ? (m.phish ? 'is-phish' : 'is-legit') : ''}">
         <header class="mail-head">
           <span class="mail-avatar" aria-hidden="true">${escapeHTML(m.fromName.charAt(0))}</span>
@@ -619,6 +636,13 @@
     });
     const scoreEl = $('#ctf-score');
     const total = L.CTF.reduce((sum, c) => sum + c.points, 0);
+    const LEVELS = [...new Set(L.CTF.map(c => c.level))].sort();
+    // "ctf.html#encodings" -> "#en-encodings" on this page, "network-lab.html#en-transport" on another
+    const thisPage = (location.pathname.split('/').pop() || 'index.html').replace(/^([^.]+)$/, '$1.html');
+    const learnHref = ref => {
+      const [page, id] = ref.split('#');
+      return `${page === thisPage ? '' : page}#${state.lang}-${id}`;
+    };
     let resetArmed = false;
 
     const renderScore = () => {
@@ -644,6 +668,7 @@
             </div>
             <span class="ctf-pts"><span dir="ltr">${c.points}</span> ${escapeHTML(t('ctf.points'))}</span>
           </header>
+          <p class="ctf-skill"><i class="bi bi-bullseye" aria-hidden="true"></i> <span>${escapeHTML(tx(c.skill))}</span></p>
           <p class="card-text">${escapeHTML(tx(c.task))}</p>
           ${c.data ? `
           <div class="copy-box">
@@ -657,15 +682,35 @@
             <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-flag" aria-hidden="true"></i><span>${escapeHTML(t('ctf.submit'))}</span></button>
           </form>
           <p class="field-error" id="ctf-msg-${c.id}" aria-live="polite"></p>`}
-          <details class="ctf-hint">
-            <summary><i class="bi bi-lightbulb" aria-hidden="true"></i> ${escapeHTML(t('ctf.hint'))}</summary>
-            <p>${escapeHTML(tx(c.hint))}</p>
-          </details>
+          <div class="ctf-extras">
+            <details class="ctf-hint">
+              <summary><i class="bi bi-lightbulb" aria-hidden="true"></i> ${escapeHTML(t('ctf.hint'))}</summary>
+              <p>${escapeHTML(tx(c.hint))}</p>
+            </details>
+            <a class="ctf-learn" href="${learnHref(c.learn)}"><i class="bi bi-book" aria-hidden="true"></i> ${escapeHTML(t('ctf.learn'))}</a>
+          </div>
+          ${solved ? `
+          <details class="ctf-writeup">
+            <summary><i class="bi bi-journal-check" aria-hidden="true"></i> ${escapeHTML(t('ctf.writeup'))}</summary>
+            <ol>${tx(c.solve).map(step => `<li>${escapeHTML(step)}</li>`).join('')}</ol>
+          </details>` : `<p class="ctf-locked"><i class="bi bi-lock" aria-hidden="true"></i> ${escapeHTML(t('ctf.writeupLocked'))}</p>`}
         </article>`;
     };
 
+    // The cards are grouped by level (1 beginner, 2 intermediate, 3 advanced)
+    const levelCount = lv => {
+      const list = L.CTF.filter(c => c.level === lv);
+      return fill(t('ctf.levelCount'), { n: list.filter(c => labState.ctf.includes(c.id)).length, m: list.length });
+    };
     const render = () => {
-      grid.innerHTML = L.CTF.map(cardHTML).join('');
+      grid.innerHTML = LEVELS.map(lv => `
+        <section class="ctf-level lv-${lv}" aria-labelledby="ctf-lv-${lv}">
+          <header class="ctf-level-head">
+            <h3 class="ctf-level-title" id="ctf-lv-${lv}"><span class="ctf-level-n" dir="ltr">0${lv}</span> ${escapeHTML(t('ctf.lv' + lv))}</h3>
+            <span class="ctf-level-count" data-level="${lv}">${escapeHTML(levelCount(lv))}</span>
+          </header>
+          <div class="ctf-level-grid">${L.CTF.filter(c => c.level === lv).map(cardHTML).join('')}</div>
+        </section>`).join('');
       renderScore();
     };
 
@@ -683,6 +728,7 @@
         Sound.success();
         toast(fill(t('ctf.correct'), { p: c.points }), 'bi-flag-fill');
         card.outerHTML = cardHTML(c);
+        $(`.ctf-level-count[data-level="${c.level}"]`, grid).textContent = levelCount(c.level);
         renderScore();
         $(`.ctf-card[data-id="${c.id}"] .ctf-solved`, grid)?.focus();
       } else {

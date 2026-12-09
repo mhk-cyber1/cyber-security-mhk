@@ -205,8 +205,137 @@ test('security policy: a private report link, and no build placeholder left anyw
   for (const p of ['security-policy.html', 'ar/security-policy.html']) {
     assert.ok(html[p].includes('href="https://github.com/mhk-cyber1/cyber-security-mhk/security/advisories/new"'), `${p}: private report link`);
   }
-  for (const p of pages) assert.ok(!/@@[A-Z_]+@@|<!-- @(?:hub|contact) -->/.test(html[p]), `${p}: a build placeholder was not filled`);
+  for (const p of pages) assert.ok(!/@@[A-Z_]+@@|<!-- @(?:hub|contact|ctf-table) -->/.test(html[p]), `${p}: a build placeholder was not filled`);
   assert.ok(exists('assets/vendor/LICENSES.md'), 'the terms page links the third-party licences');
+});
+
+/* ---------- phase 2: CTF levels, phishing by SMS and chat, framework map ---------- */
+const labs = () => {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  for (const f of ['assets/data.js', 'assets/labs-data.js']) vm.runInContext(read(f), sandbox, { filename: f });
+  return { data: sandbox.window.MHK_DATA, labs: sandbox.window.MHK_LABS_DATA };
+};
+const sha256 = s => require('node:crypto').createHash('sha256').update(s, 'utf8').digest('hex');
+
+test('every CTF challenge is complete: level, skill, lesson link and a walkthrough in both languages', () => {
+  const { CTF } = labs().labs;
+  assert.ok(CTF.length >= 18, `${CTF.length} challenges`);
+  assert.equal(new Set(CTF.map(c => c.id)).size, CTF.length, 'ids are unique');
+  assert.deepEqual([...new Set(CTF.map(c => c.level))].sort(), [1, 2, 3]);
+  for (const c of CTF) {
+    assert.match(c.id, /^[a-z0-9-]{1,30}$/, `${c.id}: the server only keeps ids like this`);
+    assert.match(c.hash, /^[0-9a-f]{64}$/, `${c.id}: SHA-256 hash`);
+    assert.ok(Number.isInteger(c.points) && c.points > 0, `${c.id}: points`);
+    for (const k of ['cat', 'title', 'skill', 'task', 'hint']) assert.ok(c[k] && c[k].en && c[k].ar, `${c.id}: ${k} in both languages`);
+    assert.ok(c.solve && c.solve.en.length >= 3 && c.solve.en.length === c.solve.ar.length, `${c.id}: walkthrough steps in both languages`);
+    assert.ok(/[؀-ۿ]/.test(c.title.ar) && /[؀-ۿ]/.test(c.skill.ar), `${c.id}: Arabic title and skill`);
+    const [file, id] = c.learn.split('#');
+    for (const lang of ['en', 'ar']) {
+      const built = lang === 'en' ? file : 'ar/' + file;
+      assert.ok(html[built] && html[built].includes(`id="${lang}-${id}"`), `${c.id}: the lesson link ${built}#${lang}-${id} exists`);
+    }
+  }
+  const order = [...CTF.map(c => c.level)];   // copied out of the vm, so deepEqual compares plain arrays
+  assert.deepEqual(order, [...order].sort(), 'listed from beginner to advanced');
+});
+
+test('every CTF flag can be found from its challenge, and no walkthrough prints a flag', () => {
+  const { CTF } = labs().labs;
+  const C = Object.fromEntries(CTF.map(c => [c.id, c]));
+  const rot = (s, n) => s.replace(/[a-z]/gi, ch => { const b = ch <= 'Z' ? 65 : 97; return String.fromCharCode((ch.charCodeAt(0) - b + n + 26) % 26 + b); });
+  const hex = s => Buffer.from(s.replace(/%|\s/g, ''), 'hex').toString();
+  const b64 = s => Buffer.from(s, 'base64').toString();
+  // Solve each challenge the way the walkthrough explains (knowledge answers are written out)
+  const solved = {
+    b64: () => b64(C.b64.data),
+    binary: () => C.binary.data.split(' ').map(b => String.fromCharCode(parseInt(b, 2))).join(''),
+    rot13: () => rot(C.rot13.data, 13),
+    hex: () => hex(C.hex.data),
+    port: () => 'MHK{443}',
+    magic: () => (hex(C.magic.data.split('\n')[1]).slice(1, 4) === 'PNG' ? 'MHK{png}' : ''),
+    caesar: () => rot(C.caesar.data, -3),
+    source: () => (read('src/pages/ctf.html').match(/<!-- CTF "Hidden in the Source"[^>]*?(MHK\{[^}]+\})/) || [])[1],
+    url: () => hex(C.url.data.split('q=')[1]),
+    subnet: () => { const ip = 37, size = 2 ** (32 - 28); return `MHK{192.168.10.${Math.floor(ip / size) * size + size - 1}}`; },
+    log: () => `MHK{${C.log.data.match(/Accepted password for admin from (\S+)/)[1]}}`,
+    exif: () => 'MHK{baghdad}',
+    jwt: () => JSON.parse(b64(C.jwt.data.split('.')[1])).note,
+    layers: () => rot(b64(hex(C.layers.data)), 13),
+    portscan: () => (/ALLOW SRC=203\.0\.113\.66\s+DST=\S+ DPT=3389/.test(C.portscan.data) ? 'MHK{rdp}' : ''),
+    hash: () => { const [, target] = C.hash.data.match(/admin : ([0-9a-f]{64})/); return `MHK{${C.hash.data.split('wordlist: ')[1].split(' ').find(w => sha256(w) === target)}}`; },
+    xor: () => { const bytes = C.xor.data.split(' ').map(h => parseInt(h, 16)); const key = bytes[0] ^ 0x4d; return String.fromCharCode(...bytes.map(b => b ^ key)); },
+    vigenere: () => { let i = 0; const K = 'CYBER'; return C.vigenere.data.replace(/[a-z]/gi, ch => { const b = ch <= 'Z' ? 65 : 97; return String.fromCharCode((ch.charCodeAt(0) - b - (K.charCodeAt(i++ % 5) - 65) + 26) % 26 + b); }); }
+  };
+  assert.deepEqual(Object.keys(solved).sort(), [...CTF.map(c => c.id)].sort(), 'a solver for every challenge');
+  for (const c of CTF) {
+    const flag = solved[c.id]();
+    assert.ok(/^MHK\{[^}]+\}$/.test(flag || '') && sha256(flag) === c.hash, `${c.id}: the flag found from the challenge matches its hash`);
+    const inner = flag.slice(4, -1);
+    for (const lang of ['en', 'ar']) {
+      const text = [...c.solve[lang], c.hint[lang]].join(' ');
+      assert.ok(!text.includes(flag) && !(inner.length > 4 && text.includes(inner)), `${c.id}: the ${lang} hint or walkthrough gives the flag away`);
+    }
+  }
+});
+
+test('ctf.html: the challenge table lists every challenge, and the counts in the text are right', () => {
+  const { CTF } = labs().labs;
+  const total = CTF.reduce((s, c) => s + c.points, 0);
+  for (const p of ['ctf.html', 'ar/ctf.html']) {
+    for (const c of CTF) assert.ok(html[p].includes(`data-ctf-open="${c.id}"`), `${p}: a row for ${c.id}`);
+    assert.ok(html[p].includes(total.toLocaleString('en-US')), `${p}: the total ${total} points`);
+    assert.ok(html[p].includes('id="ctf-grid"'), `${p}: the live challenges`);
+  }
+  const n = String(CTF.length);
+  const dict = (() => { const s = { window: {} }; vm.createContext(s); for (const f of ['assets/data.js', 'assets/labs-data.js', 'assets/pages-data.js']) vm.runInContext(read(f), s, { filename: f }); return s.window.MHK_DATA.I18N; })();
+  for (const key of ['navd.ctf', 'ctfp.sub', 'ctfp.modSub', 'home.step7d']) {
+    for (const lang of ['en', 'ar']) assert.ok(dict[lang][key].includes(n), `${lang} ${key} says ${n} challenges`);
+  }
+  assert.ok(!/\bsix\b|الستة|ستة تحديات|550/.test(html['ctf.html'] + html['ar/ctf.html']), 'no text still says six challenges or 550 points');
+});
+
+test('phishing game: e-mails, text messages and chat messages, all fictional', () => {
+  const { PHISHING } = labs().labs;
+  assert.ok(PHISHING.length >= 16, `${PHISHING.length} messages`);
+  const kinds = PHISHING.map(m => m.channel || 'mail');
+  for (const k of ['mail', 'sms', 'chat']) assert.ok(kinds.includes(k), `at least one ${k} message`);
+  assert.ok(PHISHING.some(m => m.channel && !m.phish), 'a safe text message too');
+  for (const [i, m] of PHISHING.entries()) {
+    assert.ok(['mail', 'sms', 'chat'].includes(m.channel || 'mail'), `#${i}: channel`);
+    assert.equal(typeof m.phish, 'boolean', `#${i}: phish or not`);
+    assert.ok(m.body.en.length && m.body.en.length === m.body.ar.length, `#${i}: body in both languages`);
+    assert.ok(m.flags.en.length >= 3 && m.flags.en.length === m.flags.ar.length, `#${i}: explanation in both languages`);
+    if (!m.channel) assert.ok(m.subject && m.fromAddr.endsWith('.example'), `#${i}: an e-mail has a subject and a fictional address`);
+    if (m.link) assert.match(new URL(m.link).hostname, /\.example$/, `#${i}: fictional link`);
+    for (const t of [m.fromName, m.fromAddr || '', ...m.body.en]) {
+      for (const phone of t.match(/\+[\d ]{7,}/g) || []) assert.match(phone.replace(/ /g, ''), /^\+155501\d\d$/, `#${i}: phone numbers use the 555-01xx range kept for fiction`);
+    }
+  }
+});
+
+test('topic pages show where they fit: Security+, OWASP Top 10:2025, MITRE ATT&CK, NIST CSF', () => {
+  for (const file of TOPIC_PAGES) {
+    for (const p of [file, 'ar/' + file]) {
+      const box = (html[p].match(/<div class="t-map">([\s\S]*?)<\/dl>/) || [])[1];
+      assert.ok(box, `${p}: has the framework map`);
+      assert.ok(html[p].indexOf('class="t-goals"') < html[p].indexOf('class="t-map"'), `${p}: the map comes after the learning goals`);
+      assert.ok(box.includes('CompTIA Security+ SY0-801'), `${p}: Security+ domains`);
+      assert.ok(/attack\.mitre\.org\/techniques\/T\d{4}\//.test(box), `${p}: at least one ATT&CK technique`);
+      for (const a of box.match(/<a [^>]*>/g)) assert.ok(a.includes('target="_blank"') && a.includes('rel="noopener noreferrer"'), `${p}: external link opens safely: ${a}`);
+      for (const [, url] of box.matchAll(/href="([^"]+)"/g)) {
+        assert.match(url, /^https:\/\/(?:www\.comptia\.org\/en-us\/certifications\/security\/v8\/|top10\.owasp\.org\/2025\/(?:A(?:0[1-9]|10)_2025-[A-Za-z_]+\/)?|attack\.mitre\.org\/(?:techniques\/T\d{4}\/(?:\d{3}\/)?)?|www\.nist\.gov\/cyberframework)$/, `${p}: ${url}`);
+      }
+    }
+  }
+  for (const p of ['terms.html', 'security-policy.html']) assert.ok(!html[p].includes('class="t-map"'), `${p}: policy pages have no framework map`);
+});
+
+test('OWASP Top 10 references use the 2025 edition', () => {
+  const src = read('assets/data.js');
+  assert.ok(src.includes("{ code: 'A03', name: { en: 'Software Supply Chain Failures'"), 'the web security list is the 2025 one');
+  assert.ok(src.includes("{ code: 'A10', name: { en: 'Mishandling of Exceptional Conditions'"));
+  assert.ok(!/2021 edition|إصدار 2021|OWASP Top 10 \(2021\)/.test(src + read('assets/labs-data.js') + read('src/pages/ethical-hacking.html')), 'no 2021 references left');
 });
 
 test('sitemap.xml lists both languages of every page, with alternates', () => {

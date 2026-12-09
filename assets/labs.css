@@ -246,6 +246,16 @@ textarea.input { resize: vertical; min-height: 92px; line-height: 1.5; }
 .mail-attach { margin: 0; padding: 0 18px 16px; }
 .mail-link code,
 .mail-attach code { font-family: var(--font-mono); color: var(--amber); overflow-wrap: anywhere; }
+/* SMS and chat messages: a phone-style thread */
+.msg { max-width: 560px; margin-inline: auto; }
+.msg .mail-label { display: inline-flex; align-items: center; gap: 5px; flex-basis: 100%; }
+.msg-unknown { display: inline-flex; align-items: center; gap: 4px; flex-basis: 100%; font-size: 0.76rem; color: var(--amber); }
+.msg-context { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 10px 18px; border-bottom: 1px solid var(--border); font-size: 0.84rem; font-style: italic; color: var(--muted); }
+.msg-context i { margin-top: 3px; font-style: normal; }
+.msg-thread { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px; }
+.msg-bubble { max-width: 88%; margin: 0; padding: 10px 14px; border-radius: 16px; border-end-start-radius: 4px; border: 1px solid var(--border); background: var(--inset-bg); color: var(--text); overflow-wrap: anywhere; }
+.msg-chat .msg-bubble { background: color-mix(in srgb, var(--green) 9%, var(--inset-bg)); }
+.msg-link { margin: 0; padding: 0 18px 16px; }
 .ph-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
 .ph-feedback { margin-top: 18px; padding: 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--inset-bg); animation: panelIn 0.4s var(--ease) both; }
 .ph-feedback:focus { outline: none; }
@@ -267,8 +277,29 @@ textarea.input { resize: vertical; min-height: 92px; line-height: 1.5; }
 .ctf-score .progress { height: 6px; margin-bottom: 8px; }
 .ctf-score .hint { display: block; margin: 0 0 10px; }
 .ctf-done { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--amber); font-weight: 600; }
-.ctf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 18px; }
-.ctf-card { display: flex; flex-direction: column; gap: 4px; padding: 22px; }
+/* The cards come in three level groups: beginner (green), intermediate (amber), advanced (red) */
+.ctf-levels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; }   /* minmax: long data lines scroll inside their card instead of widening the page */
+.ctf-level { --lv: var(--green); min-width: 0; }
+.ctf-level.lv-2 { --lv: var(--amber); }
+.ctf-level.lv-3 { --lv: var(--red); }
+.ctf-level-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid color-mix(in srgb, var(--lv) 35%, var(--border)); }
+.ctf-level-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.15rem; }
+.ctf-level-n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--lv) 55%, transparent); background: color-mix(in srgb, var(--lv) 12%, transparent); font-family: var(--font-mono); font-size: 0.8rem; color: var(--lv); }
+.ctf-level-count { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+.ctf-level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 18px; }
+.ctf-card { display: flex; flex-direction: column; gap: 4px; padding: 22px; border-top: 2px solid color-mix(in srgb, var(--lv, var(--green)) 45%, transparent); }
+.ctf-skill { display: flex; align-items: center; gap: 6px; margin: -4px 0 4px; font-size: 0.8rem; color: var(--lv, var(--green)); }
+.ctf-extras { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 4px 14px; margin-top: 8px; }
+.ctf-extras .ctf-hint { flex: 1 1 100%; margin-top: 0; }
+.ctf-learn { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--blue); }
+.ctf-learn:hover { text-decoration: underline; }
+.ctf-locked { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 0.78rem; color: var(--muted); }
+.ctf-writeup { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--green) 30%, var(--border)); background: var(--inset-bg); font-size: 0.86rem; }
+.ctf-writeup summary { display: inline-flex; align-items: center; gap: 6px; list-style: none; color: var(--green); font-weight: 600; cursor: pointer; }
+.ctf-writeup summary::-webkit-details-marker { display: none; }
+.ctf-writeup ol { margin: 10px 0 0; padding-inline-start: 1.3em; color: var(--text-dim); }
+.ctf-writeup li { margin-bottom: 6px; overflow-wrap: anywhere; }
+.ctf-writeup li::marker { color: var(--green); font-family: var(--font-mono); }
 .ctf-card.is-solved { border-color: color-mix(in srgb, var(--green) 55%, transparent); }
 .ctf-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .ctf-card-title { flex: 1; min-width: 0; }
@@ -483,6 +514,8 @@ textarea.input { resize: vertical; min-height: 92px; line-height: 1.5; }
   .ctf-form .btn { width: 100%; }
   .mail-head, .mail-subject, .mail-body { padding-inline: 14px; }
   .mail-cta, .mail-attach { padding-inline: 14px; }
+  .msg-thread, .msg-context, .msg-link { padding-inline: 14px; }
+  .msg-bubble { max-width: 100%; }
   .account-btn .account-name { display: none; }
 }
 /* Phones in server mode: the account button takes the sound button's place (sound stays in the menu drawer) */

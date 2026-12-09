@@ -109,6 +109,10 @@ window.MHK_LABS_DATA = (function () {
       'ph.subject': "Subject",
       'ph.linkTo': "The button really opens:",
       'ph.attachment': "Attachment",
+      'ph.sms': "Text message (SMS)",
+      'ph.chat': "Chat app message",
+      'ph.unknown': "Not in your contacts",
+      'ph.linkOpens': "The link really opens:",
       'ph.askLegit': "Looks safe",
       'ph.askPhish': "Phishing",
       'ph.correct': "Correct!",
@@ -138,6 +142,13 @@ window.MHK_LABS_DATA = (function () {
       'ctf.resetConfirm': "Click again to reset",
       'ctf.resetDone': "CTF progress was reset",
       'ctf.allDone': "All flags captured. Excellent work!",
+      'ctf.lv1': "Beginner",
+      'ctf.lv2': "Intermediate",
+      'ctf.lv3': "Advanced",
+      'ctf.levelCount': "{n} / {m} solved",
+      'ctf.learn': "Learn this skill",
+      'ctf.writeup': "How it is solved",
+      'ctf.writeupLocked': "The walkthrough unlocks once you capture the flag.",
 
       'quiz.start': "Take the quiz",
       'quiz.note': "Every course has a short quiz. Score 80% or more to download a certificate of completion.",
@@ -335,6 +346,10 @@ window.MHK_LABS_DATA = (function () {
       'ph.subject': "الموضوع",
       'ph.linkTo': "الزر يفتح فعلياً:",
       'ph.attachment': "مرفق",
+      'ph.sms': "رسالة نصية (SMS)",
+      'ph.chat': "رسالة في تطبيق محادثة",
+      'ph.unknown': "ليس في جهات اتصالك",
+      'ph.linkOpens': "الرابط يفتح فعلياً:",
       'ph.askLegit': "تبدو آمنة",
       'ph.askPhish': "تصيّد",
       'ph.correct': "إجابة صحيحة!",
@@ -364,6 +379,13 @@ window.MHK_LABS_DATA = (function () {
       'ctf.resetConfirm': "اضغط مرة أخرى للتأكيد",
       'ctf.resetDone': "تمت إعادة ضبط تقدم CTF",
       'ctf.allDone': "التقطت كل الأعلام. عمل ممتاز!",
+      'ctf.lv1': "مبتدئ",
+      'ctf.lv2': "متوسط",
+      'ctf.lv3': "متقدم",
+      'ctf.levelCount': "تم حل {n} من {m}",
+      'ctf.learn': "تعلّم هذه المهارة",
+      'ctf.writeup': "طريقة الحل",
+      'ctf.writeupLocked': "تنفتح طريقة الحل بعد أن تلتقط العلم.",
 
       'quiz.start': "ابدأ الاختبار",
       'quiz.note': "لكل دورة اختبار قصير. احصل على 80% أو أكثر لتحميل شهادة إتمام.",
@@ -669,65 +691,283 @@ window.MHK_LABS_DATA = (function () {
         en: ['The sender and link both belong to the university\'s own domain.', 'The message is expected and gives the same information offline (notice board).', 'No urgency, no attachment and no request for a password or payment.'],
         ar: ['المرسل والرابط كلاهما يتبعان نطاق الجامعة نفسه.', 'الرسالة متوقعة وتعطي نفس المعلومة بطريقة أخرى (لوحة الإعلانات).', 'لا استعجال ولا مرفق ولا طلب كلمة مرور أو دفع.']
       }
+    },
+
+    /* ---- Text messages (SMS) and chat apps: channel 'sms' or 'chat'.
+       Phone numbers use the 555-01xx range reserved for fiction; unknown = not a saved contact;
+       context = what the reader was doing when the message arrived. ---- */
+    {
+      phish: true, channel: 'sms',
+      fromName: 'ParcelGo', fromAddr: '+1 555 0134',
+      body: {
+        en: ['ParcelGo: Your parcel PG-77314 is on hold at our depot because the customs fee was not paid.', 'Pay 2,500 IQD within 12 hours or it will be returned to the sender: parcelgo-fees.example/pay'],
+        ar: ['ParcelGo: طردك PG-77314 محجوز في المستودع لأن رسوم الجمارك لم تُدفع.', 'ادفع 2,500 دينار خلال 12 ساعة وإلا سيُعاد إلى المرسل: parcelgo-fees.example/pay']
+      },
+      link: 'http://parcelgo-fees.example/pay',
+      flags: {
+        en: ['This is "smishing": phishing by text message.', 'A tiny fee is the bait. The real goal is your card number on the payment page.', 'The link is parcelgo-fees.example, not the courier\'s real domain parcelgo.example.', 'It came from a foreign phone number, not from the courier\'s usual sender name.', 'Deadline pressure: "within 12 hours". Check parcels only in the courier\'s own app or website.'],
+        ar: ['هذا "تصيّد عبر الرسائل النصية" (Smishing).', 'الرسوم الصغيرة طُعم، والهدف الحقيقي رقم بطاقتك في صفحة الدفع.', 'الرابط parcelgo-fees.example وليس النطاق الحقيقي لشركة التوصيل parcelgo.example.', 'وصلت من رقم هاتف أجنبي، لا من اسم المرسل المعتاد لشركة التوصيل.', 'ضغط بموعد: "خلال 12 ساعة". تابع طرودك من تطبيق شركة التوصيل أو موقعها الرسمي فقط.']
+      }
+    },
+    {
+      phish: true, channel: 'chat', unknown: true,
+      fromName: '+1 555 0182',
+      body: {
+        en: ['Hi, it\'s Ali! This is my new number.', 'I sent a 6-digit code to your phone by mistake. Can you send it to me quickly? I need it right now.'],
+        ar: ['هلا، أنا علي! هذا رقمي الجديد.', 'أرسلت رمزاً من 6 أرقام إلى هاتفك بالخطأ. ممكن ترسله لي بسرعة؟ أحتاجه الآن.']
+      },
+      flags: {
+        en: ['The code on your phone is real: someone is trying to log in to YOUR chat account with your number.', 'Whoever gets that code can take over your account and message all your contacts.', '"New number" plus urgency is the classic opening of this scam.', 'Never share a verification code with anyone. Call your friend on their old number to check.', 'Turn on two-step verification (a PIN) in your chat app so a code alone is not enough.'],
+        ar: ['الرمز الذي وصل هاتفك حقيقي: شخص ما يحاول الدخول إلى حسابك أنت في تطبيق المحادثة برقمك.', 'من يحصل على الرمز يستولي على حسابك ويراسل كل جهات اتصالك.', '"رقمي الجديد" مع الاستعجال هي البداية المعروفة لهذا الاحتيال.', 'لا تشارك رمز تحقق مع أي أحد أبداً، واتصل بصديقك على رقمه القديم للتأكد.', 'فعّل التحقق بخطوتين (رمز PIN) في تطبيق المحادثة حتى لا يكفي الرمز وحده.']
+      }
+    },
+    {
+      phish: true, channel: 'sms',
+      fromName: 'TigrisPay', fromAddr: 'TigrisPay',
+      body: {
+        en: ['TigrisPay: Your wallet has been frozen after a suspicious transfer.', 'To unfreeze it, reply to this message with your wallet PIN and the code we just sent you.'],
+        ar: ['TigrisPay: تم تجميد محفظتك بعد تحويل مشبوه.', 'لإلغاء التجميد، رد على هذه الرسالة برمز PIN الخاص بمحفظتك والرمز الذي أرسلناه لك للتو.']
+      },
+      flags: {
+        en: ['No wallet or bank ever asks for your PIN or a one-time code, by SMS or by phone.', 'The sender name looks right, but SMS sender names can be faked, so it proves nothing.', 'Fear ("frozen", "suspicious transfer") is used to make you act before you think.', 'Open the official wallet app yourself to check, or call the number on its website.'],
+        ar: ['لا توجد محفظة أو مصرف يطلب رمز PIN أو رمزاً لمرة واحدة، لا برسالة ولا بمكالمة.', 'اسم المرسل يبدو صحيحاً، لكن أسماء المرسلين في الرسائل النصية يمكن تزويرها، فهو لا يثبت شيئاً.', 'التخويف ("تجميد"، "تحويل مشبوه") يُستخدم لتتصرف قبل أن تفكر.', 'افتح تطبيق المحفظة الرسمي بنفسك للتحقق، أو اتصل بالرقم الموجود على موقعها.']
+      }
+    },
+    {
+      phish: true, channel: 'sms',
+      fromName: 'SkyLink Mobile', fromAddr: '+1 555 0127',
+      body: {
+        en: ['Congratulations! For our 10th anniversary, SkyLink gives you 100 GB of free internet for a whole year.', 'Activate it before midnight: skylink-gift.example/claim'],
+        ar: ['مبروك! بمناسبة ذكرانا العاشرة، تهديك SkyLink باقة إنترنت مجانية 100 جيجابايت لمدة سنة كاملة.', 'فعّلها قبل منتصف الليل: skylink-gift.example/claim']
+      },
+      link: 'http://skylink-gift.example/claim',
+      flags: {
+        en: ['A gift that is too good to be true, with a deadline ("before midnight").', 'The link is not on the operator\'s official domain (skylink.example).', 'Pages like this ask for your number and the code sent to it, or for card details "to verify" you.', 'Real offers also appear in the operator\'s official app or website, so check there.'],
+        ar: ['هدية أجمل من أن تكون حقيقية، مع مهلة ("قبل منتصف الليل").', 'الرابط ليس على النطاق الرسمي لشركة الاتصالات (skylink.example).', 'مثل هذه الصفحات تطلب رقمك والرمز الذي يصله، أو بيانات بطاقتك "للتحقق" منك.', 'العروض الحقيقية تظهر أيضاً في تطبيق الشركة أو موقعها الرسمي، فتحقق من هناك.']
+      }
+    },
+    {
+      phish: true, channel: 'chat', unknown: true,
+      fromName: 'Sara | Recruiter', fromAddr: '+1 555 0163',
+      body: {
+        en: ['Hello! We found your profile. Our company pays $50–200 a day for liking videos from home, only 30 minutes a day.', 'To start, pay a $15 registration fee and you will get your first task today.'],
+        ar: ['مرحباً! وجدنا ملفك الشخصي. شركتنا تدفع من 50 إلى 200 دولار يومياً مقابل الإعجاب بالفيديوهات من البيت، 30 دقيقة فقط في اليوم.', 'للبدء، ادفع رسوم تسجيل 15 دولاراً وستحصل على مهمتك الأولى اليوم.']
+      },
+      flags: {
+        en: ['Easy money for almost no work is the classic sign of a "task scam".', 'A real employer never asks you to pay to get a job.', 'An unknown number contacted you first, with no interview and no company details.', 'These scams pay small amounts at first, then ask for bigger "deposits" that you never get back.'],
+        ar: ['مال سهل مقابل عمل شبه معدوم هو العلامة المعروفة لـ "احتيال المهام".', 'صاحب العمل الحقيقي لا يطلب منك الدفع لتحصل على وظيفة أبداً.', 'رقم مجهول تواصل معك أولاً، بلا مقابلة ولا معلومات عن الشركة.', 'هذا الاحتيال يدفع مبالغ صغيرة في البداية، ثم يطلب "إيداعات" أكبر لا تعود أبداً.']
+      }
+    },
+    {
+      phish: false, channel: 'sms',
+      fromName: 'NovaBank', fromAddr: 'NovaBank',
+      context: { en: 'You are signing in to the NovaBank app right now.', ar: 'أنت تسجّل الدخول إلى تطبيق NovaBank الآن.' },
+      body: {
+        en: ['NovaBank: 482913 is your sign-in code. It expires in 5 minutes.', 'Never share this code with anyone, including NovaBank staff. If you did not try to sign in, open the NovaBank app.'],
+        ar: ['NovaBank: الرمز 482913 هو رمز تسجيل دخولك، وينتهي خلال 5 دقائق.', 'لا تشارك هذا الرمز مع أي أحد، حتى موظفي NovaBank. إذا لم تحاول تسجيل الدخول، افتح تطبيق NovaBank.']
+      },
+      flags: {
+        en: ['You just tried to sign in, so this code is expected.', 'It has no link and asks you to send nothing.', 'It warns you never to share the code, which is exactly what real banks do.', 'If a code like this arrives when you did NOT try to sign in, someone has your password: change it in the app.'],
+        ar: ['أنت حاولت تسجيل الدخول للتو، فهذا الرمز متوقع.', 'لا تحتوي على رابط ولا تطلب منك إرسال أي شيء.', 'تحذّرك من مشاركة الرمز، وهذا بالضبط ما تفعله المصارف الحقيقية.', 'إذا وصلك رمز كهذا دون أن تحاول تسجيل الدخول، فشخص ما يعرف كلمة مرورك: غيّرها من التطبيق.']
+      }
+    },
+    {
+      phish: false, channel: 'sms',
+      fromName: 'TigrisPay', fromAddr: 'TigrisPay',
+      context: { en: 'You just paid for headphones at TechStore with your TigrisPay wallet.', ar: 'دفعت للتو ثمن سماعات في TechStore من محفظة TigrisPay.' },
+      body: {
+        en: ['TigrisPay: You paid 25,000 IQD to TechStore. Balance: 140,500 IQD.', 'Not you? Freeze your wallet in the TigrisPay app or call the number on our website.'],
+        ar: ['TigrisPay: دفعت 25,000 دينار إلى TechStore. الرصيد: 140,500 دينار.', 'لست أنت؟ جمّد محفظتك من تطبيق TigrisPay أو اتصل بالرقم الموجود على موقعنا.']
+      },
+      flags: {
+        en: ['It matches a payment you just made.', 'There is no link and no request for your PIN or a code.', 'If something is wrong, it sends you to the official app or website, not to a number or link inside the message.'],
+        ar: ['تطابق عملية دفع قمت بها للتو.', 'لا يوجد رابط ولا طلب لرمز PIN أو أي رمز آخر.', 'عند وجود مشكلة توجّهك إلى التطبيق أو الموقع الرسمي، لا إلى رقم أو رابط داخل الرسالة.']
+      }
+    },
+    {
+      phish: false, channel: 'chat',
+      fromName: 'Omar (classmate)',
+      body: {
+        en: ['Hey, the slides for tomorrow\'s lecture are up on the university portal, under Networks → Week 6.', 'See you in class!'],
+        ar: ['هلا، شرائح محاضرة الغد صارت على بوابة الجامعة، في مادة الشبكات ← الأسبوع 6.', 'نشوفك بالمحاضرة!']
+      },
+      link: 'https://portal.university.example/courses/networks',
+      flags: {
+        en: ['The sender is a saved contact you talk to often, writing in their usual style.', 'The link goes to the university\'s own portal, the same domain you always use.', 'It asks for nothing: no code, no password and no payment.', 'Even so, if a friend\'s message ever feels unusual, check with them through another channel.'],
+        ar: ['المرسل جهة اتصال محفوظة تتحدث معها كثيراً، ويكتب بأسلوبه المعتاد.', 'الرابط يذهب إلى بوابة الجامعة نفسها، وهو النطاق الذي تستخدمه دائماً.', 'لا تطلب شيئاً: لا رمز ولا كلمة مرور ولا دفع.', 'ومع ذلك، إذا بدت لك رسالة صديق غريبة يوماً، فتأكد منه عبر وسيلة أخرى.']
+      }
     }
   ];
 
   const PHISH_TIPS = {
-    en: ['Check the real sender address, not just the display name.', 'Look at where a link really goes before clicking.', 'Be suspicious of urgency, threats and prizes.', 'Never send passwords, codes or card numbers by e-mail.', 'When in doubt, contact the organisation through its official app or number.'],
-    ar: ['تحقق من عنوان المرسل الحقيقي وليس الاسم الظاهر فقط.', 'انظر إلى أين يذهب الرابط فعلاً قبل الضغط.', 'كن حذراً من الاستعجال والتهديد والجوائز.', 'لا ترسل كلمات المرور أو الرموز أو أرقام البطاقات عبر البريد أبداً.', 'عند الشك، تواصل مع الجهة عبر تطبيقها أو رقمها الرسمي.']
+    en: ['Check the real sender address, not just the display name.', 'Look at where a link really goes before clicking.', 'Be suspicious of urgency, threats and prizes.', 'Never share passwords, verification codes or card numbers by e-mail, SMS or chat.', 'When in doubt, contact the organisation through its official app or number.'],
+    ar: ['تحقق من عنوان المرسل الحقيقي وليس الاسم الظاهر فقط.', 'انظر إلى أين يذهب الرابط فعلاً قبل الضغط.', 'كن حذراً من الاستعجال والتهديد والجوائز.', 'لا تشارك كلمات المرور أو رموز التحقق أو أرقام البطاقات عبر البريد أو الرسائل أو المحادثات أبداً.', 'عند الشك، تواصل مع الجهة عبر تطبيقها أو رقمها الرسمي.']
   };
 
   /* ---------------------------------------------------------
      5. CTF CHALLENGES — flags are stored only as SHA-256 hashes
+        level 1 = beginner, 2 = intermediate, 3 = advanced
+        skill = what it trains; learn = 'page.html#section' to read first
+        solve = the walkthrough, shown only after the flag is captured
+                (it explains the method but never prints the flag)
      --------------------------------------------------------- */
   const CTF = [
+    /* ---------------- Level 1: beginner ---------------- */
     {
-      id: 'b64', points: 50, icon: 'bi-file-binary',
+      id: 'b64', level: 1, points: 50, icon: 'bi-file-binary',
       cat: { en: 'Encoding', ar: 'ترميز' },
       title: { en: 'Not So Secret', ar: 'سر غير سري' },
+      skill: { en: 'Recognising Base64', ar: 'التعرّف على Base64' },
+      learn: 'ctf.html#encodings',
       task: { en: 'An intern "encrypted" a flag like this. Recover it:', ar: 'قام متدرب "بتشفير" علم بهذا الشكل. استرجعه:' },
       data: 'TUhLe2Jhc2U2NF9pc19ub3RfZW5jcnlwdGlvbn0=',
       hint: { en: 'The = at the end is a classic sign of Base64. Try Crypto Lab → Base64 → Decode.', ar: 'علامة = في النهاية دليل معروف على Base64. جرّب مختبر التشفير ← Base64 ← فك الترميز.' },
+      solve: {
+        en: ['The text uses only letters, digits, + and /, and ends with "=": the fingerprint of Base64.', 'Paste it into Crypto Lab → Base64 → Decode.', 'The output is readable text in the MHK{...} format, and that is the flag.', 'Lesson: Base64 has no key, so it never hides anything.'],
+        ar: ['النص يتكوّن من حروف وأرقام و + و / وينتهي بـ "=": وهذه بصمة Base64.', 'الصقه في مختبر التشفير ← Base64 ← فك الترميز.', 'الناتج نص مقروء بصيغة MHK{...}، وهذا هو العلم.', 'الدرس: Base64 بلا مفتاح، فهو لا يخفي شيئاً.']
+      },
       hash: '8af95922cd4fe6bea99800f6b534b99fcb87de1864a6cd5dac4fa28dea74c88c'
     },
     {
-      id: 'caesar', points: 100, icon: 'bi-arrow-repeat',
-      cat: { en: 'Cryptography', ar: 'تشفير' },
-      title: { en: 'Caesar\'s Secret', ar: 'سر قيصر' },
-      task: { en: 'This message was encrypted the way Julius Caesar did it:', ar: 'شُفّرت هذه الرسالة بطريقة يوليوس قيصر:' },
-      data: 'PKN{fdhvdu_vkliw_wkuhh}',
-      hint: { en: 'Caesar shifted every letter by 3. Use Crypto Lab → Caesar → Decrypt with shift 3, or read the brute-force table.', ar: 'كان قيصر يزيح كل حرف بمقدار 3. استخدم مختبر التشفير ← قيصر ← فك التشفير بإزاحة 3، أو اقرأ جدول الكسر.' },
-      hash: 'f48caea71b557c5fd1e8324059bedbb5b6edbeadd1c4d7d0dee0429607def52f'
+      id: 'binary', level: 1, points: 50, icon: 'bi-cpu',
+      cat: { en: 'Encoding', ar: 'ترميز' },
+      title: { en: 'Ones and Zeros', ar: 'أصفار وآحاد' },
+      skill: { en: 'Reading binary', ar: 'قراءة النظام الثنائي' },
+      learn: 'ctf.html#encodings',
+      task: { en: 'A sensor sent these bits. Each group of eight is one character:', ar: 'أرسل حسّاس هذه البتات، وكل مجموعة من ثمانية منها حرف واحد:' },
+      data: '01001101 01001000 01001011 01111011 01100010 01101001 01110100 01110011 01011111 01100001 01101110 01100100 01011111 01100010 01111001 01110100 01100101 01110011 01111101',
+      hint: { en: 'Each group is one byte: 01001101 = 77 = "M". In the browser console (F12), String.fromCharCode(parseInt("01001101", 2)) converts one group.', ar: 'كل مجموعة بايت واحد: 01001101 = 77 = "M". وفي طرفية المتصفح (F12) يحوّل الأمر String.fromCharCode(parseInt("01001101", 2)) مجموعة واحدة.' },
+      solve: {
+        en: ['Eight bits make one byte, and each byte here is one ASCII character.', 'Read a group as a number in base 2: 01001101 is 64 + 8 + 4 + 1 = 77, which is the letter M.', 'Converting all 19 groups by hand is slow, so let the console do it: "...".split(" ").map(b => String.fromCharCode(parseInt(b, 2))).join("")', 'The result starts with MHK{ and is the flag.'],
+        ar: ['ثمانية بتات تكوّن بايتاً واحداً، وكل بايت هنا حرف ASCII واحد.', 'اقرأ المجموعة كرقم بالنظام الثنائي: 01001101 تساوي 64 + 8 + 4 + 1 = 77، وهو الحرف M.', 'تحويل المجموعات الـ 19 يدوياً بطيء، فدع الطرفية تقوم به: "...".split(" ").map(b => String.fromCharCode(parseInt(b, 2))).join("")', 'الناتج يبدأ بـ MHK{ وهو العلم.']
+      },
+      hash: '01c95ad0cd81417a858e46c9aed4e886aec951ea80668cb6eeb6054a4f174eda'
     },
     {
-      id: 'hex', points: 75, icon: 'bi-hash',
+      id: 'rot13', level: 1, points: 50, icon: 'bi-shuffle',
+      cat: { en: 'Cryptography', ar: 'تشفير' },
+      title: { en: 'Halfway Round', ar: 'نصف دورة' },
+      skill: { en: 'Spotting ROT13', ar: 'كشف ROT13' },
+      learn: 'ctf.html#crypto',
+      task: { en: 'A forum hid a spoiler with a famous trick. Even the flag prefix changed:', ar: 'أخفى منتدى معلومة بخدعة مشهورة، وحتى بادئة العلم تغيّرت:' },
+      data: 'ZUX{ebg13_gjvpr_vf_cynva}',
+      hint: { en: 'ZUX is 13 letters away from MHK. ROT13 is a Caesar shift of 13: Crypto Lab → Caesar → shift 13.', ar: 'ZUX تبعد 13 حرفاً عن MHK. و ROT13 هي إزاحة قيصر بمقدار 13: مختبر التشفير ← قيصر ← إزاحة 13.' },
+      solve: {
+        en: ['Compare the prefix with the one you expect: Z → M, U → H, X → K. Every letter moved by 13.', 'A shift of 13 is called ROT13. The alphabet has 26 letters, so applying ROT13 twice gives back the original.', 'Use Crypto Lab → Caesar with shift 13. Encrypting and decrypting give the same result here.', 'Only letters change; digits and symbols stay as they are.'],
+        ar: ['قارن البادئة بالبادئة المتوقعة: Z ← M و U ← H و X ← K. كل حرف انزاح 13 موقعاً.', 'الإزاحة بمقدار 13 اسمها ROT13. والأبجدية 26 حرفاً، فتطبيق ROT13 مرتين يعيد النص الأصلي.', 'استخدم مختبر التشفير ← قيصر بإزاحة 13. والتشفير وفكّه يعطيان النتيجة نفسها هنا.', 'تتغير الحروف فقط، أما الأرقام والرموز فتبقى كما هي.']
+      },
+      hash: 'f4a8622c6572814240a6f42c79bfa1b994e88187abec80765a49dd80ec3c0862'
+    },
+    {
+      id: 'hex', level: 1, points: 75, icon: 'bi-hash',
       cat: { en: 'Encoding', ar: 'ترميز' },
       title: { en: 'Hex Dump', ar: 'تفريغ Hex' },
+      skill: { en: 'Reading bytes in hex', ar: 'قراءة البايتات بصيغة Hex' },
+      learn: 'ctf.html#encodings',
       task: { en: 'A packet capture contained these bytes:', ar: 'احتوى ملف التقاط حزم على هذه البايتات:' },
       data: '4d 48 4b 7b 68 65 78 5f 69 73 5f 62 61 73 65 31 36 7d',
       hint: { en: 'Each pair is one byte written in base 16. Use Crypto Lab → Hex → Decode.', ar: 'كل زوج هو بايت واحد مكتوب بالنظام الست عشري. استخدم مختبر التشفير ← Hex ← فك الترميز.' },
+      solve: {
+        en: ['The data is pairs made of 0–9 and a–f: hexadecimal, one byte per pair.', '4d is 77, the letter M in ASCII, so the text starts with M.', 'Crypto Lab → Hex → Decode turns all the pairs into text at once.', 'Analysts read hex every day in Wireshark and forensic tools.'],
+        ar: ['البيانات أزواج من 0–9 و a–f: نظام ست عشري، وكل زوج بايت واحد.', '4d تساوي 77، وهو الحرف M في ASCII، فالنص يبدأ بـ M.', 'مختبر التشفير ← Hex ← فك الترميز يحوّل كل الأزواج إلى نص دفعة واحدة.', 'يقرأ المحللون Hex يومياً في Wireshark وأدوات التحقيق الجنائي.']
+      },
       hash: '94252e858132428a5871130b6671fdf98d7abdbfeb13c4b6eceddf82fe31be06'
     },
     {
-      id: 'port', points: 75, icon: 'bi-door-open',
+      id: 'port', level: 1, points: 75, icon: 'bi-door-open',
       cat: { en: 'Networking', ar: 'شبكات' },
       title: { en: 'Secure Door', ar: 'الباب الآمن' },
+      skill: { en: 'Common ports', ar: 'المنافذ الشائعة' },
+      learn: 'network-lab.html#transport',
       task: { en: 'Which TCP port does HTTPS use by default? Submit it as MHK{number}.', ar: 'ما منفذ TCP الافتراضي لبروتوكول HTTPS؟ أرسله بالشكل MHK{الرقم}.' },
       hint: { en: 'Look at the Network Lab, under Ports, or run "cat ports.txt" in the Terminal Simulator.', ar: 'انظر في مختبر الشبكات تحت المنافذ، أو نفّذ الأمر "cat ports.txt" في محاكي الطرفية.' },
+      solve: {
+        en: ['HTTPS is HTTP inside TLS encryption, and it has its own well-known port.', 'Plain HTTP uses port 80; HTTPS uses a different standard number.', 'The ports table in the Network Lab, or "cat ports.txt" in the Terminal Simulator, lists it.', 'Submit only the number, inside MHK{...}.'],
+        ar: ['HTTPS هو HTTP داخل تشفير TLS، وله منفذ معروف خاص به.', 'يستخدم HTTP العادي المنفذ 80، أما HTTPS فيستخدم رقماً قياسياً آخر.', 'تجده في جدول المنافذ في مختبر الشبكات، أو بالأمر "cat ports.txt" في محاكي الطرفية.', 'أرسل الرقم فقط داخل MHK{...}.']
+      },
       hash: 'f1110ad0ff98e2846bbea6638e0dbb8b38286b1e7ac605f17c4786332d245bf5'
     },
     {
-      id: 'source', points: 100, icon: 'bi-code-slash',
+      id: 'magic', level: 1, points: 75, icon: 'bi-image',
+      cat: { en: 'Forensics', ar: 'تحقيق جنائي' },
+      title: { en: 'Wrong Extension', ar: 'امتداد مخادع' },
+      skill: { en: 'File signatures (magic bytes)', ar: 'تواقيع الملفات (Magic bytes)' },
+      learn: 'ctf.html#forensics',
+      task: { en: 'report.pdf will not open in a PDF reader. These are its first 16 bytes. What kind of file is it really? Submit its usual extension in lower case, as MHK{ext}.', ar: 'الملف report.pdf لا يفتح في قارئ PDF، وهذه أول 16 بايت منه. ما نوعه الحقيقي؟ أرسل امتداده المعتاد بحروف صغيرة، بالشكل MHK{ext}.' },
+      data: 'report.pdf\n89 50 4E 47 0D 0A 1A 0A 00 00 00 0D 49 48 44 52',
+      hint: { en: 'Every file type starts with its own "magic bytes". Decode the bytes after 89 with Crypto Lab → Hex, then check the table in section 07.', ar: 'كل نوع ملف يبدأ بـ "بايتات سحرية" خاصة به. فك البايتات بعد 89 بمختبر التشفير ← Hex، ثم راجع الجدول في القسم 07.' },
+      solve: {
+        en: ['Ignore the name. The extension is only part of the name; the content decides the real type.', 'The bytes after 89 are 50 4E 47, which are the letters P, N and G.', '89 50 4E 47 0D 0A 1A 0A is the 8-byte signature of a PNG image, and IHDR is its first block.', 'Rename the file with the right extension and it opens as a picture. On Linux, the file command does this check for you.'],
+        ar: ['تجاهل الاسم. فالامتداد مجرد جزء من الاسم، والمحتوى هو الذي يحدد النوع الحقيقي.', 'البايتات بعد 89 هي 50 4E 47، وهي الحروف P و N و G.', '89 50 4E 47 0D 0A 1A 0A هو توقيع صورة PNG المكوّن من 8 بايتات، و IHDR أول كتلة فيها.', 'أعد تسمية الملف بالامتداد الصحيح فيفتح كصورة. وفي لينكس يقوم الأمر file بهذا الفحص عنك.']
+      },
+      hash: '29d0cff0485ee27187ac9ae50b74285faa753c6706aed00cf9b5dd9b18d401bd'
+    },
+
+    /* ---------------- Level 2: intermediate ---------------- */
+    {
+      id: 'caesar', level: 2, points: 100, icon: 'bi-arrow-repeat',
+      cat: { en: 'Cryptography', ar: 'تشفير' },
+      title: { en: 'Caesar\'s Secret', ar: 'سر قيصر' },
+      skill: { en: 'Shift ciphers and known plaintext', ar: 'شيفرات الإزاحة والنص المعروف' },
+      learn: 'ctf.html#crypto',
+      task: { en: 'This message was encrypted the way Julius Caesar did it:', ar: 'شُفّرت هذه الرسالة بطريقة يوليوس قيصر:' },
+      data: 'PKN{fdhvdu_vkliw_wkuhh}',
+      hint: { en: 'Caesar shifted every letter by 3. Use Crypto Lab → Caesar → Decrypt with shift 3, or read the brute-force table.', ar: 'كان قيصر يزيح كل حرف بمقدار 3. استخدم مختبر التشفير ← قيصر ← فك التشفير بإزاحة 3، أو اقرأ جدول الكسر.' },
+      solve: {
+        en: ['The flag must start with MHK, and the text starts with PKN.', 'P is 3 letters after M, K is 3 after H and N is 3 after K, so the shift is 3.', 'Crypto Lab → Caesar → Decrypt with shift 3 gives the whole flag.', 'Knowing part of the plaintext revealed the key. This is called a known-plaintext attack.'],
+        ar: ['يجب أن يبدأ العلم بـ MHK، والنص يبدأ بـ PKN.', 'الحرف P يأتي بعد M بثلاثة، و K بعد H بثلاثة، و N بعد K بثلاثة، فالإزاحة 3.', 'مختبر التشفير ← قيصر ← فك التشفير بإزاحة 3 يعطي العلم كاملاً.', 'معرفة جزء من النص الأصلي كشفت المفتاح، وهذا يسمّى هجوم النص المعروف.']
+      },
+      hash: 'f48caea71b557c5fd1e8324059bedbb5b6edbeadd1c4d7d0dee0429607def52f'
+    },
+    {
+      id: 'source', level: 2, points: 100, icon: 'bi-code-slash',
       cat: { en: 'Web', ar: 'ويب' },
       title: { en: 'Hidden in the Source', ar: 'مخفي في الكود' },
+      skill: { en: 'Reading what the browser receives', ar: 'قراءة ما يستلمه المتصفح' },
+      learn: 'ctf.html#web',
       task: { en: 'A developer left a note inside this page\'s HTML, right next to the CTF section. Find it.', ar: 'ترك مطوّر ملاحظة داخل كود HTML لهذه الصفحة بجانب قسم CTF مباشرة. جدها.' },
       hint: { en: 'Press Ctrl+U to view the page source (or F12 → Elements) and search for "CTF". Look for an HTML comment.', ar: 'اضغط Ctrl+U لعرض كود الصفحة (أو F12 ← Elements) وابحث عن "CTF". ابحث عن تعليق HTML.' },
+      solve: {
+        en: ['Everything a page shows comes from HTML that the browser downloads, and you can read all of it.', 'Press Ctrl+U to view the source, or open F12 → Elements.', 'Search for "CTF" and look for a comment between <!-- and -->.', 'Developers must never leave secrets in comments: every visitor receives them.'],
+        ar: ['كل ما تعرضه الصفحة يأتي من كود HTML ينزّله المتصفح، ويمكنك قراءته كله.', 'اضغط Ctrl+U لعرض الكود، أو افتح F12 ← Elements.', 'ابحث عن "CTF" وعن تعليق بين <!-- و -->.', 'على المطوّرين ألا يتركوا أسراراً في التعليقات أبداً، فكل زائر يستلمها.']
+      },
       hash: 'b8cac3fe50e5a6fea4d202891a9ea2eceaa5e654d378bdd6f00b6b97646c2175'
     },
     {
-      id: 'log', points: 150, icon: 'bi-journal-code',
+      id: 'url', level: 2, points: 100, icon: 'bi-link-45deg',
+      cat: { en: 'Web', ar: 'ويب' },
+      title: { en: 'Percent Signs', ar: 'علامات النسبة' },
+      skill: { en: 'URL encoding', ar: 'ترميز الروابط' },
+      learn: 'ctf.html#web',
+      task: { en: 'This search appeared in a web server log. What was really searched for?', ar: 'ظهر هذا البحث في سجل خادم ويب. عن ماذا بحث فعلاً؟' },
+      data: 'https://shop.example/search?q=%4D%48%4B%7B%70%65%72%63%65%6E%74%5F%73%69%67%6E%73%5F%61%72%65%5F%68%65%78%7D',
+      hint: { en: 'URL encoding writes a byte as % followed by two hex digits: %41 is "A". Paste the part after q= into Crypto Lab → Hex → Decode, which ignores the % signs.', ar: 'ترميز الروابط يكتب البايت كعلامة % يليها رقمان ست عشريان: %41 تعني "A". الصق ما بعد q= في مختبر التشفير ← Hex ← فك الترميز، فهو يتجاهل علامات %.' },
+      solve: {
+        en: ['Everything after q= is the search text, written as %XX codes.', 'URL (percent) encoding writes each byte as % plus two hex digits, so %4D is 0x4D, the letter M.', 'Paste the part after q= into Crypto Lab → Hex → Decode, or run decodeURIComponent() on it in the browser console.', 'Attackers encode their input like this to slip past simple filters, so analysts decode logs before reading them.'],
+        ar: ['كل ما بعد q= هو نص البحث، مكتوباً برموز %XX.', 'ترميز الروابط (Percent encoding) يكتب كل بايت كعلامة % ورقمين ست عشريين، فـ %4D تعني 0x4D وهو الحرف M.', 'الصق ما بعد q= في مختبر التشفير ← Hex ← فك الترميز، أو نفّذ عليه decodeURIComponent() في طرفية المتصفح.', 'يرمّز المهاجمون مدخلاتهم بهذه الطريقة لتجاوز المرشحات البسيطة، لذا يفك المحللون ترميز السجلات قبل قراءتها.']
+      },
+      hash: '18bd518df8132ce313b8e39a7fb955b494fdb15b5bf5958313c6ffd6a80d4a48'
+    },
+    {
+      id: 'subnet', level: 2, points: 100, icon: 'bi-diagram-3',
+      cat: { en: 'Networking', ar: 'شبكات' },
+      title: { en: 'Edge of the Subnet', ar: 'حافة الشبكة الفرعية' },
+      skill: { en: 'Subnetting', ar: 'تقسيم الشبكات الفرعية' },
+      learn: 'network-lab.html#subnet',
+      task: { en: 'A device has the address 192.168.10.37/28. What is the broadcast address of its subnet? Submit it as MHK{address}.', ar: 'جهاز عنوانه 192.168.10.37/28. ما عنوان البث (Broadcast) لشبكته الفرعية؟ أرسله بالشكل MHK{العنوان}.' },
+      hint: { en: 'A /28 leaves 4 host bits, so every subnet has 16 addresses: .0, .16, .32 … Find the block that contains .37. The Network Lab has a subnet analyzer.', ar: 'البادئة /28 تترك 4 بتات للأجهزة، فكل شبكة فرعية فيها 16 عنواناً: .0 و .16 و .32 … ابحث عن الكتلة التي تحتوي .37. وفي مختبر الشبكات محلل للشبكات الفرعية.' },
+      solve: {
+        en: ['A /28 prefix keeps 28 bits for the network, which leaves 32 − 28 = 4 bits for hosts.', '4 host bits give 2⁴ = 16 addresses per subnet, so the subnets start at .0, .16, .32, .48 and so on.', '.37 falls in the block that starts at .32, so 192.168.10.32 is the network address.', 'The broadcast address is the last one in the block: the network address plus 15.'],
+        ar: ['البادئة /28 تحجز 28 بتاً للشبكة، فيبقى 32 − 28 = 4 بتات للأجهزة.', '4 بتات تعطي 2⁴ = 16 عنواناً لكل شبكة فرعية، فالشبكات تبدأ عند .0 و .16 و .32 و .48 وهكذا.', '.37 تقع في الكتلة التي تبدأ عند .32، فعنوان الشبكة 192.168.10.32.', 'عنوان البث هو آخر عنوان في الكتلة: عنوان الشبكة زائد 15.']
+      },
+      hash: 'b89b64479089c3e40283f830963dcbea7c5bddcdec006306f8dddaf8ad07b01d'
+    },
+    {
+      id: 'log', level: 2, points: 150, icon: 'bi-journal-code',
       cat: { en: 'Blue Team', ar: 'الفريق الأزرق' },
       title: { en: 'Log Detective', ar: 'محقق السجلات' },
+      skill: { en: 'Reading login logs', ar: 'قراءة سجلات الدخول' },
+      learn: 'soc.html#logs',
       task: { en: 'Which IP address brute-forced the admin account and then logged in successfully? Submit it as MHK{ip}.', ar: 'أي عنوان IP نفّذ هجوم تخمين على حساب admin ثم سجّل الدخول بنجاح؟ أرسله بالشكل MHK{ip}.' },
       data: [
         'Nov 27 02:14:01 srv sshd: Failed password for admin from 198.51.100.23',
@@ -740,7 +980,137 @@ window.MHK_LABS_DATA = (function () {
         'Nov 27 02:16:40 srv sshd: Failed password for root from 198.51.100.23'
       ].join('\n'),
       hint: { en: 'Look for several "Failed" lines from the same address, followed by "Accepted" for admin.', ar: 'ابحث عن عدة أسطر "Failed" من نفس العنوان، يليها "Accepted" لحساب admin.' },
+      solve: {
+        en: ['Group the lines by source address and by result: Failed or Accepted.', 'One address fails against admin four times in four seconds. That is too fast for a person, so it is an automated brute-force attack.', 'Two seconds later the same address is Accepted as admin: the attack worked.', 'In a real SOC this is an incident: block the address, reset the password, turn on MFA and check what the attacker did next.'],
+        ar: ['جمّع الأسطر حسب العنوان المصدر وحسب النتيجة: Failed أو Accepted.', 'عنوان واحد يفشل مع حساب admin أربع مرات في أربع ثوانٍ، وهذا أسرع من أي إنسان، فهو هجوم تخمين آلي.', 'بعد ثانيتين يُقبل العنوان نفسه كمستخدم admin، أي أن الهجوم نجح.', 'في مركز SOC حقيقي هذا حادث أمني: احظر العنوان، وأعد تعيين كلمة المرور، وفعّل المصادقة متعددة العوامل، وافحص ما فعله المهاجم بعدها.']
+      },
       hash: '3ec1da440558ecf707b61b5cf876b42864ec61e650ed5b4a971aece3516dbd22'
+    },
+    {
+      id: 'exif', level: 2, points: 150, icon: 'bi-geo-alt',
+      cat: { en: 'OSINT', ar: 'استخبارات مفتوحة المصدر' },
+      title: { en: 'Where Was It Taken?', ar: 'أين التُقطت الصورة؟' },
+      skill: { en: 'Photo metadata (EXIF)', ar: 'بيانات الصور الوصفية (EXIF)' },
+      learn: 'ctf.html#advanced',
+      task: { en: 'Someone posted a photo with the caption "guess where I am". The file still has its metadata. In which city was it taken? Submit the English name in lower case, as MHK{city}.', ar: 'نشر شخص صورة وكتب معها "احزر أين أنا". وما زال الملف يحمل بياناته الوصفية. في أي مدينة التُقطت؟ أرسل اسمها الإنجليزي بحروف صغيرة، بالشكل MHK{city}.' },
+      data: [
+        'File name     : IMG_2048.jpg',
+        'Date taken    : 2026:03:21 18:42:07',
+        'Camera        : (model removed)',
+        'GPS latitude  : 33° 18\' 46.1" N',
+        'GPS longitude : 44° 21\' 41.4" E',
+        'GPS altitude  : 38 m'
+      ].join('\n'),
+      hint: { en: 'Convert degrees, minutes and seconds to decimal (33 + 18/60 + 46.1/3600), or type the coordinates into any map.', ar: 'حوّل الدرجات والدقائق والثواني إلى رقم عشري (33 + 18/60 + 46.1/3600)، أو اكتب الإحداثيات في أي خريطة.' },
+      solve: {
+        en: ['Phones save EXIF metadata inside each photo: the camera, the time and often the exact GPS position.', '33° 18\' 46.1" N, 44° 21\' 41.4" E is about 33.3128, 44.3615 in decimal degrees.', 'Typing those numbers into any map shows the city straight away.', 'Privacy lesson: remove location data before you share a photo. Some apps and sites strip it for you, but not all of them do.'],
+        ar: ['تحفظ الهواتف بيانات EXIF داخل كل صورة: نوع الكاميرا والوقت، وغالباً الموقع الدقيق بالـ GPS.', '33° 18\' 46.1" N و 44° 21\' 41.4" E تساوي تقريباً 33.3128 و 44.3615 بالدرجات العشرية.', 'كتابة هذين الرقمين في أي خريطة تُظهر المدينة فوراً.', 'درس الخصوصية: احذف بيانات الموقع قبل مشاركة أي صورة. بعض التطبيقات والمواقع تحذفها عنك، لكن ليس كلها.']
+      },
+      hash: '695cfd5411249c591108c10182a0ec459e03be0a15643c9dbeb50c2f699ac555'
+    },
+
+    /* ---------------- Level 3: advanced ---------------- */
+    {
+      id: 'jwt', level: 3, points: 200, icon: 'bi-person-badge',
+      cat: { en: 'Web', ar: 'ويب' },
+      title: { en: 'Token Inspector', ar: 'فاحص الرموز' },
+      skill: { en: 'Reading a JSON Web Token', ar: 'قراءة رمز JWT' },
+      learn: 'ctf.html#encodings',
+      task: { en: 'After you log in, a web app saves this token in the browser. The developer believes it is encrypted. Is it?', ar: 'بعد تسجيل الدخول يحفظ تطبيق ويب هذا الرمز في المتصفح، ويعتقد المطوّر أنه مشفّر. فهل هو كذلك؟' },
+      data: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdHVkZW50NDIiLCJyb2xlIjoidXNlciIsIm5vdGUiOiJNSEt7and0X3BheWxvYWRzX2FyZV9wdWJsaWN9IiwiaWF0IjoxNzk2ODg5NjAwfQ.LNKapz048diAh8CEsT0y7AJj-v82aJldQ-FnE7iZBBc',
+      hint: { en: 'A JSON Web Token (JWT) is three Base64url parts separated by dots: header, payload and signature. Decode the middle one.', ar: 'رمز JWT ثلاثة أجزاء بترميز Base64url تفصلها نقاط: الترويسة والحمولة والتوقيع. فك ترميز الجزء الأوسط.' },
+      solve: {
+        en: ['Split the token at the two dots into header, payload and signature.', 'The first two parts start with eyJ, which is Base64 for {" : the start of a JSON object.', 'Paste the middle part into Crypto Lab → Base64 → Decode and read the "note" field.', 'A JWT is signed, not encrypted. Anyone can read it; the signature only stops people from changing it. Never put secrets in a JWT payload.'],
+        ar: ['قسّم الرمز عند النقطتين إلى ترويسة وحمولة وتوقيع.', 'الجزءان الأولان يبدآن بـ eyJ، وهي ترميز Base64 لـ {" أي بداية كائن JSON.', 'الصق الجزء الأوسط في مختبر التشفير ← Base64 ← فك الترميز واقرأ الحقل "note".', 'رمز JWT موقّع وليس مشفّراً: يستطيع أي شخص قراءته، والتوقيع يمنع تعديله فقط. لا تضع أسراراً في حمولة JWT أبداً.']
+      },
+      hash: '282a73f944db11c6a3c7b116e1e1aa705218d33e023642e622e45c23435a87e3'
+    },
+    {
+      id: 'layers', level: 3, points: 200, icon: 'bi-layers',
+      cat: { en: 'Encoding', ar: 'ترميز' },
+      title: { en: 'Onion', ar: 'البصلة' },
+      skill: { en: 'Chaining decoders', ar: 'فك الترميز على مراحل' },
+      learn: 'ctf.html#encodings',
+      task: { en: 'Someone wrapped a flag in three layers of encoding. Peel them one at a time:', ar: 'غلّف شخص العلم بثلاث طبقات من الترميز. قشّرها واحدة تلو الأخرى:' },
+      data: '57 6c 56 59 65 32 4e 79 63 6e 6c 66 59 6d 46 79 58 33 6c 75 62 48 4a 6c 58 32 35 6e 58 32 35 66 5a 33 5a 36 63 6e 30 3d',
+      hint: { en: 'After each step ask "what does this look like now?" The order is Hex, then Base64, then a letter shift. All three are in the Crypto Lab.', ar: 'بعد كل خطوة اسأل نفسك: "بماذا يبدو هذا الآن؟" الترتيب: Hex ثم Base64 ثم إزاحة حروف. وكلها في مختبر التشفير.' },
+      solve: {
+        en: ['Layer 1 is pairs of hex digits. Crypto Lab → Hex → Decode gives text that ends with "=".', 'Layer 2: that text is Base64. Decoding it gives something that looks like ZUX{...}.', 'Layer 3: ZUX is MHK moved by 13 letters, so apply Caesar with shift 13 (ROT13).', 'Malware stacks encodings in the same way. Tools such as CyberChef chain the steps into a reusable "recipe".'],
+        ar: ['الطبقة الأولى أزواج من أرقام ست عشرية. مختبر التشفير ← Hex ← فك الترميز يعطي نصاً ينتهي بـ "=".', 'الطبقة الثانية: ذلك النص Base64، وفك ترميزه يعطي شيئاً يشبه ZUX{...}.', 'الطبقة الثالثة: ZUX هي MHK مزاحة 13 حرفاً، فطبّق قيصر بإزاحة 13 (ROT13).', 'البرمجيات الخبيثة تكدّس الترميزات بالطريقة نفسها، وأدوات مثل CyberChef تربط الخطوات في "وصفة" قابلة لإعادة الاستخدام.']
+      },
+      hash: '702a55cf6a0f78a33e1cf54bfafcd9d380594ab0829012db8d2a916abf54b26f'
+    },
+    {
+      id: 'portscan', level: 3, points: 200, icon: 'bi-radar',
+      cat: { en: 'Blue Team', ar: 'الفريق الأزرق' },
+      title: { en: 'Scan Report', ar: 'تقرير المسح' },
+      skill: { en: 'Spotting a port scan', ar: 'كشف مسح المنافذ' },
+      learn: 'ethical-hacking.html#scan',
+      task: { en: 'One address scanned this server, and the firewall let it through on exactly one port. Which service normally runs on that port? Submit its short name in lower case, as MHK{service}.', ar: 'عنوان واحد مسح هذا الخادم، وسمح له الجدار الناري بالمرور عبر منفذ واحد فقط. ما الخدمة التي تعمل عادة على ذلك المنفذ؟ أرسل اسمها المختصر بحروف صغيرة، بالشكل MHK{service}.' },
+      data: [
+        'Dec 02 01:10:00 fw: ALLOW SRC=192.0.2.200   DST=198.51.100.10 DPT=443',
+        'Dec 02 01:10:01 fw: DENY  SRC=203.0.113.66  DST=198.51.100.10 DPT=21',
+        'Dec 02 01:10:01 fw: DENY  SRC=203.0.113.66  DST=198.51.100.10 DPT=22',
+        'Dec 02 01:10:01 fw: DENY  SRC=203.0.113.66  DST=198.51.100.10 DPT=23',
+        'Dec 02 01:10:02 fw: DENY  SRC=203.0.113.66  DST=198.51.100.10 DPT=25',
+        'Dec 02 01:10:02 fw: DENY  SRC=203.0.113.66  DST=198.51.100.10 DPT=110',
+        'Dec 02 01:10:02 fw: DENY  SRC=203.0.113.66  DST=198.51.100.10 DPT=445',
+        'Dec 02 01:10:03 fw: DENY  SRC=203.0.113.66  DST=198.51.100.10 DPT=3306',
+        'Dec 02 01:10:03 fw: ALLOW SRC=203.0.113.66  DST=198.51.100.10 DPT=3389',
+        'Dec 02 01:10:03 fw: DENY  SRC=203.0.113.66  DST=198.51.100.10 DPT=5900',
+        'Dec 02 01:10:04 fw: DENY  SRC=203.0.113.66  DST=198.51.100.10 DPT=8080'
+      ].join('\n'),
+      hint: { en: 'Keep only the lines from the address that tries many ports, then find its single ALLOW. The port table in the Ethical Hacking topic (or "cat ports.txt" in the Terminal Simulator) names the service.', ar: 'أبقِ فقط أسطر العنوان الذي يجرّب منافذ كثيرة، ثم ابحث عن سطر ALLOW الوحيد له. جدول المنافذ في موضوع الاختراق الأخلاقي (أو الأمر "cat ports.txt" في محاكي الطرفية) يذكر اسم الخدمة.' },
+      solve: {
+        en: ['One address tries ten different ports in four seconds. That pattern is a port scan, like the one Nmap runs.', 'Ignore the other address: a single connection to port 443 is normal web traffic.', 'Every line from the scanner is DENY except one ALLOW, so that port is reachable from the internet.', 'That port gives remote control of a Windows desktop and is a favourite way in for ransomware gangs. It should only be reachable through a VPN.'],
+        ar: ['عنوان واحد يجرّب عشرة منافذ مختلفة في أربع ثوانٍ، وهذا النمط مسح منافذ مثل الذي ينفّذه Nmap.', 'تجاهل العنوان الآخر: اتصال واحد بالمنفذ 443 حركة ويب طبيعية.', 'كل أسطر الماسح DENY ما عدا سطراً واحداً ALLOW، فذلك المنفذ مكشوف على الإنترنت.', 'ذلك المنفذ يتيح التحكم عن بُعد بسطح مكتب ويندوز، وهو مدخل مفضّل لعصابات الفدية، فيجب ألا يُتاح إلا عبر VPN.']
+      },
+      hash: '43bc5d36b5c4415ec19368377b94371c74e13a1b15fa38fe654bf7bd3905ab59'
+    },
+    {
+      id: 'hash', level: 3, points: 250, icon: 'bi-fingerprint',
+      cat: { en: 'Cryptography', ar: 'تشفير' },
+      title: { en: 'Leaked Hash', ar: 'بصمة مسرّبة' },
+      skill: { en: 'Dictionary attacks on hashes', ar: 'هجمات القاموس على البصمات' },
+      learn: 'security-lab.html#storage',
+      task: { en: 'A breached site stored passwords as plain SHA-256 hashes, with no salt. This hash belongs to the admin, and the password is one of the ten words below. Submit it as MHK{password}.', ar: 'موقع مخترق كان يخزّن كلمات المرور كبصمات SHA-256 عادية بلا ملح (Salt). هذه البصمة لحساب المدير، وكلمة مروره إحدى الكلمات العشر أدناه. أرسلها بالشكل MHK{password}.' },
+      data: 'admin : a941a4c4fd0c01cddef61b8be963bf4c1e2b0811c037ce3f1835fddf6ef6c223\n\nwordlist: password 123456 qwerty iloveyou dragon sunshine football letmein monkey shadow',
+      hint: { en: 'Hash each word with Crypto Lab → SHA-256 and compare it with the leaked hash. That is exactly what a dictionary attack does, only much faster.', ar: 'احسب بصمة كل كلمة بمختبر التشفير ← SHA-256 وقارنها بالبصمة المسرّبة. وهذا بالضبط ما يفعله هجوم القاموس، لكن بسرعة أكبر بكثير.' },
+      solve: {
+        en: ['A hash cannot be turned back into the password, but the same input always gives the same hash.', 'So hash every candidate and compare: Crypto Lab → SHA-256, one word at a time.', 'Exactly one word gives the leaked hash. Real tools such as hashcat test billions of guesses per second this way.', 'Defence: store passwords with a unique salt and a slow algorithm such as Argon2id or bcrypt, so this attack becomes far too slow.'],
+        ar: ['لا يمكن إرجاع البصمة إلى كلمة المرور، لكن المدخل نفسه يعطي البصمة نفسها دائماً.', 'لذلك احسب بصمة كل كلمة مرشّحة وقارن: مختبر التشفير ← SHA-256، كلمة بعد كلمة.', 'كلمة واحدة فقط تعطي البصمة المسرّبة. والأدوات الحقيقية مثل hashcat تجرّب بهذه الطريقة مليارات التخمينات في الثانية.', 'الحماية: خزّن كلمات المرور بملح فريد وخوارزمية بطيئة مثل Argon2id أو bcrypt، فيصبح هذا الهجوم بطيئاً جداً.']
+      },
+      hash: 'e72129398a03cc30fbb0136bd9955c1e30baf401ad2a64b5b80bcdcd3bab7e26'
+    },
+    {
+      id: 'xor', level: 3, points: 250, icon: 'bi-intersect',
+      cat: { en: 'Cryptography', ar: 'تشفير' },
+      title: { en: 'Single-Byte XOR', ar: 'XOR ببايت واحد' },
+      skill: { en: 'XOR and known plaintext', ar: 'XOR والنص المعروف' },
+      learn: 'ctf.html#crypto',
+      task: { en: 'Malware hid its settings by XOR-ing every byte with the same secret key byte. Recover the flag:', ar: 'أخفى برنامج خبيث إعداداته بعملية XOR لكل بايت مع بايت مفتاح سري واحد. استرجع العلم:' },
+      data: '17 12 11 21 22 35 28 05 33 29 05 33 2e 29 05 35 2d 34 05 33 34 2c 3f 28 29 3f 27',
+      hint: { en: 'The flag starts with "M" (0x4D). Because (M XOR key) XOR M = key, the first byte reveals the key. Then XOR every byte with it, for example in the browser console.', ar: 'العلم يبدأ بـ "M" (0x4D). ولأن (M XOR المفتاح) XOR M = المفتاح، فالبايت الأول يكشف المفتاح. بعدها طبّق XOR على كل بايت، مثلاً في طرفية المتصفح.' },
+      solve: {
+        en: ['XOR undoes itself: if c = p XOR k, then p = c XOR k and k = c XOR p.', 'The first plaintext byte must be "M" (0x4D) and the first ciphertext byte is 0x17, so the key is 0x17 XOR 0x4D.', 'XOR every byte with the key in the console: "17 12 ...".split(" ").map(h => String.fromCharCode(parseInt(h, 16) ^ KEY)).join("")', 'A one-byte key has only 256 possible values, so malware analysts break it in seconds.'],
+        ar: ['عملية XOR تعكس نفسها: إذا كان c = p XOR k فإن p = c XOR k و k = c XOR p.', 'البايت الأول من النص الأصلي يجب أن يكون "M" (0x4D) والبايت الأول من النص المشفّر 0x17، فالمفتاح هو 0x17 XOR 0x4D.', 'طبّق XOR على كل بايت مع المفتاح في الطرفية: "17 12 ...".split(" ").map(h => String.fromCharCode(parseInt(h, 16) ^ KEY)).join("")', 'المفتاح ذو البايت الواحد له 256 قيمة فقط، لذا يكسره محللو البرمجيات الخبيثة في ثوانٍ.']
+      },
+      hash: 'f57e9adc1b8b5a14b7df620792adbd3ff1ed48c4bf8c9586bfb09763a6ba3efa'
+    },
+    {
+      id: 'vigenere', level: 3, points: 300, icon: 'bi-key',
+      cat: { en: 'Cryptography', ar: 'تشفير' },
+      title: { en: 'Vigenère\'s Square', ar: 'مربع فيجنير' },
+      skill: { en: 'Breaking a repeating key', ar: 'كسر المفتاح المتكرر' },
+      learn: 'ctf.html#crypto',
+      task: { en: 'This flag was encrypted with the Vigenère cipher. Only letters change, and the key repeats and skips symbols:', ar: 'شُفّر هذا العلم بشيفرة فيجنير. تتغير الحروف فقط، والمفتاح يتكرر ويتخطى الرموز:' },
+      data: 'OFL{zzicoiig_lfiuu_y_msei_pbruqk_lip}',
+      hint: { en: 'Known plaintext again: the first three letters must decrypt to MHK, which gives the first three letters of the key. The key is a five-letter word from this site\'s name.', ar: 'النص المعروف مرة أخرى: أول ثلاثة حروف يجب أن تصبح MHK، وهذا يعطيك أول ثلاثة حروف من المفتاح. والمفتاح كلمة من خمسة حروف في اسم هذا الموقع.' },
+      solve: {
+        en: ['Vigenère is several Caesar shifts taking turns: each key letter gives the shift for one plaintext letter (A = 0, B = 1 …).', 'O − M = 2 (C), F − H = −2 = 24 (Y) and L − K = 1 (B), so the key starts with C, Y, B.', 'The five-letter word in "CYBER SECURITY MHK" that starts with CYB completes the key.', 'Decrypt letter by letter with the repeating key, or use CyberChef → Vigenère Decode. A short, guessable key is what broke this cipher.'],
+        ar: ['شيفرة فيجنير عدة إزاحات قيصر تتناوب: كل حرف من المفتاح يحدد إزاحة حرف واحد من النص (A = 0 و B = 1 …).', 'O − M = 2 (C)، و F − H = −2 = 24 (Y)، و L − K = 1 (B)، فالمفتاح يبدأ بـ C و Y و B.', 'الكلمة ذات الحروف الخمسة في "CYBER SECURITY MHK" التي تبدأ بـ CYB تكمل المفتاح.', 'فك التشفير حرفاً حرفاً بالمفتاح المتكرر، أو استخدم CyberChef ← Vigenère Decode. فالمفتاح القصير الذي يسهل تخمينه هو ما كسر هذه الشيفرة.']
+      },
+      hash: '74e9471f2084713b90b8773864d4a0a0b46d08a436403728cd33ce8fa1bf6251'
     }
   ];
 
@@ -930,10 +1300,10 @@ window.MHK_LABS_DATA = (function () {
         ['Stops JavaScript from reading the cookie', 'Encrypts the cookie', 'Makes the cookie permanent', 'Sends it only over HTTP'],
         ['تمنع JavaScript من قراءة الكوكي', 'تشفّر الكوكي', 'تجعل الكوكي دائماً', 'ترسلها عبر HTTP فقط'],
         0, 'It protects session cookies from being stolen through XSS.', 'تحمي كوكيز الجلسة من السرقة عبر XSS.'),
-      q('Which risk was #1 in the OWASP Top 10 (2021)?', 'أي خطر كان رقم 1 في قائمة OWASP Top 10 لعام 2021؟',
+      q('Which risk is #1 in the OWASP Top 10:2025?', 'أي خطر يحتل المرتبة 1 في قائمة OWASP Top 10:2025؟',
         ['Broken Access Control', 'Injection', 'Server-Side Request Forgery', 'Security Logging Failures'],
         ['خلل التحكم في الوصول', 'الحقن', 'تزوير الطلبات من جهة الخادم', 'إخفاقات التسجيل الأمني'],
-        0, 'Broken Access Control moved from #5 to #1 in 2021.', 'انتقل خلل التحكم في الوصول من المرتبة 5 إلى 1 في 2021.'),
+        0, 'Broken Access Control has been #1 since 2021, and in 2025 it also covers SSRF.', 'يحتل خلل التحكم في الوصول المرتبة 1 منذ 2021، وفي 2025 صار يشمل SSRF أيضاً.'),
       q('What is a Content-Security-Policy (CSP) used for?', 'لماذا تُستخدم سياسة أمان المحتوى (CSP)؟',
         ['Controlling which scripts and resources a page may load', 'Compressing pages', 'Storing sessions', 'Speeding up DNS'],
         ['التحكم بالسكربتات والموارد التي يمكن للصفحة تحميلها', 'ضغط الصفحات', 'تخزين الجلسات', 'تسريع DNS'],
