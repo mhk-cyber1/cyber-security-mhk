@@ -18,7 +18,8 @@ const { startServer, openBrowser, needsChrome, builtPages, realErrors, tempDir, 
  * reach its limit of 120 API calls a minute.
  */
 function browserTest(name, body, { downloads = false } = {}) {
-  test(name, needsChrome, async t => {
+  // a stuck test fails by name after 4 minutes instead of holding up the whole run
+  test(name, { ...needsChrome, timeout: 4 * 60e3 }, async t => {
     const server = await startServer();
     const files = downloads ? tempDir('downloads') : null;      // page.files: where downloads land
     const page = await openBrowser({ downloads: files });

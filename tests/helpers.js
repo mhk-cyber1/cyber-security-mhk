@@ -136,10 +136,10 @@ async function openBrowser({ width = 1280, height = 900, mobile = false, downloa
     await sleep(100);
     try { port = Number(fs.readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]) || null; } catch { /* not yet */ }
   }
-  if (!port) throw new Error('Chrome did not start');
+  if (!port) { chrome.kill(); throw new Error('Chrome did not start'); }
   let target = null;
   for (let i = 0; i < 50 && !target; i++) {
-    try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === 'page'); } catch { /* not yet */ }
+    try { target = (await (await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(5000) })).json()).find(t => t.type === 'page'); } catch { /* not yet */ }
     if (!target) await sleep(100);
   }
 
@@ -154,15 +154,31 @@ async function openBrowser({ width = 1280, height = 900, mobile = false, downloa
       if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); return; }
       listeners.forEach(fn => fn(msg));
     });
-    const send = (method, params = {}) => new Promise((resolve, reject) => {
+    // Every call to the browser ends: with its answer, an error after `timeout` ms, or an error when
+    // the connection closes (Chrome may close it before answering, e.g. to Browser.close). Without
+    // this a test could wait forever, until GitHub stops the whole run.
+    ws.addEventListener('close', () => {
+      for (const done of pending.values()) done({ error: { message: 'the browser connection closed' } });
+      pending.clear();
+    });
+    const send = (method, params = {}, timeout = 30000) => new Promise((resolve, reject) => {
+      if (ws.readyState !== WebSocket.OPEN) { reject(new Error(`${method}: the browser connection is closed`)); return; }
       const n = ++id;
-      pending.set(n, msg => (msg.error ? reject(new Error(`${method}: ${msg.error.message}`)) : resolve(msg.result)));
+      const timer = setTimeout(() => {
+        pending.delete(n);
+        reject(new Error(`${method}: no answer from the browser in ${timeout / 1000} s`));
+      }, timeout);
+      pending.set(n, msg => {
+        clearTimeout(timer);
+        if (msg.error) reject(new Error(`${method}: ${msg.error.message}`)); else resolve(msg.result);
+      });
       ws.send(JSON.stringify({ id: n, method, params }));
     });
     return { ws, send, on: fn => listeners.push(fn) };
   };
 
-  const browserConn = await connect((await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl);
+  if (!target) { chrome.kill(); throw new Error('Chrome started but opened no page'); }
+  const browserConn = await connect((await (await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(5000) })).json()).webSocketDebuggerUrl);
   if (downloads) await browserConn.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads });
   const conn = await connect(target.webSocketDebuggerUrl);
 
@@ -201,7 +217,7 @@ async function openBrowser({ width = 1280, height = 900, mobile = false, downloa
       await conn.send('DOM.setFileInputFiles', { nodeId, files: [file] });
     },
     async close() {
-      try { await browserConn.send('Browser.close'); } catch { /* already closed */ }
+      try { await browserConn.send('Browser.close', {}, 5000); } catch { /* closed already, or closed before answering */ }
       await new Promise(resolve => { if (chrome.exitCode !== null) resolve(); else { chrome.once('exit', resolve); setTimeout(resolve, 3000); } });
       if (chrome.exitCode === null) chrome.kill();
       browserConn.ws.close(); conn.ws.close();

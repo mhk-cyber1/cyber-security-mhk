@@ -165,7 +165,7 @@ Every page is built twice: English in the root (`ctf.html`) and Arabic in `ar/` 
 - `tests/browser.test.js`: the site in headless Chrome: every page without errors, language switching, the boot screen, charts, CTF flags, the contact form with the server, the founder bylines, the policy pages, progress backups and offline mode. It needs Chrome, Edge or Chromium (or `CHROME_PATH`); without one these tests are skipped.
 
 Each run starts its own server with an empty database in the temp folder, so `server/data` is never touched. `npm run test:quick` skips the browser; `npm run check` only checks that the pages were rebuilt.
-GitHub runs the same suite on every upload (`.github/workflows/publish.yml`) and publishes the site only when it passes.
+GitHub runs the same suite on every upload (`.github/workflows/publish.yml`) and publishes the site only when it passes. There, each failed test is listed by name on the run page (`tests/github-reporter.mjs`), and every wait on the browser has a time limit, so a stuck test fails within minutes instead of holding up the run.
 
 ### Project structure
 ```
