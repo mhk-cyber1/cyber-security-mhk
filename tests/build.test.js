@@ -22,6 +22,8 @@ const urlOf = p => SITE + p.replace(/(^|\/)index\.html$/, '$1');   // home pages
 const fileOf = url => { const rel = url.slice(SITE.length); return rel === '' || rel.endsWith('/') ? rel + 'index.html' : rel; };
 const isRuntime = p => /<html[^>]*data-lang-mode="runtime"/.test(html[p]);
 const AUTHOR = { en: 'Mohammed Hamed', ar: 'محمد حامد' };   // as on the about page, bylines and structured data
+const TELEGRAM = 'https://t.me/i5pxf';                       // CONTACT.telegram in tools/build.js
+const WHATSAPP = 'https://wa.me/9647825395953';              // CONTACT.whatsapp: +964 782 539 5953
 const TOPIC_PAGES = ['fundamentals.html', 'ethical-hacking.html', 'security-lab.html', 'ctf.html', 'tools.html', 'network-lab.html', 'soc.html'];
 
 test('the built pages match their sources (node tools/build.js --check)', () => {
@@ -163,6 +165,7 @@ for (const p of pages) {
       assert.equal(byType.Person.name, ar ? AUTHOR.ar : AUTHOR.en);
       assert.equal(byType.Organization.name, 'CYBER SECURITY MHK');
       assert.equal(byType.Organization.founder['@id'], byType.Person['@id']);
+      assert.deepEqual(byType.Person.sameAs, [TELEGRAM], 'the founder\'s public profile');
       const main = byType[expected];
       assert.equal(main.inLanguage, ar ? 'ar' : 'en');
       if (expected === 'Article' || expected === 'WebPage') {
@@ -199,6 +202,31 @@ test('about page: a founder section, real contact channels, and no contact form 
     assert.ok(!/demo form|النموذج التجريبي/i.test(h.replace(/<div class="card contact-card"[\s\S]*$/, '')), `${p}: no "demo form" wording outside the hidden form`);
   }
   assert.match(read('assets/server-sync.js'), /\$\('#contact-form-card'\);\s*if \(formCard\) formCard\.hidden = false;/);
+});
+
+test('Telegram and WhatsApp: a card on the about page and an icon link in every footer', () => {
+  const safe = href => `href="${href}" class="btn btn-sm channel-btn" target="_blank" rel="noopener noreferrer"`;
+  for (const p of ['about.html', 'ar/about.html']) {
+    const ar = p.startsWith('ar/');
+    const h = html[p];
+    assert.ok(h.includes(`${safe(TELEGRAM)}><span dir="ltr">@i5pxf</span>`), `${p}: Telegram card with the username`);
+    assert.ok(h.includes(`${safe(WHATSAPP)}><span dir="ltr">+964 782 539 5953</span>`), `${p}: WhatsApp card with the number`);
+    assert.ok(h.includes(`data-i18n="ch.tgT">${ar ? 'تيليجرام' : 'Telegram'}</h3>`), `${p}: Telegram title in the page language`);
+    assert.ok(h.includes(`data-i18n="ch.waT">${ar ? 'واتساب' : 'WhatsApp'}</h3>`), `${p}: WhatsApp title in the page language`);
+    const titles = [...h.matchAll(/<article class="card channel-card[^"]*">[\s\S]*?data-i18n="(ch\.\w+T)"/g)].map(m => m[1]);
+    assert.deepEqual(titles, ['ch.tgT', 'ch.waT', 'ch.ghT', 'ch.secT'], `${p}: direct channels first, then GitHub and security reports`);
+  }
+  for (const p of pages) {
+    const social = html[p].match(/<div class="footer-social">([\s\S]*?)<\/div>/);
+    assert.ok(social, `${p}: footer icon links`);
+    const links = [...social[1].matchAll(/<a href="([^"]+)" class="footer-social-link" target="_blank" rel="noopener noreferrer"[^>]* aria-label="([^"]+)">/g)];
+    assert.deepEqual(links.map(m => m[1]), [TELEGRAM, WHATSAPP, 'https://github.com/mhk-cyber1/cyber-security-mhk'], `${p}: Telegram, WhatsApp, GitHub`);
+    assert.ok(links.every(m => m[2].trim()), `${p}: every icon link has a name for screen readers`);
+  }
+  // only these two direct links, so a typo cannot add a stray account anywhere
+  for (const p of pages) {
+    for (const [, href] of html[p].matchAll(/href="(https:\/\/(?:t\.me|wa\.me)\/[^"]*)"/g)) assert.ok([TELEGRAM, WHATSAPP].includes(href), `${p}: unexpected link ${href}`);
+  }
 });
 
 test('security policy: a private report link, and no build placeholder left anywhere', () => {

@@ -629,6 +629,7 @@ html[data-theme='light'] .back-top { background: rgba(255, 255, 255, 0.95); box-
 html[data-theme='light'] .nav-backdrop { background: rgba(14, 26, 21, 0.4); }
 html[data-theme='light'] .site-footer { background: linear-gradient(180deg, transparent, #e1e9e5); }
 html[data-theme='light'] .footer-bottom { border-top-color: var(--border); }
+html[data-theme='light'] .footer-social-link { background: #ffffff; }
 html[data-theme='light'] .icon-btn kbd { background: transparent; }
 html[data-theme='light'] .bg-glow { opacity: 0.6; }
 html[data-theme='light'] #particles-canvas { opacity: 0.55; }

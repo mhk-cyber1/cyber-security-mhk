@@ -362,7 +362,7 @@ browserTest('contact, founder and policy pages', async (t, page, B) => {
     await page.go(B + 'about.html#contact');
     // on GitHub Pages the form stays hidden (checked in build.test.js); the server turns it on
     await page.waitFor(`!document.getElementById('contact-form-card').hidden`, { label: 'contact form shown by server-sync.js' });
-    assert.equal(await page.eval(`document.querySelectorAll('.channel-card').length`), 2);
+    assert.equal(await page.eval(`document.querySelectorAll('.channel-card').length`), 4, 'Telegram, WhatsApp, GitHub, security');
     await page.eval(`(() => {
       const set = (id, v) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
       set('c-name', 'Test Learner'); set('c-email', 'learner@example.com');

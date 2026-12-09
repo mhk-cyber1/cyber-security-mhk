@@ -122,8 +122,16 @@ const REPO_URL = 'https://github.com/mhk-cyber1/cyber-security-mhk';
 const CONTACT = {
   issues: REPO_URL + '/issues/new',                         // public questions and suggestions
   securityReport: REPO_URL + '/security/advisories/new',    // private vulnerability report (GitHub)
-  email: ''                                                 // e.g. 'name@example.com': adds an Email card
+  email: '',                                                // e.g. 'name@example.com': adds an Email card
+  telegram: 'i5pxf',                                        // Telegram username without @: adds a Telegram card and footer link
+  whatsapp: '9647825395953'                                 // WhatsApp number, international digits only (Iraq 07xx → 9647xx)
 };
+if (CONTACT.telegram && !/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(CONTACT.telegram)) throw new Error(`CONTACT.telegram "${CONTACT.telegram}" is not a Telegram username (5-32 letters, digits or _, no @)`);
+if (CONTACT.whatsapp && !/^[1-9]\d{7,14}$/.test(CONTACT.whatsapp)) throw new Error(`CONTACT.whatsapp "${CONTACT.whatsapp}" must be the full international number, digits only (no +, no leading 0)`);
+const TELEGRAM_URL = CONTACT.telegram && `https://t.me/${CONTACT.telegram}`;
+const WHATSAPP_URL = CONTACT.whatsapp && `https://wa.me/${CONTACT.whatsapp}`;
+// +964 782 539 5953: country code, then groups of 3, 3 and 4 (other lengths are shown as one block)
+const WHATSAPP_SHOWN = CONTACT.whatsapp && '+' + CONTACT.whatsapp.replace(/^(964)(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4');
 
 /* "Where this topic fits": the exam domains and framework items each topic page covers.
    Checked against the official lists in December 2026: CompTIA Security+ V8 (SY0-801, launched
@@ -226,6 +234,7 @@ function structuredData(id, updated) {
   if ((m.topic || m.legal) && !updated) throw new Error(`${PAGES[id].file}: no "Updated" date in its topic-meta`);
   const org = { '@type': 'Organization', '@id': ORG_ID, name: APP_NAME, url: SITE_URL, logo: SITE_URL + 'assets/icons/icon-512.png', founder: { '@id': PERSON_ID } };
   const person = { '@type': 'Person', '@id': PERSON_ID, name: AUTHOR[LANG], alternateName: AUTHOR[OTHER()], url: SITE_URL + PREFIX[LANG] + 'about.html#founder' };
+  if (TELEGRAM_URL) person.sameAs = [TELEGRAM_URL];   // the founder's public profile (WhatsApp is a phone number, not a profile)
   const data = { '@context': 'https://schema.org', '@graph': [main, org, person] };
   return `  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
 }
@@ -430,6 +439,20 @@ function pageHero(id) {
 `;
 }
 
+/* Footer: icon links to the founder's direct channels and the project on GitHub (from CONTACT). */
+function footerSocial() {
+  const link = (href, icon, key, label) => `
+            <a href="${href}" class="footer-social-link" target="_blank" rel="noopener noreferrer"${key ? ` data-i18n-aria="${key}"` : ''} aria-label="${esc(key ? tr(key) : label)}"><i class="bi ${icon}" aria-hidden="true"></i></a>`;
+  const links = [
+    TELEGRAM_URL && link(TELEGRAM_URL, 'bi-telegram', 'ch.tgT'),
+    WHATSAPP_URL && link(WHATSAPP_URL, 'bi-whatsapp', 'ch.waT'),
+    link(REPO_URL, 'bi-github', '', 'GitHub')
+  ].filter(Boolean).join('');
+  return `
+          <div class="footer-social">${links}
+          </div>`;
+}
+
 function footer() {
   const a = (pid, key) => `<li><a href="${PAGES[pid].file}" data-i18n="${key || PAGES[pid].key}">${esc(tr(key || PAGES[pid].key))}</a></li>`;
   const ext = (href, label) => `<li><a href="${href}" target="_blank" rel="noopener noreferrer">${label} <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>`;
@@ -444,7 +467,7 @@ function footer() {
             <span class="brand-text"><span class="brand-name">CYBER SECURITY</span><span class="brand-accent">MHK</span></span>
           </a>
           <p class="footer-tagline">SECURE THE DIGITAL WORLD.</p>
-          <p class="footer-desc" data-i18n="footer.desc">${esc(tr('footer.desc'))}</p>
+          <p class="footer-desc" data-i18n="footer.desc">${esc(tr('footer.desc'))}</p>${footerSocial()}
         </div>
         <nav class="footer-col" aria-labelledby="f-learn">
           <h3 id="f-learn" data-i18n="nav.learn">${esc(tr('nav.learn'))}</h3>
@@ -562,9 +585,12 @@ function contactChannels() {
               ${action}
             </article>`;
   const cards = [
+    // direct channels first: they are what most visitors look for
+    TELEGRAM_URL && card('blue', 'bi-telegram', 'private', 'ch.tgT', 'ch.tg', out(TELEGRAM_URL, `<span dir="ltr">@${esc(CONTACT.telegram)}</span>`)),
+    WHATSAPP_URL && card('green', 'bi-whatsapp', 'private', 'ch.waT', 'ch.wa', out(WHATSAPP_URL, `<span dir="ltr">${esc(WHATSAPP_SHOWN)}</span>`)),
     card('blue', 'bi-github', 'public', 'ch.ghT', 'ch.gh', out(CONTACT.issues, i18n('ch.ghBtn'))),
     card('green', 'bi-bug', 'private', 'ch.secT', 'ch.sec', `<a href="${PAGES.secpolicy.file}" class="btn btn-sm channel-btn">${i18n('ch.secBtn')}<i class="bi bi-arrow-right" aria-hidden="true"></i></a>`)
-  ];
+  ].filter(Boolean);
   if (CONTACT.email) {
     cards.push(card('amber', 'bi-envelope', 'private', 'ch.mailT', 'ch.mail', `<a href="mailto:${esc(CONTACT.email)}" class="btn btn-sm channel-btn" dir="ltr">${esc(CONTACT.email)}</a>`));
   }
