@@ -63,7 +63,7 @@ npm test
 
 كل تشغيل يستخدم خادماً خاصاً بيه وقاعدة بيانات فارغة بمجلد مؤقت، فما يلمس `server/data`. للفحص السريع بدون متصفح: `npm run test:quick`. وللتأكد إن الصفحات مبنية بعد آخر تعديل: `npm run check`.
 
-نفس الاختبارات تشتغل تلقائياً على GitHub بعد كل رفعة (ملف `.github/workflows/publish.yml`)، والموقع ما ينشر إلا إذا نجحت كلها.
+نفس الاختبارات تشتغل تلقائياً على GitHub بعد كل رفعة (ملف `.github/workflows/publish.yml`)، والموقع ما ينشر إلا إذا نجحت كلها. وبعد النشر يبلّغ **IndexNow** (Bing ومحركات ثانية) بالصفحات اللي انضافت أو تغيّرت أو انحذفت بس، حتى تتأرشف بسرعة: `tools/indexnow.js` يقارن كل صفحة بالنسخة الحية قبل النشر، ومفتاحه العلني بملف `<المفتاح>.txt` اللي يكتبه أمر البناء. إذا رفض المحرك الطلب يظهر الخطأ بخطوة IndexNow بدون ما يوقف النشر. (Google ما يستخدم IndexNow، يقرا `sitemap.xml`.)
 
 ### طريقة الفتح (بدون أي شيء إضافي)
 افتح ملف `index.html` بالضغط عليه مرتين. كل الملفات موجودة داخل المجلد (الخطوط، الأيقونات، المكتبات)، لذلك يشتغل **بدون إنترنت**.
@@ -169,7 +169,7 @@ Every page is built twice: English in the root (`ctf.html`) and Arabic in `ar/` 
 - Share images: every indexed page has its own 1200 × 630 image per language in `assets/share/`, drawn by `node tools/share-images.js` (headless Chrome, `tools/share-card.html`) from the page's own title, description, section and icon. `tools/share-cards.json` keeps a fingerprint of each; the build tests fail when a title or description changed and the images were not drawn again.
 
 Each run starts its own server with an empty database in the temp folder, so `server/data` is never touched. `npm run test:quick` skips the browser; `npm run check` only checks that the pages were rebuilt.
-GitHub runs the same suite on every upload (`.github/workflows/publish.yml`) and publishes the site only when it passes. There, each failed test is listed by name on the run page (`tests/github-reporter.mjs`), and every wait on the browser has a time limit, so a stuck test fails within minutes instead of holding up the run.
+GitHub runs the same suite on every upload (`.github/workflows/publish.yml`) and publishes the site only when it passes. There, each failed test is listed by name on the run page (`tests/github-reporter.mjs`), and every wait on the browser has a time limit, so a stuck test fails within minutes instead of holding up the run. After publishing, the pages that were added, changed or removed (and only those) are sent to **IndexNow**, which shares them with Bing and the other participating engines: `tools/indexnow.js` compares every page in `sitemap.xml` with the live copy before the site is replaced, and the build writes the public key file `<key>.txt` next to `index.html` (the key is `KEY` in `tools/indexnow.js`). A refused request shows in the IndexNow job without failing the publish. Google does not use IndexNow; it reads `sitemap.xml`.
 
 ### Project structure
 ```
@@ -179,11 +179,13 @@ GitHub runs the same suite on every upload (`.github/workflows/publish.yml`) and
 ar/*.html                            the same pages in Arabic (built; no 404)
 sw.js, manifest.webmanifest         offline support and the installable app (generated; source: src/sw.js)
 sitemap.xml, robots.txt             search engine files (generated)
+<key>.txt                            IndexNow key file (generated from tools/indexnow.js)
 src/pages/                           page content (edit these, then rebuild)
 tools/build.js                       zero-dependency static page builder (--check: are the pages up to date?)
 tests/                               automated tests (npm test): build, server, headless browser, accessibility and speed
 tools/share-images.js                draws the share images in assets/share/ (template tools/share-card.html)
-.github/workflows/publish.yml        on GitHub: run the tests, then publish to Pages only if they pass
+tools/indexnow.js                    after each publish: sends the added, changed and removed pages to IndexNow
+.github/workflows/publish.yml        on GitHub: run the tests, publish to Pages only if they pass, then notify IndexNow
 style.css, script.js                 core styles and scripts (menu, search, sections)
 assets/pages.css, pages-data.js      multi-page layout, mega menu, topic template, page strings
 assets/topic.js                      topic pages: table of contents, reading progress, self-check questions

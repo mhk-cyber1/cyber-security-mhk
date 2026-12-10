@@ -107,6 +107,7 @@ const SITE_URL = 'https://mhk-cyber1.github.io/cyber-security-mhk/';
    Google Search Console: property "URL prefix" = SITE_URL, method "HTML tag", owner cybersecurity.mhk@gmail.com.
    The code is public by design (anyone can read it in the page); removing it makes Google drop the ownership.
    Bing Webmaster Tools imports the site from Search Console, so it needs no tag of its own. */
+const INDEXNOW = require('./indexnow');   // key for the change notices sent after each publish (see tools/indexnow.js)
 const SITE_VERIFY = {
   'google-site-verification': 'TRLa6GjsII8v7VspKuUT5VCxEshnefD6-94wB4jA_g8'
 };
@@ -843,7 +844,7 @@ ${DIALOGS}
       console.error(`These built files do not match their sources: ${outdated.join(', ')}\nRun: node tools/build.js`);
       process.exitCode = 1;
     } else {
-      console.log(`All ${written.length} pages, sitemap.xml, robots.txt, manifest.webmanifest and sw.js are up to date.`);
+      console.log(`All ${written.length} pages, sitemap.xml, robots.txt, manifest.webmanifest, the IndexNow key file and sw.js are up to date.`);
     }
   }
 }
@@ -891,7 +892,9 @@ Sitemap: ${SITE_URL}sitemap.xml
   writeOut('sitemap.xml', sitemap);
   writeOut('robots.txt', robots);
   writeOut('manifest.webmanifest', JSON.stringify(manifest, null, 2) + '\n');
-  if (!CHECK) console.log(`Wrote sitemap.xml (${ids.length * LANGS.length} pages), robots.txt, manifest.webmanifest`);
+  // IndexNow key file: holds only the key; proves that the change notices sent by tools/indexnow.js come from this site
+  writeOut(INDEXNOW.KEY_FILE, INDEXNOW.KEY);
+  if (!CHECK) console.log(`Wrote sitemap.xml (${ids.length * LANGS.length} pages), robots.txt, manifest.webmanifest, ${INDEXNOW.KEY_FILE} (IndexNow key)`);
 }
 
 /* ---------- sw.js (offline support) from src/sw.js ---------- */

@@ -423,6 +423,7 @@ test('nothing stray in the main folder (a file uploaded to the wrong folder)', (
   const allowed = new Set([
     'ar', 'assets', 'server', 'src', 'tools', 'tests', '.github', '.git', 'node_modules', '_site',
     'style.css', 'script.js', 'sw.js', 'manifest.webmanifest', 'sitemap.xml', 'robots.txt',
+    require('../tools/indexnow').KEY_FILE,                        // IndexNow key file (written by the build)
     'README.md', 'package.json', 'package-lock.json', '.nojekyll', '.gitignore',
     'desktop.ini', 'Thumbs.db', '.DS_Store'                       // added by Windows / macOS on your own computer
   ]);
@@ -451,7 +452,7 @@ test('the publish workflow runs the tests first and leaves the private folders o
 });
 
 test('the scripts have no syntax errors', () => {
-  for (const f of ['script.js', 'sw.js', 'assets/theme-init.js', 'assets/labs.js', 'assets/topic.js', 'assets/server-sync.js', 'server/server.js', 'tools/build.js']) {
+  for (const f of ['script.js', 'sw.js', 'assets/theme-init.js', 'assets/labs.js', 'assets/topic.js', 'assets/server-sync.js', 'server/server.js', 'tools/build.js', 'tools/indexnow.js']) {
     try { execFileSync(process.execPath, ['--check', path.join(ROOT, f)], { stdio: 'pipe' }); } catch (err) { assert.fail(`${f}: ${err.stderr}`); }
   }
 });
