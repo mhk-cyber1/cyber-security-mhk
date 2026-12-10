@@ -12,6 +12,11 @@
 #
 # Only the public site is published: server/, src/, tools/,
 # tests/, README.md and package.json stay in the repository.
+#
+# After publishing, the pages that were added, changed or
+# removed are sent to IndexNow (Bing and other engines), so
+# they are crawled again soon (tools/indexnow.js). A problem
+# there never blocks or undoes the publish.
 # =========================================================
 name: Test and publish
 
@@ -33,6 +38,8 @@ jobs:
     name: Run the tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      indexnow: ${{ steps.changed.outputs.urls }}
     steps:
       - name: Get the files
         uses: actions/checkout@v7
@@ -55,6 +62,13 @@ jobs:
             --exclude '/node_modules' --exclude '/README.md' --exclude '/package.json' --exclude '/*.zip'
           echo "Publishing $(find _site -type f | wc -l) files"
 
+      # Compared with the live site before it is replaced. Skipped while tools/indexnow.js is not uploaded yet.
+      - name: List the pages that differ from the live site (IndexNow)
+        id: changed
+        if: hashFiles('tools/indexnow.js') != ''
+        continue-on-error: true
+        run: node tools/indexnow.js changed _site
+
       - name: Package the site for GitHub Pages
         uses: actions/upload-pages-artifact@v5
         with:
@@ -75,3 +89,29 @@ jobs:
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v5
+
+  indexnow:
+    name: Tell search engines what changed (IndexNow)
+    needs: [test, publish]
+    if: needs.test.outputs.indexnow != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true   # the site is already live; a refusal shows here without failing the run
+    permissions:
+      contents: read
+    steps:
+      - name: Get the script
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: tools
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Send the pages to IndexNow
+        env:
+          URLS: ${{ needs.test.outputs.indexnow }}
+        run: node tools/indexnow.js submit
