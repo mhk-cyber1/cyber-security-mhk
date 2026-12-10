@@ -31,7 +31,7 @@ A bilingual (Arabic / English) cyber security learning platform in a SOC style.
 | 404 | `404.html` | تظهر عند فتح رابط غير موجود |
 | بدون إنترنت | `offline.html` | تظهر عند فتح صفحة لم تُحفظ بعد والجهاز غير متصل |
 
-**الظهور في Google والمشاركة والتطبيق:** أمر البناء يكتب أيضاً `sitemap.xml` و `robots.txt` و `manifest.webmanifest` و `sw.js`. كل صفحة فيها رابط أساسي (canonical) وبطاقة مشاركة بصورة `assets/og-image.png`، والموقع يُثبَّت على الموبايل كتطبيق (أيقونات `assets/icons/`)، والصفحات التي فتحتها تشتغل بدون إنترنت. لا تعدّل `sw.js` مباشرة: مصدره `src/sw.js`.
+**الظهور في Google والمشاركة والتطبيق:** أمر البناء يكتب أيضاً `sitemap.xml` و `robots.txt` و `manifest.webmanifest` و `sw.js`. كل صفحة فيها رابط أساسي (canonical) وبطاقة مشاركة بصورتها الخاصة: لكل صفحة صورة بالعربي وصورة بالإنجليزي في `assets/share/` (عنوانها ووصفها وأيقونتها)، والصفحة الرئيسية بصورة `assets/og-image.png`. إذا غيّرت عنوان صفحة أو وصفها، شغّل `node tools/share-images.js` ثم أمر البناء (الاختبارات تنبهك إذا نسيت)، والموقع يُثبَّت على الموبايل كتطبيق (أيقونات `assets/icons/`)، والصفحات التي فتحتها تشتغل بدون إنترنت. لا تعدّل `sw.js` مباشرة: مصدره `src/sw.js`.
 
 **الصفحات العربية:** كل صفحة إلها نسختين حقيقيتين: الإنجليزية بالمجلد الرئيسي (`ctf.html`) والعربية بمجلد `ar/` (`ar/ctf.html`)، والنص العربي مكتوب داخل الملف نفسه حتى يقرأه Google. زر اللغة رابط للنسخة الثانية ويحفظ اختيار الزائر، والمتصفح العربي يفتح النسخة العربية تلقائياً إذا الزائر ما اختار لغة. صفحة `404.html` وحدة للغتين.
 
@@ -59,6 +59,7 @@ npm test
 - **`tests/build.test.js`:** الصفحات المبنية مطابقة لمصدرها، وكل صفحة (عربي وإنجليزي) آمنة وكاملة: سياسة CSP، بدون سكربت داخلي، روابط وملفات موجودة، اللغة والاتجاه، رابط النسخة الثانية، والترجمة كاملة. ويحل كل تحديات CTF بنفسه ليتأكد أن كل علم يمكن الوصول إليه، وأن التلميحات وطرق الحل لا تكشف العلم.
 - **`tests/server.test.js`:** الخادم: رؤوس الحماية، منع الملفات الخاصة، حماية CSRF، الحسابات والجلسات، تنظيف بيانات التقدم، وتحديد المحاولات.
 - **`tests/browser.test.js`:** يفتح الموقع بمتصفح Chrome مخفي: كل الصفحات بدون أخطاء، تبديل اللغة، شاشة البداية، المخططات، تحديات CTF ومستوياتها، رسائل التصيّد النصية، عرض صفحات المواضيع على شاشة هاتف بعرض 375 بكسل، النسخ الاحتياطي، والعمل بدون إنترنت. يحتاج Chrome أو Edge؛ إذا ما موجود يتخطّى هذا الجزء (أو حدّد مكانه بالمتغير `CHROME_PATH`).
+- **`tests/quality.test.js`:** بوابة الجودة قبل النشر. **سهولة الوصول (WCAG 2.2 AA):** كل صفحة بالعربي والإنجليزي، بالثيم الغامق والفاتح: تباين النص، أسماء الأزرار والروابط والحقول لقارئ الشاشة، ترتيب العناوين، حجم الأزرار (24 بكسل على الأقل)، ورابط التخطي للمحتوى (الفحص نفسه في `tests/page-audit.js`). **السرعة:** حجم ما تحمّله كل صفحة بأول زيارة، وعدد الطلبات، وثبات الصفحة أثناء التحميل (CLS)، ووقت ظهور أكبر عنصر (LCP). إذا فشل أي فحص، ما ينشر الموقع.
 
 كل تشغيل يستخدم خادماً خاصاً بيه وقاعدة بيانات فارغة بمجلد مؤقت، فما يلمس `server/data`. للفحص السريع بدون متصفح: `npm run test:quick`. وللتأكد إن الصفحات مبنية بعد آخر تعديل: `npm run check`.
 
@@ -164,6 +165,8 @@ Every page is built twice: English in the root (`ctf.html`) and Arabic in `ar/` 
 - `tests/build.test.js`: the built pages match their sources, and every page in both languages is safe and complete (strict CSP, no inline scripts, links and files exist, lang/dir, language alternates, full translations, author and structured data, legal links). It also solves every CTF challenge from its own data, so each flag is reachable and no hint or walkthrough gives one away.
 - `tests/server.test.js`: the server's security headers, private files, CSRF checks, accounts and sessions, progress cleaning and rate limits.
 - `tests/browser.test.js`: the site in headless Chrome: every page without errors, language switching, the boot screen, charts, CTF flags and levels, SMS and chat messages in the phishing game, topic pages on a 375px phone screen, the contact form with the server, the founder bylines, the policy pages, progress backups and offline mode. It needs Chrome, Edge or Chromium (or `CHROME_PATH`); without one these tests are skipped.
+- `tests/quality.test.js`: the quality gate before publishing. Accessibility (WCAG 2.2 AA) on every page in both languages and both themes: text contrast, names of buttons, links and fields, heading order, 24px targets, the skip link and more (the in-page audit is `tests/page-audit.js`; names come from Chrome's accessibility tree). Speed: what each page downloads on a first visit, its requests, layout shift (CLS) and largest contentful paint (LCP), against the limits in `BUDGET`.
+- Share images: every indexed page has its own 1200 × 630 image per language in `assets/share/`, drawn by `node tools/share-images.js` (headless Chrome, `tools/share-card.html`) from the page's own title, description, section and icon. `tools/share-cards.json` keeps a fingerprint of each; the build tests fail when a title or description changed and the images were not drawn again.
 
 Each run starts its own server with an empty database in the temp folder, so `server/data` is never touched. `npm run test:quick` skips the browser; `npm run check` only checks that the pages were rebuilt.
 GitHub runs the same suite on every upload (`.github/workflows/publish.yml`) and publishes the site only when it passes. There, each failed test is listed by name on the run page (`tests/github-reporter.mjs`), and every wait on the browser has a time limit, so a stuck test fails within minutes instead of holding up the run.
@@ -178,7 +181,8 @@ sw.js, manifest.webmanifest         offline support and the installable app (gen
 sitemap.xml, robots.txt             search engine files (generated)
 src/pages/                           page content (edit these, then rebuild)
 tools/build.js                       zero-dependency static page builder (--check: are the pages up to date?)
-tests/                               automated tests (npm test): build, server and headless browser
+tests/                               automated tests (npm test): build, server, headless browser, accessibility and speed
+tools/share-images.js                draws the share images in assets/share/ (template tools/share-card.html)
 .github/workflows/publish.yml        on GitHub: run the tests, then publish to Pages only if they pass
 style.css, script.js                 core styles and scripts (menu, search, sections)
 assets/pages.css, pages-data.js      multi-page layout, mega menu, topic template, page strings
@@ -188,7 +192,8 @@ assets/academy-data.js               academy lesson notes and learning paths (ac
 assets/labs-data.js, labs.js/.css    Security Lab, quizzes + final exam, glossary, home progress, privacy, progress backup, light theme
 assets/server-sync.js                optional server mode (accounts, sync, contact)
 assets/theme-init.js                 applies the saved theme before first paint and opens the visitor's language version
-assets/og-image.png, assets/icons/   share image (1200 x 630) and app icons
+assets/og-image.png, assets/icons/   home page share image (1200 x 630) and app icons
+assets/share/                        one share image per page and language (generated)
 assets/vendor/                       self-hosted fonts, Bootstrap Icons, Chart.js (see LICENSES.md)
 assets/icon-font/                    the Bootstrap Icons the site uses (generated by tools/subset-icons.py)
 server/server.js                     zero-dependency secure Node server (node:sqlite)

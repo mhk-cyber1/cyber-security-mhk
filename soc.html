@@ -22,10 +22,11 @@
   <meta property="og:title" content="SOC Center — CYBER SECURITY MHK">
   <meta property="og:description" content="Security operations explained in English and Arabic: SOC roles, log sources and Windows event IDs, SIEM, EDR and SOAR, detection rules and Sigma, alert triage, incident response, a log investigation and the Target case, plus a simulated SOC dashboard.">
   <meta property="og:url" content="https://mhk-cyber1.github.io/cyber-security-mhk/soc.html">
-  <meta property="og:image" content="https://mhk-cyber1.github.io/cyber-security-mhk/assets/og-image.png">
+  <meta property="og:image" content="https://mhk-cyber1.github.io/cyber-security-mhk/assets/share/en-soc.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CYBER SECURITY MHK — Secure the Digital World. A free bilingual cybersecurity academy.">
+  <meta property="og:image:alt" content="SOC Center — CYBER SECURITY MHK">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_AR">
   <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +37,7 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="CYBER MHK">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"SOC Center","description":"Security operations explained in English and Arabic: SOC roles, log sources and Windows event IDs, SIEM, EDR and SOAR, detection rules and Sigma, alert triage, incident response, a log investigation and the Target case, plus a simulated SOC dashboard.","inLanguage":"en","url":"https://mhk-cyber1.github.io/cyber-security-mhk/soc.html","mainEntityOfPage":"https://mhk-cyber1.github.io/cyber-security-mhk/soc.html","image":"https://mhk-cyber1.github.io/cyber-security-mhk/assets/og-image.png","dateModified":"2026-12","author":{"@id":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder"},"publisher":{"@id":"https://mhk-cyber1.github.io/cyber-security-mhk/#organization"}},{"@type":"Organization","@id":"https://mhk-cyber1.github.io/cyber-security-mhk/#organization","name":"CYBER SECURITY MHK","url":"https://mhk-cyber1.github.io/cyber-security-mhk/","logo":"https://mhk-cyber1.github.io/cyber-security-mhk/assets/icons/icon-512.png","founder":{"@id":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder"}},{"@type":"Person","@id":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder","name":"Mohammed Hamed","alternateName":"محمد حامد","url":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder","sameAs":["https://t.me/i5pxf"]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"SOC Center","description":"Security operations explained in English and Arabic: SOC roles, log sources and Windows event IDs, SIEM, EDR and SOAR, detection rules and Sigma, alert triage, incident response, a log investigation and the Target case, plus a simulated SOC dashboard.","inLanguage":"en","url":"https://mhk-cyber1.github.io/cyber-security-mhk/soc.html","mainEntityOfPage":"https://mhk-cyber1.github.io/cyber-security-mhk/soc.html","image":"https://mhk-cyber1.github.io/cyber-security-mhk/assets/share/en-soc.jpg","dateModified":"2026-12","author":{"@id":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder"},"publisher":{"@id":"https://mhk-cyber1.github.io/cyber-security-mhk/#organization"}},{"@type":"Organization","@id":"https://mhk-cyber1.github.io/cyber-security-mhk/#organization","name":"CYBER SECURITY MHK","url":"https://mhk-cyber1.github.io/cyber-security-mhk/","logo":"https://mhk-cyber1.github.io/cyber-security-mhk/assets/icons/icon-512.png","founder":{"@id":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder"}},{"@type":"Person","@id":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder","name":"Mohammed Hamed","alternateName":"محمد حامد","url":"https://mhk-cyber1.github.io/cyber-security-mhk/about.html#founder","sameAs":["https://t.me/i5pxf"]}]}</script>
 
   <!-- Applies the saved theme and language before the first paint (no flash) -->
   <script src="assets/theme-init.js"></script>
@@ -211,7 +212,7 @@
             <p class="t-lead">A Security Operations Center (SOC) is the team that watches an organisation's systems around the clock, notices when something is wrong, and leads the response. Prevention always fails eventually; the SOC exists to make sure that when it does, the attack is caught in hours instead of months.</p>
 
             <div class="t-goals">
-              <h3><i class="bi bi-bullseye" aria-hidden="true"></i> After this topic you will be able to</h3>
+              <h2><i class="bi bi-bullseye" aria-hidden="true"></i> After this topic you will be able to</h2>
               <ul>
                 <li>Explain what a SOC does, its roles and the technology it relies on.</li>
                 <li>Name the key log sources and read basic Windows and Linux security events.</li>
@@ -222,7 +223,7 @@
               </ul>
             </div>
             <div class="t-map">
-              <h3><i class="bi bi-diagram-3" aria-hidden="true"></i> <span data-i18n="map.title">Where this topic fits</span></h3>
+              <h2><i class="bi bi-diagram-3" aria-hidden="true"></i> <span data-i18n="map.title">Where this topic fits</span></h2>
               <p class="t-map-sub" data-i18n="map.sub">The Security+ exam domains and the industry frameworks this topic covers.</p>
               <dl class="t-map-list">
                 <div class="t-map-row"><dt><a href="https://www.comptia.org/en-us/certifications/security/v8/" target="_blank" rel="noopener noreferrer">CompTIA Security+ SY0-801</a></dt><dd><span class="t-chip">Security Operations</span><span class="t-chip">Threats, Vulnerabilities, and Attacks</span></dd></div>
@@ -329,10 +330,10 @@
             <section class="t-sec">
               <h2 id="en-detection"><span class="t-num">05</span>How detection works</h2>
               <div class="t-cards cols-4">
-                <article class="t-card mini"><i class="bi bi-fingerprint" aria-hidden="true"></i><h4>Signature</h4><p>Matches something already known to be bad, such as a malware hash. Precise, but blind to new attacks.</p></article>
-                <article class="t-card mini"><i class="bi bi-speedometer" aria-hidden="true"></i><h4>Threshold</h4><p>Fires when a count is too high, such as 20 failed logins in five minutes.</p></article>
-                <article class="t-card mini"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><h4>Anomaly</h4><p>Learns what is normal and flags what is not, such as a login at 3 a.m. from a new country.</p></article>
-                <article class="t-card mini"><i class="bi bi-diagram-3" aria-hidden="true"></i><h4>Behaviour (TTP)</h4><p>Looks for attacker techniques, such as Word starting PowerShell. Hardest for attackers to avoid.</p></article>
+                <article class="t-card mini"><i class="bi bi-fingerprint" aria-hidden="true"></i><h3>Signature</h3><p>Matches something already known to be bad, such as a malware hash. Precise, but blind to new attacks.</p></article>
+                <article class="t-card mini"><i class="bi bi-speedometer" aria-hidden="true"></i><h3>Threshold</h3><p>Fires when a count is too high, such as 20 failed logins in five minutes.</p></article>
+                <article class="t-card mini"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><h3>Anomaly</h3><p>Learns what is normal and flags what is not, such as a login at 3 a.m. from a new country.</p></article>
+                <article class="t-card mini"><i class="bi bi-diagram-3" aria-hidden="true"></i><h3>Behaviour (TTP)</h3><p>Looks for attacker techniques, such as Word starting PowerShell. Hardest for attackers to avoid.</p></article>
               </div>
               <h3>A correlation rule</h3>
               <p>Correlation joins several events into one meaningful alert. In plain language:</p>
@@ -753,7 +754,7 @@ Dec  1 03:27:15 web01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root 
           </div>
         </div>
         <nav class="footer-col" aria-labelledby="f-learn">
-          <h3 id="f-learn" data-i18n="nav.learn">Learn</h3>
+          <h2 id="f-learn" data-i18n="nav.learn">Learn</h2>
           <ul>
             <li><a href="fundamentals.html" data-i18n="nav.fundamentals">Fundamentals</a></li>
             <li><a href="ethical-hacking.html" data-i18n="nav.hacking">Ethical Hacking</a></li>
@@ -762,7 +763,7 @@ Dec  1 03:27:15 web01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root 
           </ul>
         </nav>
         <nav class="footer-col" aria-labelledby="f-practice">
-          <h3 id="f-practice" data-i18n="nav.practice">Practice</h3>
+          <h2 id="f-practice" data-i18n="nav.practice">Practice</h2>
           <ul>
             <li><a href="security-lab.html" data-i18n="nav.seclab">Security Lab</a></li>
             <li><a href="ctf.html" data-i18n="nav.ctf">CTF Challenges</a></li>
@@ -773,7 +774,7 @@ Dec  1 03:27:15 web01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root 
           </ul>
         </nav>
         <nav class="footer-col" aria-labelledby="f-platform">
-          <h3 id="f-platform" data-i18n="footer.platform">Platform</h3>
+          <h2 id="f-platform" data-i18n="footer.platform">Platform</h2>
           <ul>
             <li><a href="index.html" data-i18n="nav.home">Home</a></li>
             <li><a href="about.html" data-i18n="nav.about">About</a></li>
@@ -783,7 +784,7 @@ Dec  1 03:27:15 web01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root 
           </ul>
         </nav>
         <nav class="footer-col" aria-labelledby="f-res">
-          <h3 id="f-res" data-i18n="footer.resources">Trusted Resources</h3>
+          <h2 id="f-res" data-i18n="footer.resources">Trusted Resources</h2>
           <ul>
             <li><a href="https://owasp.org/" target="_blank" rel="noopener noreferrer">OWASP <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
             <li><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer">NIST CSF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>

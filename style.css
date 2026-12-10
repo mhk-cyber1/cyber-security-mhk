@@ -28,7 +28,7 @@
   --border-strong: rgba(0, 255, 156, 0.4);
   --text: #e4efe9;
   --text-dim: #a8b8b0;
-  --muted: #738479;
+  --muted: #7a8b81;                 /* 4.5:1 or more on every dark surface (WCAG AA) */
 
   --green: #00ff9c;
   --green-2: #00c97b;
@@ -1035,7 +1035,7 @@ body.menu-open .site-header { z-index: 130; }
   transition: color 0.3s, border-color 0.3s, background 0.3s, box-shadow 0.3s, transform 0.3s var(--ease);
 }
 .hack-tab i { width: 24px; text-align: center; font-size: 1.15rem; color: var(--accent); }
-.hack-tab .num { margin-inline-start: auto; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+.hack-tab .num { margin-inline-start: auto; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); }
 .hack-tab:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 50%, transparent); transform: translateX(4px); }
 [dir='rtl'] .hack-tab:hover { transform: translateX(-4px); }
 .hack-tab[aria-selected='true'] {
@@ -1702,10 +1702,11 @@ textarea.input { min-height: 150px; resize: vertical; }
   transition: color 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s;
 }
 .footer-social-link:hover, .footer-social-link:focus-visible { color: var(--green); border-color: var(--green); box-shadow: 0 0 18px rgba(0, 255, 156, 0.25); transform: translateY(-2px); }
-.footer-col h3 { margin: 0 0 16px; font-family: var(--font-display); font-size: 0.8rem; color: var(--green); text-transform: uppercase; letter-spacing: 0.14em; }
+.footer-col h2 { margin: 0 0 16px; font-family: var(--font-display); font-size: 0.8rem; color: var(--green); text-transform: uppercase; letter-spacing: 0.14em; }
 .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.footer-col a { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--text-dim); transition: color 0.25s, padding 0.25s; }
+.footer-col a { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; font-size: 0.9rem; color: var(--text-dim); transition: color 0.25s, padding 0.25s; }
 .footer-col a i { font-size: 0.7rem; }
+.footer-col .link-btn { display: inline-flex; align-items: center; min-height: 24px; }   /* WCAG 2.5.8: 24px targets */
 .footer-col a:hover { color: var(--green); padding-inline-start: 4px; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.8rem; color: var(--muted); }
 .footer-bottom p { margin: 0; }
