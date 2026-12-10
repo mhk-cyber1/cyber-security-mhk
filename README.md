@@ -89,7 +89,7 @@ node server/server.js
 4. ارفع ملفات المشروع كلها (إلا مجلد `server/data`) من **Add file → Upload files**. أما ملف `.github/workflows/publish.yml` فسوّه من **Add file → Create new file**: اكتب المسار كامل بخانة الاسم والصق محتواه، لأن رفع المجلدات اللي يبدي اسمها بنقطة ما يضبط.
 5. بعد كل رفعة يشغّل GitHub كل الاختبارات (تبويب **Actions**، حوالي دقيقتين). **إذا نجحت ينشر الموقع، وإذا فشلت يبقى الموقع السابق شغّال** وتشوف بالتبويب أي اختبار وقع. ينشر بس ملفات الموقع، ومجلدات `server` و `src` و `tools` و `tests` تبقى بالمستودع.
 6. الرابط يصير: `https://اسم-حسابك.github.io/cyber-security-mhk/`
-7. (اختياري) حتى يظهر الموقع في Google أسرع: أضفه في **Google Search Console** وأرسل له رابط `sitemap.xml`. إذا غيّرت اسم الحساب أو المستودع، عدّل `SITE_URL` في `tools/build.js` وأعد البناء.
+7. (اختياري) حتى يظهر الموقع في Google أسرع: أضفه في **Google Search Console** وأرسل له رابط `sitemap.xml`. إذا غيّرت اسم الحساب أو المستودع، عدّل `SITE_URL` في `tools/build.js` وأعد البناء. رمز إثبات الملكية (طريقة HTML tag) موجود في `SITE_VERIFY` بـ `tools/build.js` ويوضع بالصفحة الرئيسية فقط؛ لا تحذفه حتى لا تضيع الملكية. و **Bing Webmaster Tools** يستورد الموقع من Search Console بدون رمز خاص.
 
 **Netlify Drop** (أسرع طريقة): افتح app.netlify.com/drop واسحب المجلد كله إلى الصفحة.
 
@@ -142,7 +142,7 @@ State-changing requests must send `X-MHK: 1` and `Content-Type: application/json
 
 ### Free hosting
 - **GitHub Pages:** in a public repo, set **Settings → Pages → Source** to **GitHub Actions**, then upload the project (never `server/data`). Create `.github/workflows/publish.yml` with **Add file → Create new file**, since web uploads skip folders whose names start with a dot. On every upload the workflow runs `npm test` and publishes only if every test passes; a failed run keeps the last good version online, and the Actions tab shows which test failed. Only the public site is published: `server/`, `src/`, `tools/` and `tests/` stay in the repo.
-- **Search engines:** submit `sitemap.xml` in Google Search Console. Crawlers only read `robots.txt` at a domain root, so on a GitHub Pages project site the sitemap must be submitted there. If the address changes, update `SITE_URL` in `tools/build.js` and rebuild.
+- **Search engines:** submit `sitemap.xml` in Google Search Console. Crawlers only read `robots.txt` at a domain root, so on a GitHub Pages project site the sitemap must be submitted there. If the address changes, update `SITE_URL` in `tools/build.js` and rebuild. The ownership code (method "HTML tag") lives in `SITE_VERIFY` in `tools/build.js` and is placed on the home page only; keep it, or Search Console drops the ownership. Bing Webmaster Tools imports the site from Search Console and needs no tag of its own.
 - **Netlify Drop:** drag the folder onto app.netlify.com/drop.
 - **Server:** any Node.js host (for example Render or Railway). Use the start command `npm start` and set `TRUST_PROXY=1`.
 

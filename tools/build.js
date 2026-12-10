@@ -103,6 +103,16 @@ const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inl
 
 /* ---------- public address: canonical links, share cards, sitemap ---------- */
 const SITE_URL = 'https://mhk-cyber1.github.io/cyber-security-mhk/';
+/* Search engine ownership checks, on the home page at SITE_URL only (that is the page they read).
+   Google Search Console: property "URL prefix" = SITE_URL, method "HTML tag", owner cybersecurity.mhk@gmail.com.
+   The code is public by design (anyone can read it in the page); removing it makes Google drop the ownership.
+   Bing Webmaster Tools imports the site from Search Console, so it needs no tag of its own. */
+const SITE_VERIFY = {
+  'google-site-verification': 'TRLa6GjsII8v7VspKuUT5VCxEshnefD6-94wB4jA_g8'
+};
+for (const [name, code] of Object.entries(SITE_VERIFY)) {
+  if (!/^[A-Za-z0-9_-]{20,100}$/.test(code)) throw new Error(`SITE_VERIFY["${name}"]: paste only the content="…" value, not the whole <meta> tag`);
+}
 // The icon font's exact address (with its ?v= version), so the page can ask for it early (icons show sooner)
 const ICON_FONT = (fs.readFileSync(path.join(ROOT, 'assets/icon-font/icons.css'), 'utf8').match(/url\("(icons\.woff2\?v=[0-9a-f]+)"\)/) || [])[1];
 if (!ICON_FONT) throw new Error('assets/icon-font/icons.css: font address not found. Run: python tools/subset-icons.py');
@@ -288,7 +298,7 @@ function head(id, updated) {
   <meta name="author" content="${esc(AUTHOR[LANG])}">
   <meta name="theme-color" content="#06080b">
   <meta name="color-scheme" content="dark light">
-${indexed(id) ? `  <link rel="canonical" href="${pageUrl(id)}">` : '  <meta name="robots" content="noindex">'}
+${m.home && LANG === 'en' ? Object.entries(SITE_VERIFY).map(([name, code]) => `  <meta name="${name}" content="${code}">\n`).join('') : ''}${indexed(id) ? `  <link rel="canonical" href="${pageUrl(id)}">` : '  <meta name="robots" content="noindex">'}
 ${alternates}
   <!-- Share card (WhatsApp, Telegram, X, Facebook, LinkedIn …) -->
   <meta property="og:site_name" content="${APP_NAME}">

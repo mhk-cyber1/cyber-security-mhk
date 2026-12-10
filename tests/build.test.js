@@ -242,6 +242,11 @@ test('security policy: a private report link, and no build placeholder left anyw
     assert.ok(html[p].includes(`<a class="text-link" href="mailto:${EMAIL}"><span dir="ltr">${EMAIL}</span></a>`), `${p}: email for reporters without GitHub`);
   }
   for (const p of pages) assert.ok(!/@@[A-Z_]+@@|<!-- @(?:hub|contact|ctf-table) -->/.test(html[p]), `${p}: a build placeholder was not filled`);
+  // Google Search Console checks ownership on the home page; losing this tag loses the verified site
+  const verify = '<meta name="google-site-verification" content="TRLa6GjsII8v7VspKuUT5VCxEshnefD6-94wB4jA_g8">';
+  const home = html['index.html'];
+  assert.equal(home.slice(0, home.indexOf('</head>')).split(verify).length - 1, 1, 'index.html: the Search Console tag, once, inside <head>');
+  for (const p of pages) if (p !== 'index.html') assert.ok(!html[p].includes('site-verification'), `${p}: the verification tag belongs on the home page only`);
   assert.ok(exists('assets/vendor/LICENSES.md'), 'the terms page links the third-party licences');
 });
 
