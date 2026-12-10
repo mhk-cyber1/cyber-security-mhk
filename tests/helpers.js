@@ -130,13 +130,14 @@ async function openBrowser({ width = 1280, height = 900, mobile = false, downloa
     '--remote-debugging-port=0', '--user-data-dir=' + profile, `--window-size=${width},${height}`, 'about:blank'
   ], { stdio: 'ignore', env: { ...process.env, LANGUAGE: 'en_US' } });
 
-  // Chrome writes the port it picked into the profile folder
+  // Chrome writes the port it picked into the profile folder. Up to 30 s: a cold start on a busy
+  // GitHub machine once took over 10 s (run #9), and a slow start must not block publishing.
   let port = null;
-  for (let i = 0; i < 100 && !port; i++) {
+  for (let i = 0; i < 300 && !port; i++) {
     await sleep(100);
     try { port = Number(fs.readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]) || null; } catch { /* not yet */ }
   }
-  if (!port) { chrome.kill(); throw new Error('Chrome did not start'); }
+  if (!port) { chrome.kill(); throw new Error('Chrome did not start in 30 s'); }
   let target = null;
   for (let i = 0; i < 50 && !target; i++) {
     try { target = (await (await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(5000) })).json()).find(t => t.type === 'page'); } catch { /* not yet */ }

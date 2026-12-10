@@ -77,32 +77,57 @@ const BUDGET = {
   paintMs: 2500              // largest contentful paint, "good" in Core Web Vitals
 };
 
+/* Layout shift and paint time depend on timing, and GitHub's shared machines sometimes stall:
+   once (run #12, December 2026) a page that measures 0.007 everywhere else measured 0.385.
+   So a page over a timing limit is measured again, and the median of three loads counts, as
+   Lighthouse CI does: one stall passes, a page that really jumps fails all three. Sizes and
+   request counts do not depend on timing and are checked on the first load. */
+const TIMING = ['layoutShift', 'paintMs'];
+const median = values => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
+
 browserTest('speed: every page stays within its download, request and layout-shift limits', async (t, page, B) => {
   await page.send('Network.setCacheDisabled', { cacheDisabled: true });          // a first visit
   await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `
-    window.__speed = { shift: 0, paint: 0, movers: [] };
+    window.__speed = { shift: 0, paint: 0, moves: [] };
+    const name = n => !n ? '?' : n.nodeType === 3 ? 'text "' + n.textContent.trim().slice(0, 20) + '"'
+      : n.nodeName.toLowerCase() + (n.id ? '#' + n.id : '') + (typeof n.className === 'string' && n.className ? '.' + n.className.trim().split(/\\s+/)[0] : '');
     new PerformanceObserver(list => { for (const e of list.getEntries()) if (!e.hadRecentInput) {
       __speed.shift += e.value;
-      if (e.value > 0.01) __speed.movers.push((e.sources || []).map(s => s.node && (s.node.id || s.node.className || s.node.nodeName)).join(', '));
+      // what moved, when and how far: "0.38 at 640 ms: div#topic.topic-wrap down 340px, ..."
+      if (e.value > 0.01) __speed.moves.push(e.value.toFixed(3) + ' at ' + Math.round(e.startTime) + ' ms: ' + (e.sources || []).map(s => {
+        const dx = Math.round(s.currentRect.x - s.previousRect.x), dy = Math.round(s.currentRect.y - s.previousRect.y);
+        const dw = Math.round(s.currentRect.width - s.previousRect.width), dh = Math.round(s.currentRect.height - s.previousRect.height);
+        return name(s.node) + [dy && (dy > 0 ? ' down ' : ' up ') + Math.abs(dy) + 'px', dx && ' x ' + dx + 'px', dw && ' width ' + dw + 'px', dh && ' height ' + dh + 'px'].filter(Boolean).join('');
+      }).join(', '));
     } }).observe({ type: 'layout-shift', buffered: true });
     new PerformanceObserver(list => { for (const e of list.getEntries()) __speed.paint = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });` });
   await page.go(B + 'about.html');
   await page.eval(`sessionStorage.setItem('mhk:booted', '1'); true`);
+  const measure = async p => {
+    await page.go(B + p, { settle: 1200 });
+    return page.eval(`(() => {
+      const nav = performance.getEntriesByType('navigation')[0];
+      const files = performance.getEntriesByType('resource');
+      const kb = list => Math.round(list.reduce((sum, e) => sum + (e.decodedBodySize || 0), 0) / 1024);
+      const of = re => files.filter(e => re.test(new URL(e.name).pathname));
+      return { requests: files.length + 1, totalKB: kb([nav, ...files]), jsKB: kb(of(/\\.js$/)), cssKB: kb(of(/\\.css$/)),
+               fontKB: kb(of(/\\.woff2$/)), imageKB: kb(of(/\\.(png|jpe?g|webp|svg|gif)$/)),
+               layoutShift: +__speed.shift.toFixed(3), paintMs: Math.round(__speed.paint), moves: __speed.moves,
+               chart: typeof window.Chart };
+    })()`);
+  };
   for (const p of builtPages()) {
     await t.test(p, async () => {
-      await page.go(B + p, { settle: 1200 });
-      const m = await page.eval(`(() => {
-        const nav = performance.getEntriesByType('navigation')[0];
-        const files = performance.getEntriesByType('resource');
-        const kb = list => Math.round(list.reduce((sum, e) => sum + (e.decodedBodySize || 0), 0) / 1024);
-        const of = re => files.filter(e => re.test(new URL(e.name).pathname));
-        return { requests: files.length + 1, totalKB: kb([nav, ...files]), jsKB: kb(of(/\\.js$/)), cssKB: kb(of(/\\.css$/)),
-                 fontKB: kb(of(/\\.woff2$/)), imageKB: kb(of(/\\.(png|jpe?g|webp|svg|gif)$/)),
-                 layoutShift: +__speed.shift.toFixed(3), paintMs: Math.round(__speed.paint), movers: __speed.movers,
-                 chart: typeof window.Chart };
-      })()`);
+      const m = await measure(p);
+      const runs = [m];
+      if (TIMING.some(k => m[k] > BUDGET[k])) {
+        runs.push(await measure(p), await measure(p));
+        for (const k of TIMING) m[k] = median(runs.map(r => r[k]));
+      }
       const over = Object.keys(BUDGET).filter(k => m[k] > BUDGET[k]).map(k => `${k} ${m[k]} > ${BUDGET[k]}`);
-      assert.deepEqual(over, [], `${p}: ${over.join(', ')}${m.movers.length ? ` (moved: ${m.movers.join(' | ')})` : ''}`);
+      const timing = runs.length > 1 ? ` [3 loads: shift ${runs.map(r => r.layoutShift).join(' / ')}, paint ${runs.map(r => r.paintMs).join(' / ')} ms]` : '';
+      const moves = runs.flatMap((r, i) => r.moves.map(text => (runs.length > 1 ? `load ${i + 1}: ` : '') + text));
+      assert.deepEqual(over, [], `${p}: ${over.join(', ')}${timing}${moves.length ? ` (moved: ${moves.join(' | ')})` : ''}`);
       assert.equal(m.chart, 'undefined', `${p}: the chart library loads only when a chart is near the screen`);
     });
   }
