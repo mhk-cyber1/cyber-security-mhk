@@ -133,10 +133,11 @@ const REPO_URL = 'https://github.com/mhk-cyber1/cyber-security-mhk';
 const CONTACT = {
   issues: REPO_URL + '/issues/new',                         // public questions and suggestions
   securityReport: REPO_URL + '/security/advisories/new',    // private vulnerability report (GitHub)
-  email: '',                                                // e.g. 'name@example.com': adds an Email card
+  email: 'cybersecurity.mhk@gmail.com',                     // the site's own mailbox (public): Email card, footer link, policy fallback
   telegram: 'i5pxf',                                        // Telegram username without @: adds a Telegram card and footer link
   whatsapp: '9647825395953'                                 // WhatsApp number, international digits only (Iraq 07xx → 9647xx)
 };
+if (CONTACT.email && !/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(CONTACT.email)) throw new Error(`CONTACT.email "${CONTACT.email}" is not an email address`);
 if (CONTACT.telegram && !/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(CONTACT.telegram)) throw new Error(`CONTACT.telegram "${CONTACT.telegram}" is not a Telegram username (5-32 letters, digits or _, no @)`);
 if (CONTACT.whatsapp && !/^[1-9]\d{7,14}$/.test(CONTACT.whatsapp)) throw new Error(`CONTACT.whatsapp "${CONTACT.whatsapp}" must be the full international number, digits only (no +, no leading 0)`);
 const TELEGRAM_URL = CONTACT.telegram && `https://t.me/${CONTACT.telegram}`;
@@ -248,6 +249,7 @@ function structuredData(id, updated) {
   if (!main) return '';
   if ((m.topic || m.legal) && !updated) throw new Error(`${PAGES[id].file}: no "Updated" date in its topic-meta`);
   const org = { '@type': 'Organization', '@id': ORG_ID, name: APP_NAME, url: SITE_URL, logo: SITE_URL + 'assets/icons/icon-512.png', founder: { '@id': PERSON_ID } };
+  if (CONTACT.email) org.email = CONTACT.email;                 // the site's own public mailbox
   const person = { '@type': 'Person', '@id': PERSON_ID, name: AUTHOR[LANG], alternateName: AUTHOR[OTHER()], url: SITE_URL + PREFIX[LANG] + 'about.html#founder' };
   if (TELEGRAM_URL) person.sameAs = [TELEGRAM_URL];   // the founder's public profile (WhatsApp is a phone number, not a profile)
   const data = { '@context': 'https://schema.org', '@graph': [main, org, person] };
@@ -458,11 +460,13 @@ function pageHero(id) {
 
 /* Footer: icon links to the founder's direct channels and the project on GitHub (from CONTACT). */
 function footerSocial() {
+  // web links open in a new tab; a mailto: link opens the mail app, so it needs no target
   const link = (href, icon, key, label) => `
-            <a href="${href}" class="footer-social-link" target="_blank" rel="noopener noreferrer"${key ? ` data-i18n-aria="${key}"` : ''} aria-label="${esc(key ? tr(key) : label)}"><i class="bi ${icon}" aria-hidden="true"></i></a>`;
+            <a href="${href}" class="footer-social-link"${href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener noreferrer"'}${key ? ` data-i18n-aria="${key}"` : ''} aria-label="${esc(key ? tr(key) : label)}"><i class="bi ${icon}" aria-hidden="true"></i></a>`;
   const links = [
     TELEGRAM_URL && link(TELEGRAM_URL, 'bi-telegram', 'ch.tgT'),
     WHATSAPP_URL && link(WHATSAPP_URL, 'bi-whatsapp', 'ch.waT'),
+    CONTACT.email && link('mailto:' + CONTACT.email, 'bi-envelope', 'ch.mailT'),
     link(REPO_URL, 'bi-github', '', 'GitHub')
   ].filter(Boolean).join('');
   return `
@@ -605,12 +609,10 @@ function contactChannels() {
     // direct channels first: they are what most visitors look for
     TELEGRAM_URL && card('blue', 'bi-telegram', 'private', 'ch.tgT', 'ch.tg', out(TELEGRAM_URL, `<span dir="ltr">@${esc(CONTACT.telegram)}</span>`)),
     WHATSAPP_URL && card('green', 'bi-whatsapp', 'private', 'ch.waT', 'ch.wa', out(WHATSAPP_URL, `<span dir="ltr">${esc(WHATSAPP_SHOWN)}</span>`)),
+    CONTACT.email && card('amber', 'bi-envelope', 'private', 'ch.mailT', 'ch.mail', `<a href="mailto:${esc(CONTACT.email)}" class="btn btn-sm channel-btn"><span dir="ltr">${esc(CONTACT.email)}</span></a>`),
     card('blue', 'bi-github', 'public', 'ch.ghT', 'ch.gh', out(CONTACT.issues, i18n('ch.ghBtn'))),
     card('green', 'bi-bug', 'private', 'ch.secT', 'ch.sec', `<a href="${PAGES.secpolicy.file}" class="btn btn-sm channel-btn">${i18n('ch.secBtn')}<i class="bi bi-arrow-right" aria-hidden="true"></i></a>`)
   ].filter(Boolean);
-  if (CONTACT.email) {
-    cards.push(card('amber', 'bi-envelope', 'private', 'ch.mailT', 'ch.mail', `<a href="mailto:${esc(CONTACT.email)}" class="btn btn-sm channel-btn" dir="ltr">${esc(CONTACT.email)}</a>`));
-  }
   return cards.join('');
 }
 
@@ -780,8 +782,10 @@ function build() {
     const out = PREFIX[lang] + p.file;
     const srcName = id === 'home' ? 'index.html' : p.file;
     let content = fs.readFileSync(path.join(SRC, srcName), 'utf8');
+    if (content.includes('@@EMAIL@@') && !CONTACT.email) throw new Error(`${srcName} uses @@EMAIL@@ but CONTACT.email is empty`);
     content = content.replace('<!-- @hub -->', hub()).replace('<!-- @contact -->', contactChannels())
       .replaceAll('@@REPORT_URL@@', CONTACT.securityReport).replaceAll('@@ISSUES_URL@@', CONTACT.issues)
+      .replaceAll('@@EMAIL@@', CONTACT.email)
       .replaceAll('<!-- @ctf-table -->', () => ctfTable());
     content = keepLanguage(content, lang, srcName).trimEnd();
     if (m.topic) content = addFrameworks(addByline(content, srcName), srcName);
