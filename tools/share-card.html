@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- =========================================================
+     Share image template (1200 × 630), filled by tools/share-images.js
+     from one page's title, description, section and icon.
+     Opened from disk by headless Chrome; never published.
+     The card data comes in the address after #, as JSON.
+     ========================================================= -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Share card</title>
+<link rel="stylesheet" href="../assets/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/icon-font/icons.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; background: #06080b; color: #e4efe9; font-family: Inter, Cairo, sans-serif; }
+  [dir='rtl'] body { font-family: Cairo, Inter, sans-serif; }
+
+  /* the same backdrop as assets/og-image.png: grid, two glows, a framed screen */
+  .bg { position: absolute; inset: 0;
+    background:
+      radial-gradient(620px 420px at 88% 22%, rgba(0, 255, 156, 0.15), transparent 70%),
+      radial-gradient(700px 480px at 8% 100%, rgba(0, 179, 255, 0.16), transparent 70%),
+      linear-gradient(rgba(0, 255, 156, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, rgba(0, 255, 156, 0.05) 1px, transparent 1px) 0 0 / 40px 40px; }
+  [dir='rtl'] .bg { transform: scaleX(-1); }
+  .frame { position: absolute; inset: 26px; border: 1px solid rgba(0, 255, 156, 0.22); border-radius: 22px; }
+  .corner { position: absolute; width: 26px; height: 26px; border: 2px solid #00ff9c; }
+  .c1 { top: 26px; left: 26px; border-right: 0; border-bottom: 0; border-top-left-radius: 22px; }
+  .c2 { top: 26px; right: 26px; border-left: 0; border-bottom: 0; border-top-right-radius: 22px; border-color: #00b3ff; }
+  .c3 { bottom: 26px; left: 26px; border-right: 0; border-top: 0; border-bottom-left-radius: 22px; }
+  .c4 { bottom: 26px; right: 26px; border-left: 0; border-top: 0; border-bottom-right-radius: 22px; border-color: #00b3ff; }
+
+  .brand { position: absolute; top: 64px; inset-inline-start: 84px; display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 44px; height: 44px; filter: drop-shadow(0 0 12px rgba(0, 255, 156, 0.45)); }
+  .brand span { font-family: Orbitron, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: 0.08em; color: #e4efe9; }
+  .brand b { color: #00ff9c; font-weight: 800; }
+
+  .main { position: absolute; inset-inline: 84px; top: 140px; bottom: 112px; display: flex; align-items: center; gap: 60px; }
+  .text { flex: 1; min-width: 0; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 600; color: #00ff9c; letter-spacing: 0.1em; text-transform: uppercase; }
+  .kicker::before { content: '// '; color: #00b3ff; }
+  [dir='rtl'] .kicker { font-family: Cairo, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  h1 { margin: 10px 0 18px; font-family: Orbitron, Cairo, sans-serif; font-weight: 900; font-size: 64px; line-height: 1.08; letter-spacing: 0.01em;
+       background: linear-gradient(100deg, #00ff9c, #00b3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  [dir='rtl'] h1 { font-family: Cairo, sans-serif; font-weight: 800; line-height: 1.3; letter-spacing: 0; background-image: linear-gradient(260deg, #00ff9c, #00b3ff); }
+  .sub { font-size: 27px; line-height: 1.45; color: #c2d2ca; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  [dir='rtl'] .sub { font-size: 28px; line-height: 1.65; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .chips:empty { display: none; }
+  .chip { padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(0, 255, 156, 0.38); background: rgba(0, 255, 156, 0.08);
+          font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 600; color: #cfeee0; }
+  [dir='rtl'] .chip { font-family: Cairo, sans-serif; font-size: 21px; padding: 4px 18px; }
+
+  .icon { flex: 0 0 230px; height: 230px; display: grid; place-items: center; border-radius: 44px;
+          border: 2px solid rgba(0, 255, 156, 0.5);
+          background: radial-gradient(circle at 30% 25%, rgba(0, 255, 156, 0.2), transparent 65%), linear-gradient(150deg, #0d1620, #070a0e 75%);
+          box-shadow: 0 0 70px rgba(0, 255, 156, 0.22), inset 0 0 40px rgba(0, 255, 156, 0.08); }
+  .icon i { font-size: 120px; line-height: 1;
+            background: linear-gradient(135deg, #00ff9c, #00b3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .icon i::before { display: block; }
+
+  .url { position: absolute; bottom: 54px; inset-inline-start: 84px; font-family: 'JetBrains Mono', monospace; font-size: 19px; color: #8a9b91; }
+  .tag { position: absolute; bottom: 54px; inset-inline-end: 84px; font-family: 'JetBrains Mono', monospace; font-size: 19px; color: #00ff9c; letter-spacing: 0.2em; }
+</style>
+</head>
+<body>
+  <div class="bg"></div><div class="frame"></div>
+  <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+  <div class="brand"><img src="../assets/logo.svg" alt=""><span>CYBER SECURITY <b>MHK</b></span></div>
+  <div class="main">
+    <div class="text">
+      <div class="kicker" id="kicker"></div>
+      <h1 id="title"></h1>
+      <p class="sub" id="sub"></p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="icon"><i id="icon" class="bi"></i></div>
+  </div>
+  <div class="url" dir="ltr">mhk-cyber1.github.io/cyber-security-mhk</div>
+  <div class="tag" dir="ltr">SECURE THE DIGITAL WORLD.</div>
+<script>
+  (async () => {
+    const card = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    document.documentElement.lang = card.lang;
+    document.documentElement.dir = card.lang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('kicker').textContent = card.kicker;
+    document.getElementById('kicker').hidden = !card.kicker;
+    document.getElementById('title').textContent = card.title;
+    document.getElementById('sub').textContent = card.sub;
+    document.getElementById('icon').classList.add(card.icon);
+    for (const text of card.chips) {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.textContent = text;
+      document.getElementById('chips').append(chip);
+    }
+    await Promise.all(['900 64px Orbitron', '800 21px Orbitron', '800 64px Cairo', '700 24px Cairo', '400 28px Cairo', '400 27px Inter',
+      '600 21px "JetBrains Mono"', '120px bootstrap-icons'].map(f => document.fonts.load(f, card.title + card.sub + 'MHK')));
+    await document.fonts.ready;
+    // long titles: smaller until they fit on two lines
+    const title = document.getElementById('title');
+    for (let size = 64; size > 38; size -= 2) {
+      title.style.fontSize = size + 'px';
+      const lines = Math.round(title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight));
+      if (lines <= 2 && title.scrollWidth <= title.clientWidth) break;
+    }
+    document.body.dataset.ready = '1';
+  })();
+</script>
+</body>
+</html>

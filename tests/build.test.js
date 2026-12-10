@@ -442,3 +442,46 @@ test('the scripts have no syntax errors', () => {
     try { execFileSync(process.execPath, ['--check', path.join(ROOT, f)], { stdio: 'pipe' }); } catch (err) { assert.fail(`${f}: ${err.stderr}`); }
   }
 });
+
+/* ---------- share images (tools/share-images.js) ---------- */
+const shareCards = require('../tools/share-cards');
+/** Width and height of a JPEG or PNG file. */
+function imageSize(buf) {
+  if (buf.readUInt32BE(0) === 0x89504e47) return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  for (let i = 2; i < buf.length;) {
+    const marker = buf[i + 1];
+    if (marker >= 0xc0 && marker <= 0xc3) return { width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
+    i += 2 + buf.readUInt16BE(i + 2);
+  }
+  return null;
+}
+
+test('every indexed page has its own share image, 1200 × 630, made from its current title and description', () => {
+  const SITE = 'https://mhk-cyber1.github.io/cyber-security-mhk/';
+  const record = shareCards.readRecord();
+  const pagesWithCards = shareCards.sharePages();
+  assert.equal(pagesWithCards.length, 26, 'the 13 pages with a page header, in both languages');
+  const used = new Set();
+  for (const p of pages) {
+    const h = html[p];
+    const image = (h.match(/<meta property="og:image" content="([^"]+)">/) || [])[1];
+    assert.ok(image && image.startsWith(SITE), `${p}: og:image on the site`);
+    const file = image.slice(SITE.length);
+    used.add(file);
+    assert.ok(exists(file), `${p}: ${file} exists`);
+    const buf = fs.readFileSync(path.join(ROOT, file));
+    assert.deepEqual(imageSize(buf), { width: 1200, height: 630 }, `${p}: ${file} is 1200 × 630`);
+    assert.ok(buf.length < 300 * 1024, `${p}: ${file} is under 300 KB (WhatsApp skips bigger previews)`);
+    assert.match(h, /<meta property="og:image:alt" content="[^"]+">/, `${p}: image description`);
+    if (!pagesWithCards.includes(p)) { assert.equal(file, 'assets/og-image.png', `${p}: brand image`); continue; }
+    assert.equal(file, shareCards.imageFile(p), `${p}: its own image`);
+    assert.match(h, /<meta property="og:image:type" content="image\/jpeg">/);
+    assert.equal(record[file], shareCards.cardHash(shareCards.cardSpec(p)),
+      `${file} no longer matches the title or description of ${p}. Run: node tools/share-images.js && node tools/build.js`);
+    const ld = h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    const article = ld && JSON.parse(ld[1])['@graph'].find(n => n['@type'] === 'Article');
+    if (article) assert.equal(article.image, image, `${p}: the article's image is its share image`);
+  }
+  const leftovers = fs.readdirSync(path.join(ROOT, 'assets/share')).map(f => 'assets/share/' + f).filter(f => !used.has(f));
+  assert.deepEqual(leftovers, [], 'no unused files in assets/share');
+});

@@ -23,7 +23,7 @@
             <p class="t-lead">Most attacks against ordinary people and companies do not start with clever exploits. They start with a weak or reused password, an unencrypted connection, or an email that tricks someone into handing over access. This topic covers the three everyday defences against them: strong authentication, cryptography, and recognising phishing.</p>
 
             <div class="t-goals">
-              <h3><i class="bi bi-bullseye" aria-hidden="true"></i> After this topic you will be able to</h3>
+              <h2><i class="bi bi-bullseye" aria-hidden="true"></i> After this topic you will be able to</h2>
               <ul>
                 <li>Choose strong passwords and the right type of multi-factor authentication.</li>
                 <li>Explain how websites should store passwords, and why hashing needs a salt and a slow algorithm.</li>
@@ -168,9 +168,9 @@ SHA-256("password") = <span class="t-pre-warn">5e884898da28047151d0e56f8dc629277
             <section class="t-sec">
               <h2 id="en-modern"><span class="t-num">06</span>Symmetric and public-key encryption</h2>
               <div class="t-cards cols-3">
-                <article class="t-card mini"><i class="bi bi-key" aria-hidden="true"></i><h4>Symmetric</h4><p>One shared key locks and unlocks. Very fast, so it encrypts the actual data. Problem: how do both sides get the key safely? Examples: AES, ChaCha20.</p></article>
-                <article class="t-card mini"><i class="bi bi-keyboard" aria-hidden="true"></i><h4>Public-key (asymmetric)</h4><p>A key pair: the public key can be shared with anyone, the private key is kept secret. Slower, so it is used to agree keys and to sign. Examples: RSA, elliptic-curve cryptography.</p></article>
-                <article class="t-card mini"><i class="bi bi-patch-check" aria-hidden="true"></i><h4>Digital signatures</h4><p>The sender signs a hash of the message with their private key; anyone can check it with the public key. This proves who sent it and that nothing changed.</p></article>
+                <article class="t-card mini"><i class="bi bi-key" aria-hidden="true"></i><h3>Symmetric</h3><p>One shared key locks and unlocks. Very fast, so it encrypts the actual data. Problem: how do both sides get the key safely? Examples: AES, ChaCha20.</p></article>
+                <article class="t-card mini"><i class="bi bi-keyboard" aria-hidden="true"></i><h3>Public-key (asymmetric)</h3><p>A key pair: the public key can be shared with anyone, the private key is kept secret. Slower, so it is used to agree keys and to sign. Examples: RSA, elliptic-curve cryptography.</p></article>
+                <article class="t-card mini"><i class="bi bi-patch-check" aria-hidden="true"></i><h3>Digital signatures</h3><p>The sender signs a hash of the message with their private key; anyone can check it with the public key. This proves who sent it and that nothing changed.</p></article>
               </div>
               <h3>How HTTPS combines them</h3>
               <ol class="t-flow">
@@ -341,7 +341,7 @@ SHA-256("Hello") = <span class="t-pre-warn">185f8db32271fe25f561a6fc938b2e264306
             <p class="t-lead">معظم الهجمات على الناس العاديين والشركات لا تبدأ بثغرات ذكية، بل تبدأ بكلمة مرور ضعيفة أو مكررة، أو اتصال غير مشفّر، أو رسالة تخدع شخصاً ليسلّم صلاحية الدخول. يغطي هذا الموضوع ثلاث وسائل دفاع يومية ضدها: المصادقة القوية، والتشفير، والتعرّف على التصيّد.</p>
 
             <div class="t-goals">
-              <h3><i class="bi bi-bullseye" aria-hidden="true"></i> بعد هذا الموضوع ستكون قادراً على</h3>
+              <h2><i class="bi bi-bullseye" aria-hidden="true"></i> بعد هذا الموضوع ستكون قادراً على</h2>
               <ul>
                 <li>اختيار كلمات مرور قوية والنوع المناسب من التحقق متعدد العوامل.</li>
                 <li>شرح كيف يجب أن تخزّن المواقع كلمات المرور، ولماذا يحتاج التجزئة إلى ملح وخوارزمية بطيئة.</li>
@@ -486,9 +486,9 @@ SHA-256("password") = <span class="t-pre-warn">5e884898da28047151d0e56f8dc629277
             <section class="t-sec">
               <h2 id="ar-modern"><span class="t-num">06</span>التشفير المتماثل والتشفير بالمفتاح العام</h2>
               <div class="t-cards cols-3">
-                <article class="t-card mini"><i class="bi bi-key" aria-hidden="true"></i><h4>المتماثل</h4><p>مفتاح واحد مشترك يقفل ويفتح. سريع جداً، لذلك يُستخدم لتشفير البيانات نفسها. ومشكلته: كيف يحصل الطرفان على المفتاح بأمان؟ أمثلة: AES و ChaCha20.</p></article>
-                <article class="t-card mini"><i class="bi bi-keyboard" aria-hidden="true"></i><h4>بالمفتاح العام (غير المتماثل)</h4><p>زوج مفاتيح: العام يمكن مشاركته مع أي أحد، والخاص يبقى سرياً. أبطأ، لذا يُستخدم للاتفاق على المفاتيح وللتوقيع. أمثلة: RSA وتشفير المنحنيات الإهليلجية.</p></article>
-                <article class="t-card mini"><i class="bi bi-patch-check" aria-hidden="true"></i><h4>التوقيع الرقمي</h4><p>يوقّع المرسل تجزئة الرسالة بمفتاحه الخاص، ويستطيع أي شخص التحقق منها بمفتاحه العام. وهذا يثبت من أرسلها وأن شيئاً لم يتغير.</p></article>
+                <article class="t-card mini"><i class="bi bi-key" aria-hidden="true"></i><h3>المتماثل</h3><p>مفتاح واحد مشترك يقفل ويفتح. سريع جداً، لذلك يُستخدم لتشفير البيانات نفسها. ومشكلته: كيف يحصل الطرفان على المفتاح بأمان؟ أمثلة: AES و ChaCha20.</p></article>
+                <article class="t-card mini"><i class="bi bi-keyboard" aria-hidden="true"></i><h3>بالمفتاح العام (غير المتماثل)</h3><p>زوج مفاتيح: العام يمكن مشاركته مع أي أحد، والخاص يبقى سرياً. أبطأ، لذا يُستخدم للاتفاق على المفاتيح وللتوقيع. أمثلة: RSA وتشفير المنحنيات الإهليلجية.</p></article>
+                <article class="t-card mini"><i class="bi bi-patch-check" aria-hidden="true"></i><h3>التوقيع الرقمي</h3><p>يوقّع المرسل تجزئة الرسالة بمفتاحه الخاص، ويستطيع أي شخص التحقق منها بمفتاحه العام. وهذا يثبت من أرسلها وأن شيئاً لم يتغير.</p></article>
               </div>
               <h3>كيف يجمع HTTPS بينهما</h3>
               <ol class="t-flow">

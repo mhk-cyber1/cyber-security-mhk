@@ -212,6 +212,10 @@ const PREFIX = { en: '', ar: 'ar/' };
 const LOCALE = { en: 'en_US', ar: 'ar_AR' };
 const pageUrl = (id, lang = LANG) => SITE_URL + PREFIX[lang] + (PAGES[id].file === 'index.html' ? '' : PAGES[id].file);
 const indexed = id => !PAGE_META[id].noindex;
+/* Share image: every indexed page has its own, per language (made by tools/share-images.js from the
+   page's title and description); the home page and the hidden pages use the site's brand image. */
+const { imageFile: shareImageFile } = require('./share-cards');
+const shareImage = id => (indexed(id) && !PAGE_META[id].home ? shareImageFile(PREFIX[LANG] + PAGES[id].file) : SHARE_IMAGE);
 const bothLangs = id => !PAGE_META[id].runtimeLang;            // 404.html exists once, in the root
 /* Link from this page to the same page in the other language (relative, so it works on any host). */
 const altHref = id => (LANG === 'ar' ? '../' : 'ar/') + PAGES[id].file;
@@ -229,7 +233,7 @@ function structuredData(id, updated) {
   if (m.home) main = { '@type': 'WebSite', '@id': url + '#website', name: APP_NAME, url, inLanguage: LANG, description: desc, publisher: { '@id': ORG_ID } };
   else if (m.aboutPage) main = { '@type': 'AboutPage', url, name: tr(m.title), inLanguage: LANG, description: desc, about: { '@id': ORG_ID } };
   else if (m.legal) main = { '@type': 'WebPage', url, name: tr(m.title), inLanguage: LANG, description: desc, dateModified: updated, ...by };
-  else if (m.topic) main = { '@type': 'Article', headline: tr(m.title), description: desc, inLanguage: LANG, url, mainEntityOfPage: url, image: SITE_URL + SHARE_IMAGE, dateModified: updated, ...by };
+  else if (m.topic) main = { '@type': 'Article', headline: tr(m.title), description: desc, inLanguage: LANG, url, mainEntityOfPage: url, image: SITE_URL + shareImage(id), dateModified: updated, ...by };
   if (!main) return '';
   if ((m.topic || m.legal) && !updated) throw new Error(`${PAGES[id].file}: no "Updated" date in its topic-meta`);
   const org = { '@type': 'Organization', '@id': ORG_ID, name: APP_NAME, url: SITE_URL, logo: SITE_URL + 'assets/icons/icon-512.png', founder: { '@id': PERSON_ID } };
@@ -278,10 +282,11 @@ ${alternates}
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
-${indexed(id) ? `  <meta property="og:url" content="${pageUrl(id)}">\n` : ''}  <meta property="og:image" content="${SITE_URL}${SHARE_IMAGE}">
+${indexed(id) ? `  <meta property="og:url" content="${pageUrl(id)}">\n` : ''}  <meta property="og:image" content="${SITE_URL}${shareImage(id)}">
+  <meta property="og:image:type" content="${shareImage(id).endsWith('.jpg') ? 'image/jpeg' : 'image/png'}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${esc(SHARE_ALT[LANG])}">
+  <meta property="og:image:alt" content="${esc(shareImage(id) === SHARE_IMAGE ? SHARE_ALT[LANG] : title)}">
   <meta property="og:locale" content="${LOCALE[LANG]}">
   <meta property="og:locale:alternate" content="${LOCALE[OTHER()]}">
   <meta name="twitter:card" content="summary_large_image">
@@ -470,19 +475,19 @@ function footer() {
           <p class="footer-desc" data-i18n="footer.desc">${esc(tr('footer.desc'))}</p>${footerSocial()}
         </div>
         <nav class="footer-col" aria-labelledby="f-learn">
-          <h3 id="f-learn" data-i18n="nav.learn">${esc(tr('nav.learn'))}</h3>
+          <h2 id="f-learn" data-i18n="nav.learn">${esc(tr('nav.learn'))}</h2>
           <ul>
             ${GROUPS[0].pages.map(pid => a(pid)).join('\n            ')}
           </ul>
         </nav>
         <nav class="footer-col" aria-labelledby="f-practice">
-          <h3 id="f-practice" data-i18n="nav.practice">${esc(tr('nav.practice'))}</h3>
+          <h2 id="f-practice" data-i18n="nav.practice">${esc(tr('nav.practice'))}</h2>
           <ul>
             ${[...GROUPS[1].pages, ...GROUPS[2].pages].map(pid => a(pid)).join('\n            ')}
           </ul>
         </nav>
         <nav class="footer-col" aria-labelledby="f-platform">
-          <h3 id="f-platform" data-i18n="footer.platform">${esc(tr('footer.platform'))}</h3>
+          <h2 id="f-platform" data-i18n="footer.platform">${esc(tr('footer.platform'))}</h2>
           <ul>
             ${a('home')}
             ${a('about')}
@@ -492,7 +497,7 @@ function footer() {
           </ul>
         </nav>
         <nav class="footer-col" aria-labelledby="f-res">
-          <h3 id="f-res" data-i18n="footer.resources">${esc(tr('footer.resources'))}</h3>
+          <h2 id="f-res" data-i18n="footer.resources">${esc(tr('footer.resources'))}</h2>
           <ul>
             ${ext('https://owasp.org/', 'OWASP')}
             ${ext('https://www.nist.gov/cyberframework', 'NIST CSF')}
@@ -625,7 +630,7 @@ function addFrameworks(html, file) {
   }).join('');
   const box = `
             <div class="t-map">
-              <h3><i class="bi bi-diagram-3" aria-hidden="true"></i> ${i18n('map.title')}</h3>
+              <h2><i class="bi bi-diagram-3" aria-hidden="true"></i> ${i18n('map.title')}</h2>
               ${i18n('map.sub', 'p', 'class="t-map-sub"')}
               <dl class="t-map-list">${rows}
               </dl>

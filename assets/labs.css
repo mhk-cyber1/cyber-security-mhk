@@ -69,7 +69,7 @@ textarea.input { resize: vertical; min-height: 92px; line-height: 1.5; }
 .range { width: 100%; margin: 0 0 16px; accent-color: var(--green); }
 
 .check-row { display: grid; gap: 10px; margin-bottom: 18px; }
-.check-row label { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--text-dim); cursor: pointer; }
+.check-row label { display: flex; align-items: center; gap: 10px; min-height: 24px; font-size: 0.9rem; color: var(--text-dim); cursor: pointer; }
 .check-row input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
 
 .btn-danger { color: var(--red); background: color-mix(in srgb, var(--red) 6%, transparent); border-color: color-mix(in srgb, var(--red) 50%, transparent); }
@@ -423,9 +423,14 @@ textarea.input { resize: vertical; min-height: 92px; line-height: 1.5; }
 .term-more:hover i { transform: translateX(3px); }
 [dir='rtl'] .term-more i { transform: scaleX(-1); }
 [dir='rtl'] .term-more:hover i { transform: scaleX(-1) translateX(3px); }
-.chip-count { margin-inline-start: 4px; padding: 1px 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); font-family: var(--font-mono); font-size: 0.72em; color: var(--muted); }
+.chip-count { margin-inline-start: 4px; padding: 1px 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); font-family: var(--font-mono); font-size: 0.72em; color: var(--text-dim); }
 .chip.is-active .chip-count { background: rgba(0, 0, 0, 0.16); color: inherit; }
 .glossary-spotlight { margin-bottom: 28px; }
+/* Filled by the script after the first paint: keep their space so the page does not jump (layout shift) */
+.glossary-spotlight:empty { min-height: 220px; }
+#glossary-filters:empty { min-height: 42px; }
+#glossary-count:empty { min-height: 21px; }
+.glossary-grid:empty { min-height: 100vh; }
 .term-spot {
   --tc: var(--green);
   display: grid;
@@ -539,13 +544,13 @@ html[data-theme='light'] {
   --border-strong: rgba(0, 122, 77, 0.42);
   --text: #0e1a15;
   --text-dim: #394a43;
-  --muted: #5a6a63;
-  --green: #007a4d;
+  --muted: #55655e;
+  --green: #006c47;                 /* accents: 4.5:1 or more on every light surface, tinted ones too (WCAG AA) */
   --green-2: #00935c;
-  --blue: #0066ad;
-  --blue-2: #1d5fd1;
-  --red: #c4122f;
-  --amber: #965900;
+  --blue: #005c9c;
+  --blue-2: #1a52b8;
+  --red: #b00f29;
+  --amber: #824d00;
   --purple: #6a36cf;
   --glow-green: 0 0 0 1px rgba(0, 122, 77, 0.14), 0 6px 18px rgba(0, 122, 77, 0.14);
   --glow-blue: 0 0 0 1px rgba(0, 102, 173, 0.14), 0 6px 18px rgba(0, 102, 173, 0.14);
@@ -571,7 +576,7 @@ html[data-theme='light'] :is(.loader, .hero, #dashboard, #terminal, .terminal, .
   --border-strong: rgba(0, 255, 156, 0.4);
   --text: #e4efe9;
   --text-dim: #a8b8b0;
-  --muted: #738479;
+  --muted: #7a8b81;
   --green: #00ff9c;
   --green-2: #00c97b;
   --blue: #00b3ff;
@@ -595,7 +600,7 @@ html[data-theme='light'] :is(.hero, #dashboard, #terminal) { background-color: v
 
 /* Components that used fixed dark colours (low specificity so states still win) */
 html[data-theme='light'] :where(.card) { background: var(--card-bg); box-shadow: var(--card-shadow); }
-html[data-theme='light'] { --gl-orange: #c2410c; --gl-teal: #0f766e; --gl-pink: #be185d; }
+html[data-theme='light'] { --gl-orange: #ad3a0a; --gl-teal: #0c6b63; --gl-pink: #a01450; }
 html[data-theme='light'] .chip-count { background: rgba(0, 0, 0, 0.06); }
 html[data-theme='light'] :where(.icon-btn, .chip, .hack-tab, .pill-tab, .term-chip, .lesson, .drawer-toggle) { background: var(--control-bg); }
 html[data-theme='light'] :where(.point-grid li, .steps li, .owasp-grid li, .tool-meta, .insp-dl, .event, .pillar, .about-stats li, .info-list li, .modal-facts > div, .ar-item) { background: var(--inset-bg); border-color: var(--border); }
@@ -604,6 +609,13 @@ html[data-theme='light'] .input::placeholder { color: var(--placeholder); }
 html[data-theme='light'] :where(.progress, .loader-bar, .kpi-bar, .meter-bar, .diff-bars span:not(.on)) { background: var(--track-bg); }
 html[data-theme='light'] .chip.is-active,
 html[data-theme='light'] .btn-primary { color: #ffffff; }
+/* white text needs a dark middle too (the neon mint stop gave 1.8:1); the dark screens keep the neon button */
+html[data-theme='light'] .btn-primary { background: linear-gradient(135deg, var(--green), #006e5e 50%, var(--blue)); }
+html[data-theme='light'] :is(.hero, #dashboard, #terminal) .btn-primary { background: linear-gradient(135deg, var(--green), #00dba4 50%, var(--blue)); }
+html[data-theme='light'] :is(.skip-link, .t-flow-n, .t-mark) { color: #ffffff; }
+/* the selected tab faded into the dark colour behind dark text (1.8:1); in light it fades into the control colour */
+html[data-theme='light'] .hack-tab[aria-selected='true'] { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 15%, transparent), var(--control-bg)); }
+html[data-theme='light'] .t-osi-n { background: color-mix(in srgb, var(--l) 8%, transparent); }   /* lighter tint: the layer number keeps 4.5:1 */
 html[data-theme='light'] :is(.hero, #dashboard, #terminal) :is(.chip.is-active, .btn-primary) { color: #02130b; }
 html[data-theme='light'] .nav-link.is-active { text-shadow: none; }
 html[data-theme='light'] ::selection { color: var(--text); background: rgba(0, 170, 110, 0.25); }

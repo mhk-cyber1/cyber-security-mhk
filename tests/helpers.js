@@ -184,6 +184,8 @@ async function openBrowser({ width = 1280, height = 900, mobile = false, downloa
 
   const page = {
     send: conn.send,
+    /** Listens to every event the browser sends (e.g. Audits.issueAdded). */
+    on: conn.on,
     errors: [],
     requests: [],
     /** Runs JavaScript in the page and returns the (JSON) result; throws if the code throws. */
