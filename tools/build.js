@@ -106,6 +106,17 @@ const SITE_URL = 'https://mhk-cyber1.github.io/cyber-security-mhk/';
 // The icon font's exact address (with its ?v= version), so the page can ask for it early (icons show sooner)
 const ICON_FONT = (fs.readFileSync(path.join(ROOT, 'assets/icon-font/icons.css'), 'utf8').match(/url\("(icons\.woff2\?v=[0-9a-f]+)"\)/) || [])[1];
 if (!ICON_FONT) throw new Error('assets/icon-font/icons.css: font address not found. Run: python tools/subset-icons.py');
+/* Text fonts the first screen of every page needs, by language. Preloaded so the browser fetches them
+   together with the CSS and the first paint already uses them. Found late, they arrived after the first
+   paint and replaced the fallback font: on Linux (DejaVu Sans, much wider for Arabic) the Arabic CTF
+   page then jumped by 0.4 while loading. Every page of the language uses each of these files. */
+const TEXT_FONTS = {
+  en: ['inter-latin-4', 'orbitron-latin-7', 'jetbrains-mono-latin-6'],
+  ar: ['cairo-arabic-0', 'cairo-latin-2', 'orbitron-latin-7', 'jetbrains-mono-latin-6']
+};
+for (const f of new Set(Object.values(TEXT_FONTS).flat())) {
+  if (!fs.existsSync(path.join(ROOT, 'assets/vendor/fonts', f + '.woff2'))) throw new Error(`assets/vendor/fonts/${f}.woff2 not found (TEXT_FONTS)`);
+}
 const APP_NAME = 'CYBER SECURITY MHK';
 const APP_SHORT = 'CYBER MHK';                   // label under the icon on a phone's home screen
 const SHARE_IMAGE = 'assets/og-image.png';       // 1200 x 630
@@ -305,6 +316,7 @@ ${structuredData(id, updated)}
   <link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
   <link rel="stylesheet" href="assets/icon-font/icons.css">
   <link rel="preload" href="assets/icon-font/${ICON_FONT}" as="font" type="font/woff2" crossorigin>
+${TEXT_FONTS[LANG].map(f => `  <link rel="preload" href="assets/vendor/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
 
   <!-- Styles -->
   <link rel="stylesheet" href="style.css">

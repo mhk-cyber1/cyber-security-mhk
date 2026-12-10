@@ -77,11 +77,12 @@ const BUDGET = {
   paintMs: 2500              // largest contentful paint, "good" in Core Web Vitals
 };
 
-/* Layout shift and paint time depend on timing, and GitHub's shared machines sometimes stall:
-   once (run #12, December 2026) a page that measures 0.007 everywhere else measured 0.385.
-   So a page over a timing limit is measured again, and the median of three loads counts, as
-   Lighthouse CI does: one stall passes, a page that really jumps fails all three. Sizes and
-   request counts do not depend on timing and are checked on the first load. */
+/* Layout shift and paint time depend on timing, so a page over a timing limit is measured again
+   and the median of three loads counts, as Lighthouse CI does: a one-off stall of a shared machine
+   passes, a page that really jumps fails all three. Example (December 2026): on GitHub's Linux
+   machines ar/ctf.html jumped 0.385 on every load, because its fonts arrived after the first paint
+   and replaced DejaVu Sans, which is much wider for Arabic; preloading the fonts (TEXT_FONTS in
+   tools/build.js) fixed it. Sizes and request counts do not depend on timing: first load only. */
 const TIMING = ['layoutShift', 'paintMs'];
 const median = values => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
 

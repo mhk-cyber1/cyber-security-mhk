@@ -485,3 +485,22 @@ test('every indexed page has its own share image, 1200 × 630, made from its cur
   const leftovers = fs.readdirSync(path.join(ROOT, 'assets/share')).map(f => 'assets/share/' + f).filter(f => !used.has(f));
   assert.deepEqual(leftovers, [], 'no unused files in assets/share');
 });
+
+test('every page preloads the text fonts of its language (no jump when they replace the fallback font)', () => {
+  const fontsCss = read('assets/vendor/fonts/fonts.css');
+  // the main text font of each language: Arabic pages are set in Cairo, English pages in Inter
+  const main = { ar: 'cairo-arabic-0.woff2', en: 'inter-latin-4.woff2' };
+  for (const p of pages) {
+    const h = html[p];
+    const lang = (h.match(/<html lang="(en|ar)"/) || [])[1];
+    // relative paths (../ on Arabic pages), or absolute on 404.html, which can be shown at any address
+    const fonts = [...h.matchAll(/<link rel="preload" href="(?:\.\.\/|\/cyber-security-mhk\/)?assets\/vendor\/fonts\/([a-z0-9-]+\.woff2)" as="font" type="font\/woff2" crossorigin>/g)].map(m => m[1]);
+    assert.ok(fonts.includes(main[lang]), `${p}: preloads ${main[lang]}`);
+    for (const font of fonts) {
+      assert.ok(exists('assets/vendor/fonts/' + font), `${p}: ${font} exists`);
+      assert.ok(fontsCss.includes('url(' + font + ')'), `${p}: ${font} is a font of fonts.css (else the preload is wasted)`);
+    }
+    // before the stylesheets, so the fonts are fetched together with the CSS
+    assert.ok(h.indexOf('assets/vendor/fonts/' + main[lang]) < h.indexOf('style.css'), `${p}: fonts preloaded before style.css`);
+  }
+});
